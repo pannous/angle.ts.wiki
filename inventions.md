@@ -8,4 +8,4 @@ To assign a photo to a contact:
 contact.image = photo
 ```
 
-Reserve all pronouns propositions and particles as Keywords
+Reserve all pronouns propositions and particles as [Keywords](https://github.com/pannous/angle/blob/master/angle/english_tokens.py)
