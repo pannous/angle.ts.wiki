@@ -20,4 +20,4 @@ bar of string = its length
 bar of any = 1 
 ```
 
-This kind of polymorphism is called [[multiple dispatch]] if more arguments are involved
+This kind of overloading / polymorphism is called [[multiple dispatch]] if more arguments are involved
