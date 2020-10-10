@@ -1,3 +1,5 @@
+The ability to write code that can operate on different types is called polymorphism.
+
 In dynamic languages you often find beasts such as:
 ```
 function foo(x)
