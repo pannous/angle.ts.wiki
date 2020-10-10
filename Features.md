@@ -1,4 +1,6 @@
-Not new [[inventions]], but cherry-picking the most beautiful, powerful and sane [[features]] of other modern programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java. Those adoptions include 
+## Adaptions
+
+Adaptions Are Not new [[inventions]], but cherry-picking the most beautiful, powerful and sane [[features]] of other modern programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java. Those adoptions include 
 ### As for typing
 ```x as number = 9```
 ```number x = 9```
