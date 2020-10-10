@@ -9,6 +9,10 @@ The **it** keyword in closures was a great invention ( first seen in Kotlin?) we
 
 Often _it_ is identical to _this_/_self_ unless there is another object in scope, in which _this_/_self_ are to be used. What might seem slightly complicated comes very naturally when applied.
 
+In cases where there is an ambiguity we have
+### Compile time ambiguity resolution
+Instead of throwing a compile error when faced with ambiguities, the compiler simply asks for the intended meaning and, if desired, writes that resolution to a cache, to a comment or even back to the source code.
+
 ### To keyword
 '**to**' keyword to define verb functions
 ```angle
