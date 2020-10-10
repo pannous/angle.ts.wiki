@@ -1,1 +1,0 @@
-See [[inventions]] and [[adoptions]]
