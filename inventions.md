@@ -20,11 +20,13 @@ To square a number: return it times it
 ```
 
 ### Of keyword
-Inverse dot: `a.b is b of a`
+Inverse dot: `a.b is b of a`  
 Also works in assignments and definitions:  
-`square of number = it*it`
+`square of number = it*it`  
+Which is just the bracket less version of:
+`square(number) = it*it`
 
-In fact this is the preferred way to define property methods out of scope. In scope it would look like this:
+In fact this is the preferred way to define (property) methods out of scope. In scope it would look like this:
 
 ### Smart scopes
 ```
@@ -33,6 +35,7 @@ Number {
 }
 ```
 
+[[Todo]] it ambiguity in nested scopes
 
 ### Code completion on dispatch methods
 ```angle
