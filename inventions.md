@@ -26,7 +26,12 @@ Merge the concept of type and variable (name) in simple functions:
 To assign a photo to a contact:
 contact.image = photo
 ```
-Here both photo and contact act as matching types and as variable identifiers. What sounds pretty complicated is very obvious in code (see above). In cases of ambiguity one can explicitly access types as such:
+Here both photo and contact act as matching types and as variable identifiers. What sounds pretty complicated is very obvious in code (see above). 
+
+The precise semantics of the above function can be specified later, for example by declaring 
+`a photo is an image` given maybe `image type is UIimage`
+
+In cases of ambiguity one can explicitly access types as such:
 ```angle
 contact.kind = Photo
 contact.kind = photo type
