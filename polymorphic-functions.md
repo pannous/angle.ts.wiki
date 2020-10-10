@@ -20,4 +20,7 @@ bar of string = its length
 bar of any = 1 
 ```
 
-This kind of overloading / polymorphism is called [[multiple dispatch]] if more arguments are involved
+This kind of overloading / polymorphism is called [[multiple dispatch]] if more arguments are involved.
+Unlike in object orientated languages multiple dispatch functions can "belong" to multiple objects.
+
+For example a generic function `slice fruit with tool {...}` would live outside the fruit and tool classes and be applicable to both.
