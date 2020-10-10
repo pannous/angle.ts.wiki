@@ -1,6 +1,6 @@
 ### Adoptions 
 Not new inventions, but cherry-picking the most beautiful, powerful and sane features of other modern programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java.
-Those [[adoptions]] include **it** keyword in closures, multiple dispatch, optional typing, self hosting (secondary goal to not bias language design)
+Those [adoptions](features) include **it** keyword in closures, multiple dispatch, optional typing, self hosting (secondary goal to not bias language design)
 
 ### It keyword
 The **it** keyword in closures was a great invention ( first seen in Kotlin?) we extend this to much wider user cases, in fact **it** becomes the catch all keyword for the current object, variable or result; where Julia has _ans_ etc. 
