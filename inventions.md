@@ -1,4 +1,8 @@
+### To keyword
 '**to**' keyword to define verb functions
+```angle
+To square a number: return it times it
+```
 
 ### Match by type name:
 Merge the concept of type and variable (name) in simple functions:
