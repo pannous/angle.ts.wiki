@@ -1,1 +1,1 @@
-[[_it_]] [[ambiguity]] in nested scopes
+[[it]] [[ambiguity]] in nested scopes
