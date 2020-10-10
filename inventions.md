@@ -3,7 +3,11 @@ Not new inventions, but cherry-picking the most beautiful, powerful and sane fea
 Those [[adoptions]] include **it** keyword in closures, multiple dispatch, optional typing, self hosting (secondary goal to not bias language design)
 
 ### It keyword
-The **it** keyword in closures was a great invention ( first seen in Kotlin?) we extend this to much wider user cases, in fact **it** becomes the catch all keyword for the current object, variable or result; where Julia has _ans_ etc.
+The **it** keyword in closures was a great invention ( first seen in Kotlin?) we extend this to much wider user cases, in fact **it** becomes the catch all keyword for the current object, variable or result; where Julia has _ans_ etc. 
+
+`square of number = it*it`
+
+Often _it_ is identical to _this_/_self_ unless there is another object in scope, in which _this_/_self_ are to be used. What might seem slightly complicated comes very naturally when applied.
 
 ### To keyword
 '**to**' keyword to define verb functions
@@ -13,7 +17,7 @@ To square a number: return it times it
 
 ### Of keyword
 Inverse dot: `a.b is b of a`
-Also works in assignments and definitions:
+Also works in assignments and definitions:  
 `square of number = it*it`
 
 In fact this is the preferred way to define property methods out of scope. In scope it would look like this:
