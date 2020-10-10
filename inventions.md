@@ -2,11 +2,29 @@
 Not new inventions, but cherry-picking the most beautiful, powerful and sane features of other modern programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java.
 Those [[adoptions]] include **it** keyword in closures, multiple dispatch, optional typing, self hosting (secondary goal to not bias language design)
 
+### It keyword
+The **it** keyword in closures was a great invention ( first seen in Kotlin?) we extend this to much wider user cases, in fact **it** becomes the catch all keyword for the current object, variable or result; where Julia has _ans_ etc.
+
 ### To keyword
 '**to**' keyword to define verb functions
 ```angle
 To square a number: return it times it
 ```
+
+### Of keyword
+Inverse dot: `a.b is b of a`
+Also works in assignments and definitions:
+`square of number = it*it`
+
+In fact this is the preferred way to define property methods out of scope. In scope it would look like this:
+
+### Smart scopes
+```
+Number {
+ Square = it*it
+}
+```
+
 
 ### Code completion on dispatch methods
 ```angle
@@ -35,6 +53,12 @@ contact.image = photo
 
 ### keywords
 Reserve all pronouns propositions and particles as [Keywords](https://github.com/pannous/angle/blob/master/angle/english_tokens.py)
+Once a word is defined as class it becomes a semi keyword in that properties/methods get assigned to the class:
+```
+Integers are numbers
+Number a = 3
+square of number = it*it
+```
 
 ### Indexing with '#'
 Colors = red, green, blue  
