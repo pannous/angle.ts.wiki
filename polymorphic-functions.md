@@ -19,3 +19,5 @@ bar of float = it / 2.0
 bar of string = its length
 bar of any = 1 
 ```
+
+This kind of polymorphism is called [[multiple dispatch]] if more arguments are involved
