@@ -24,3 +24,5 @@ This kind of overloading / polymorphism is called [[multiple dispatch]] if more 
 Unlike in object orientated languages multiple dispatch functions can "belong" to multiple objects.
 
 For example a generic function `slice fruit with tool {...}` would live outside the fruit and tool classes and be applicable to both.
+
+One big disadvantage of the functional approach, besides discoverability, is lack of encapsulation and private access. This can be alleviated with modules (in case of Julia)
