@@ -11,6 +11,6 @@ contact.image = photo
 ### keywords
 Reserve all pronouns propositions and particles as [Keywords](https://github.com/pannous/angle/blob/master/angle/english_tokens.py)
 
-### Indexing with #
-Colors = red, green, blue
+### Indexing with '#'
+Colors = red, green, blue  
 Color#1 is red
