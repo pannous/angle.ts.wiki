@@ -19,6 +19,22 @@ Instead of throwing a compile error when faced with ambiguities, the compiler si
 To square a number: return it times it
 ```
 
+### Match by type name:
+Merge the concept of type and variable (name) in simple functions:
+
+```angle
+To assign a photo to a contact:
+contact.image = photo
+```
+Here both photo and contact act as matching types and as variable identifiers. What sounds pretty complicated is very obvious in code (see above). In cases of ambiguity one can explicitly access types as such:
+```angle
+contact.kind = Photo
+contact.kind = photo type
+contact.kind = type of photo
+```
+
+type of photo resolves to Photo type regardless of whether a photo variable is in context or not.
+
 ### Of keyword
 Inverse dot: `a.b is b of a`  
 Also works in assignments and definitions:  
@@ -54,13 +70,6 @@ square of <tab>
 square of x is 9
 ```
 
-### Match by type name:
-Merge the concept of type and variable (name) in simple functions:
-
-```angle
-To assign a photo to a contact:
-contact.image = photo
-```
 
 ### keywords
 Reserve all pronouns propositions and particles as [Keywords](https://github.com/pannous/angle/blob/master/angle/english_tokens.py)
