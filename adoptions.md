@@ -2,6 +2,7 @@ Not new [[inventions]], but cherry-picking the most beautiful, powerful and sane
 ### As for typing
 ```x as number = 9```
 ```number x = 9```
+`x is number 3`
 Because of [[optional typing]] and [[type inference]] this is mostly superfluous, but can speed up compile time and stabilize APIs.
 
 ### it keyword in closures
