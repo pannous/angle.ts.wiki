@@ -4,6 +4,7 @@ dot syntax https://github.com/JuliaLang/julia/issues/37993
 
 Use objects to find functions, FFS
 ```
+using Dates
 t=DateTime(2013,7,1,12)
 Dates.year(t)
 ```
