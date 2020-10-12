@@ -3,7 +3,8 @@
 dot syntax https://github.com/JuliaLang/julia/issues/37993
 
 Use objects to find functions, FFS
-```t=DateTime(2013,7,1,12)
+```
+t=DateTime(2013,7,1,12)
 Dates.year(t)
 ```
 should be `t.year`
