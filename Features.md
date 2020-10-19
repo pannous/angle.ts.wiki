@@ -11,12 +11,22 @@ Because of [[optional typing]] and [[type inference]] this is mostly superfluous
 Similar to how the '+' operator is just a synonym for the overloadable _add_ function, if one says `9 as string` it calls a `convert` function if available. In this case `convert number to string: return atoi(number)`
 ### operators
 Like in swift and julia, most unicode symbols can be used as operators or functions.
-Angle goes one step further and lets you define **infix and suffix** operators with precedence on the spot.
+Angle goes one step further and lets you define **prefix**, **infix** and **suffix** operators with precedence on the spot.
 Now we can define within the language, without bloating the parts o and compile:
 ```
-suffix operator ++ of a number reference n := n=n+1
+prefix operator ++ of a number reference n := increase n by one 
+operator ++ has precedence above operator *
+
 ```
 This is very important and central to the language as making operator precedence a first class citizen makes much of the language seem less ad hoc, but instead like lisp complex syntax arises from very simple _first principles_.
+
+The `operator` keyword takes any symbol and treats it as quoted, similar to the `function` and `import` keyword.
+Should we turn this into a general language feature?
+`function blah of symbol =... ?`
+
+
+
+
 ### it keyword in closures
 ### multiple dispatch
 ### optional typing
