@@ -9,7 +9,14 @@ Adaptions Are Not new [[inventions]], but cherry-picking the most beautiful, pow
 `x is a number`
 Because of [[optional typing]] and [[type inference]] this is mostly superfluous, but can speed up compile time and stabilize APIs.
 Similar to how the '+' operator is just a synonym for the overloadable _add_ function, if one says `9 as string` it calls a `convert` function if available. In this case `convert number to string: return atoi(number)`
-
+### operators
+Like in swift and julia, most unicode symbols can be used as operators or functions.
+Angle goes one step further and lets you define **infix and suffix** operators with precedence on the spot.
+Now we can define within the language, without bloating the parts o and compile:
+```
+suffix operator ++ of a number reference n := n=n+1
+```
+This is very important and central to the language as making operator precedence a first class citizen makes much of the language seem less ad hoc, but instead like lisp complex syntax arises from very simple _first principles_.
 ### it keyword in closures
 ### multiple dispatch
 ### optional typing
