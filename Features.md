@@ -8,6 +8,7 @@ Adaptions Are Not new [[inventions]], but cherry-picking the most beautiful, pow
 `x is number`
 `x is a number`
 Because of [[optional typing]] and [[type inference]] this is mostly superfluous, but can speed up compile time and stabilize APIs.
+Similar to how the '+' operator is just a synonym for the overloadable _add_ function, if one says `9 as string` it calls a `convert` function if available. In this case `convert number to string: return atoi(number)`
 
 ### it keyword in closures
 ### multiple dispatch
