@@ -1,4 +1,4 @@
-Julia is by far the most beautiful, powerful and promising new language on the horizon.
+[Julia](https://github.com/JuliaLang/julia) is by far the most beautiful, powerful and promising new language on the horizon.
 
 It does many things right like swift, but based on more mathematical and thus sounder fundamentals.
 
