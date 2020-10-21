@@ -11,10 +11,11 @@ Once they have decided upon which of the four proposals is most suitable it's ti
 keyword as synonym or implemented as an alternative variant so that one gets the best of both worlds.
 
 ### Things that could be better in Julia  
-`and` / `or` keywords for the ugly && ||
-Types are note Covariant!
-Point{Real} <: Point{Number} NOT!!
-This leads to many GO like re-implementations!
+`and` / `or` keywords for the ugly && ||  
+
+Types are not Covariant!  
+Point{Real} <: Point{Number} NOT!!  
+This leads to many GO like re-implementations!  
 
 `Pair{String,String} isa Pair == false`  WTF
 
