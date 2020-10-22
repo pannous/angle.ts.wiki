@@ -2,6 +2,8 @@
 
 It does many things right like swift, but based on more mathematical and thus sounder fundamentals.
 
+It even [runs in wasm](https://keno.github.io/julia-wasm/website/repl.htm), 42MB with batteries included, [tree shaking](https://github.com/JuliaLang/julia/issues/33670) on the [radar](https://github.com/JuliaLang/julia/pull/32273): 
+
 However it is struggling with some functional concepts such as currying:
 https://github.com/JuliaLang/julia/pull/24990#issuecomment-605531476
 
