@@ -14,6 +14,10 @@ keyword as synonym or implemented as an alternative variant so that one gets the
 
 ## Things that could be better in Julia  
 
+### Speeed
+
+While Julia is _potentially_ much faster than Python, practically it is very lagging, (using Unitful.DefaultSymbols takes 5 sec) ...
+
 ### Nice pythonesque names
 `and` / `or` keywords for the ugly && ||  (standard now in c++, swift)
 
