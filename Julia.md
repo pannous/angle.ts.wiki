@@ -10,15 +10,29 @@ As noted by the zig community this is mostly the result of mixing imperative wit
 Once they have decided upon which of the four proposals is most suitable it's time to introduce the **it**
 keyword as synonym or implemented as an alternative variant so that one gets the best of both worlds.
 
-### Things that could be better in Julia  
+## Things that could be better in Julia  
+
+### Nice pythonesque names
 `and` / `or` keywords for the ugly && ||  
+
+### data as first class citizen
+Sadly, Julia does not treat general data as first class citizen, at least not as beautifully as js, where you can just define an object like
+```
+address={street:"blapath 1"}
+contact={name:"James" address}
+contact.number=12345
+```
+Such data definition an manipulation facilities look rather ugly in Julia with either immutable tuples, or horrible contact=Dict( :name => "James ) , where you can't even access the name with contact.name or contact["name"].
+
+## Proper/sane inheritance
+`Pair{String,String} isa Pair == false`  WTF
 
 Types are not Covariant!  
 Point{Real} <: Point{Number} NOT!!  
+
 This leads to many GO like re-implementations!  
 
-`Pair{String,String} isa Pair == false`  WTF
-
+## Discoverability 
 dot syntax https://github.com/JuliaLang/julia/issues/37993
 
 Use objects to find functions, FFS
@@ -29,4 +43,5 @@ Dates.year(t)
 ```
 should be `t.year`
 
+## Other
 `include("lexer.jl")` => `include lexer.jl` or just `include lexer`
