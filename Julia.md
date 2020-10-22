@@ -25,7 +25,7 @@ While Julia is _potentially_ much faster than Python, practically it is very lag
 Sadly, Julia does not treat general data as first class citizen, at least not as beautifully as js, where you can just define an object like
 ```
 address={street:"blapath 1"}
-contact={name:"James" address}
+contact={name:"James", address}
 contact.number=12345
 ```
 Such data definition an manipulation facilities look rather ugly in Julia with either immutable tuples, or horrible contact=Dict( :name => "James ) , where you can't even access the name with contact.name or contact["name"].
