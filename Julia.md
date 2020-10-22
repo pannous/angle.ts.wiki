@@ -13,7 +13,7 @@ keyword as synonym or implemented as an alternative variant so that one gets the
 ## Things that could be better in Julia  
 
 ### Nice pythonesque names
-`and` / `or` keywords for the ugly && ||  
+`and` / `or` keywords for the ugly && ||  (standard now in c++, swift)
 
 ### data as first class citizen
 Sadly, Julia does not treat general data as first class citizen, at least not as beautifully as js, where you can just define an object like
