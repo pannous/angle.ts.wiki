@@ -1,7 +1,9 @@
 Welcome to the angle wiki!
 
-[[polymorphic functions]]
+[[polymorphism]]
 
 [[inventions]]
 
-[[adaptions]]
+[[features]]
+
+[[choices]]
