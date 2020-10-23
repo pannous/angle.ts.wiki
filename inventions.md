@@ -88,3 +88,8 @@ square of number = it*it
 ### Indexing with '#'
 Colors = red, green, blue  
 Color#1 is red
+
+### universal in-place assignment
+Just like in Julia anything can be made into an operator.
+Each operator automatically works with assignment: `a ⊛= b` is always a shorthand for `a = a ⊛ b`.
+If a was not [[mutable]] the same error occurs.
