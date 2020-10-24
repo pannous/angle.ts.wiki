@@ -1,3 +1,5 @@
+# Features of the Angle programming language
+
 ## Adaptions
 
 Adaptions and [[guiding principles]] are not new [[inventions]], but cherry-picking the most beautiful, powerful and sane [[features]] of other modern programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java. Those adoptions include 
@@ -5,6 +7,10 @@ Adaptions and [[guiding principles]] are not new [[inventions]], but cherry-pick
 `use units` looks up package units in default packages, local packages and online resources like
 http://github.com/angle/units and other sources. Downloading, compilation, installation and caching will happen in the background and usually should not need user intervention.
 The mapping of package names to versions and sources can of course be configured in [[package files]].
+
+### Speakablity
+Angle most important [[guiding principles]] are Speakablity and mathematical soundness. Kotlin and ruby are cute languages, but fail at basic mathematical principles such as logical operator precedence/associativity.
+While pronounciability of the code and mathematical brevity seem to be conflicting interests, beauty appears where both principles can be united:
 
 ### Extended unicode
 Julia made the beginning with allowing \alpha in the console (repl), now this approach shall become universally available in language identifiers and template strings:
@@ -20,14 +26,16 @@ The map of unicode names to code points is extensive (adding custom names availa
 The pure ascii representations such as `4\{beta}+1` shall be called **UTF-code**. Our strings contain a bit to denote this data type.
 
 
-### As for typing
-```x as number = 9```
-```number x = 9```
-`x is number 9`
-`x is number`
-`x is a number`
-Because of [[optional typing]] and [[type inference]] this is mostly superfluous, but can speed up compile time and stabilize APIs.
-Similar to how the '+' operator is just a synonym for the overloadable _add_ function, if one says `9 as string` it calls a `convert` function if available. In this case `convert number to string: return atoi(number)`
+For (variable) identifiers and operators we even go one step further:
+Special unicode/ascii signs are universally equivalent in almost every respect:
+`1 + 2 == 1 add 2 ` in the earliest layers of the compiler, and indistinguishable by default (unless one really needs to know).
+
+This requires a sound operator precedence system:
+
+
+
+
+
 ### operators
 Like in swift and julia, most unicode symbols can be used as operators or functions.
 Angle goes one step further and lets you define **prefix**, **infix** and **suffix** operators with precedence on the spot.
@@ -43,10 +51,27 @@ The `operator` keyword takes any symbol and treats it as quoted, similar to the 
 Should we turn this into a general language feature?
 `function blah of symbol =... ?`
 
+### _As_ keyword for typing
+```x as number = 9```
+```number x = 9```
+`x is number 9`
+`x is number`
+`x is a number`
+Because of [[optional typing]] and [[type inference]] this is mostly superfluous, but can speed up compile time and stabilize APIs.
+Similar to how the '+' operator is just a synonym for the overloadable _add_ function, if one says `9 as string` it calls a `convert` function if available. In this case `convert number to string: return atoi(number)`
 
+### of keyword
+name **of** person = person.name   
+`person.name == name of person`
+What else needs to be said?
 
+By the way this is a beautiful example where readability, pronounceability and brevity can all be achieved at once.
 
 ### it keyword in closures
+This little invention makes closures so much more beautiful:
+map contracts to name of it
+
+
 ### multiple dispatch
 ### optional typing
 ### copy on write 
