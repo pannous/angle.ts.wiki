@@ -28,3 +28,7 @@ Unlike in object orientated languages multiple dispatch functions can "belong" t
 For example a generic function `slice fruit with tool {...}` would live outside the fruit and tool classes and be applicable to both.
 
 One big disadvantage of the functional approach, besides discoverability, is lack of encapsulation and private access. This can be alleviated with modules (in case of Julia)
+
+
+### return type polymorphism
+
