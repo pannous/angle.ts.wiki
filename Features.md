@@ -85,6 +85,22 @@ to render text as pdf:
 
 Again using [types as parameter names](inventions)
 
+Thanks to **return** [[polymorphism]], the concepts of arguments, functions and their return type become unified in a general [matching](matching) framework:
+```
+to render text as docx:
+ return createDocx(text)
+
+render "hello" as pdf
+type of result == pdf
+
+docx example = render "hello MS"
+
+render "now what"   # error or interactive compiler question: 
+# 1. render text as docx or 
+# 2. render text as pdf
+
+```
+
 ### of keyword
 name **of** person = person.name   
 `person.name == name of person`
@@ -93,9 +109,15 @@ What else needs to be said?
 By the way this is a beautiful example where readability, pronounceability and brevity can all be achieved at once.
 
 ### it keyword in closures
-This little invention makes closures so much more beautiful:
-map contracts to name of it
+This little invention makes closures so much more beautiful:  
+`map contracts to name of it`
 
+### its/their keyword
+The following are equivalent:
+`map(contacts, {c in c.name})` # old swift style
+`map contacts {.name}`
+`map contacts to name of it`
+`map contacts to its name`
 
 ### multiple dispatch
 ### optional typing
