@@ -1,6 +1,23 @@
 ## Adaptions
 
 Adaptions and [[guiding principles]] are not new [[inventions]], but cherry-picking the most beautiful, powerful and sane [[features]] of other modern programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java. Those adoptions include 
+### online packages
+`use units` looks up package units in default packages, local packages and online resources like
+http://github.com/angle/units and other sources. Downloading, compilation, installation and caching will happen in the background and usually should not need user intervention.
+The mapping of package names to versions and sources can of course be configured in [[package files]].
+
+### Extended unicode
+Julia made the beginning with allowing \alpha in the console (repl), now this approach shall become universally available in language identifiers and template strings:
+```
+\alpha = `4\beta+1`
+α=="4β+1"  #true
+\beta = \{aleph}a
+β = אa
+```
+
+The map of unicode names to code points is extensive and can
+
+
 ### As for typing
 ```x as number = 9```
 ```number x = 9```
