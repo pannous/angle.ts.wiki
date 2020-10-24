@@ -78,8 +78,10 @@ Following the above equivalence of certain symbols with [[keywords]], 'as' is th
 Because of [[optional typing]] and [[type inference]] this is mostly superfluous, but can speed up compile time and stabilize APIs.
 Similar to how the '+' operator is just a synonym for the [overloadable](polymorphism) _add_ function, if one says `9 as string` it calls a `convert` function if available. In this case `convert number to string: return atoi(number)`.
 As is a bit of a special case because it also denotes return types and arguments:
+```
 to render text as pdf:
  return createPdf(text)
+```
 
 Again using [types as parameter names](inventions)
 
