@@ -32,3 +32,24 @@ One big disadvantage of the functional approach, besides discoverability, is lac
 
 ### return type polymorphism
 
+Thanks to return polymorphism, the concepts of arguments, functions and their return type become unified in a general [[matching]] framework:
+
+```
+to render text as pdf:
+ return createPdf(text)
+
+to render text as docx:
+ return createDocx(text)
+
+render "hello" as pdf
+type of result == pdf
+
+docx example = render "hello MS"
+
+render "now what"   # error or interactive compiler question: 
+# 1. render text as docx or 
+# 2. render text as pdf
+```
+
+Again using [types as parameter names](inventions).
+PS: the [[return]] statement here is superfluous and just for clarification purposes.
