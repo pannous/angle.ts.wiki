@@ -67,13 +67,21 @@ when does code get executed or data get evaluated to final objects?
 This warrants a chapter of its own
 
 ### _As_ keyword for typing
+Following the above equivalence of certain symbols with [[keywords]], 'as' is the equivalent of '::' in julia.
+
 ```x as number = 9```
 ```number x = 9```
 `x is number 9`
 `x is number`
 `x is a number`
+
 Because of [[optional typing]] and [[type inference]] this is mostly superfluous, but can speed up compile time and stabilize APIs.
-Similar to how the '+' operator is just a synonym for the overloadable _add_ function, if one says `9 as string` it calls a `convert` function if available. In this case `convert number to string: return atoi(number)`
+Similar to how the '+' operator is just a synonym for the [overloadable](polymorphism) _add_ function, if one says `9 as string` it calls a `convert` function if available. In this case `convert number to string: return atoi(number)`.
+As is a bit of a special case because it also denotes return types and arguments:
+to render text as pdf:
+ return createPdf(text)
+
+Again using [types as parameter names](inventions)
 
 ### of keyword
 name **of** person = person.name   
