@@ -15,7 +15,9 @@ Julia made the beginning with allowing \alpha in the console (repl), now this ap
 β = אa
 ```
 
-The map of unicode names to code points is extensive and can
+The map of unicode names to code points is extensive (adding custom names available) but can be omitted in compiled backends: It is mostly sufficient to handle those in the fronend.
+
+The pure ascii representations such as `4\{beta}+1` shall be called **UTF-code**. Our strings contain a bit to denote this data type.
 
 
 ### As for typing
