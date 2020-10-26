@@ -1,6 +1,9 @@
+Code is Data that is charged.
+Code that is evaluated is Data.
+
 Objects are generally kept in their symbolic form until their lazy evaluation can no longer be delayed.
 
-In root contexts objects get fully evaluated.
+In root contexts and function calls objects get fully evaluated.
 Root contexts are the shell, files and the main function.
 
 ```
@@ -18,10 +21,14 @@ y*y
 6*6
 36
 ```
-To see the final value of o=z directly, objects are evaluated with o() o? or o!
+To see the final value of directly, objects are evaluated with o() o? or o!
+```
+>>> z!
+36
+```
 The shell also has a _direct_ mode in which the intermediate steps are omitted and just the final value is printed. Which way is default can be configured.
 
-Objects being charged means that data is treated as code, and that their symbol gets evaluated.
+Objects being **charged** means that data is treated as code, and that their symbol gets evaluated.
 
 ```
 help={info:"there is no help "}
@@ -54,3 +61,17 @@ If in doubt, objects can be evaluated on the spot (in the current [[context]]) w
 
 The lisp concepts of quoted code as data closely resemble Angle's concept of uncharged symbols aka data.
 [Unlike lisp](https://stackoverflow.com/questions/18515295/why-isnt-there-an-unquote-lisp-primitive) in Angle charging and unchanging (un-quoting and quoting) are equal parts of the language.
+
+While lisp is "function default" angle is "data default", that is: anything which is not a [[function]] is treated as data, unless (explicitly) evaluated in which case that data is treated as code.
+
+The difference between code and charged symbols is subtle: A symbol which holds data is code once the symbol is evaluated. A charged symbol gets evaluated whenever it occurs. Code gets evaluated without being attached to a symbol. What sounds complicated shall be obvious in the examples from above
+```
+help={info:"there is no help "} # data
+help={info:{get help}}  # data until evaluated with help!
+help={info:{get help!}}  # data with value of `get help`
+to help={print "there is no help "} # charged symbol, call with help! or just `help`
+info:{get help} # code evaluated on the spot
+```
+
+() denotes code by default
+{} denotes data by default
