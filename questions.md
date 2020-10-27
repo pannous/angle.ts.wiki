@@ -40,7 +40,7 @@ The seemingly harmless variants
 
 still beg the question if the key of attributes is its index or itself:  
 * Peter[funny]=true
-* Peter[0] == funny
+* Peter[0] == funny  
 solution: the last case only arises with
 ```for index i,v of xs``` 
 in which case even the index of _wife_ is returned as a number (3)
