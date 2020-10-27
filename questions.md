@@ -13,15 +13,31 @@ The attributes funny, smart can act both as keys and values:
 the first variant seems not natural and thus should receive a special syntax.
 ``for each index in peter``
 the other one should be default:
+
 `for each property in peter`
 `for each key in peter`
 `for each value in peter` sic!!
 `for each attribute in peter`
 `for each field in peter`
+
 `for each property of peter`
 `for each key of peter`
 `for each value of peter` sic!!
 `for each attribute of peter`
 `for each field of peter`
+
 or, consistent with java script: just
-for x of peter
+`for x of peter`
+
+That sounds like a solution to the mixed iteration problem: Using js `for i in xs ` yields a compiler warning or error: "iteration over index needs special qualifier, did you mean:  
+1. for index i of xs
+1. for property x in xs ==
+1. for x of xs
+
+The seemingly harmless variants  
+1. for key, value in xs
+1. for key k in xs
+
+still beg the question if the key of attributes is its index or itself:  
+* Peter[0] == funny
+* Peter[funny]=true
