@@ -1,4 +1,9 @@
 # open questions
+
+## early operator notation or late expression evalutation
+`a{x:1} != a {x:1}` but {x:1} becomes child of a  
+`a{x:1} == a:{x:1}` ?
+
 ## fundamental data type
 we found that lisp lacked the builtin map primitive, all map implementations feel like second class citizens.
 we found that triple stores rarely lacks support for n-tuples like "yesterday the green cat jumped over the black fence".
