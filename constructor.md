@@ -24,7 +24,11 @@ There are situations where objects are meant to be [[immutable]] or non-[[extend
 ```
 class person{
   name!
+  parent?
   address
 }
 ```
 Now every construction person{name:"blah"} must provide the name argument/field property.
+
+The [[optional]] default for class fields is opposite to the function argument defaults, where un-required args can be marked with '?' or with default value. 
+`function log(n, base=10)=…`
