@@ -1,3 +1,3 @@
 Angle shamelessly has many situations with significant white-space:
 * `2x ≠ [2 x]` implicit multiplication vs lists
-* 1 + 1 vs 1 +1 == [1 1] (addition vs sign)
+* `1 + 1 ≠ 1 +1 == [1 1]` (addition vs sign)
