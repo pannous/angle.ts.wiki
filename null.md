@@ -1,0 +1,1 @@
+null, nil, ø is a [[falsey]] keyword / constant, which can be avoided with [[optional]] [[typing]]
