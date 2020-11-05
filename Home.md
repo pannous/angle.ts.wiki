@@ -15,6 +15,15 @@ movie-time (user:{name, address: zip} ) = ...
 
 Nested optionality thanks to Rick Hickey from closure
 
+These required attributes can also be inferred from the compiler:
+```movie-time(user)=print its name + its zip
+peter{lastname=fox zip=1234}
+movie-time(peter) // compiler warning/error: movie time requires peter to have a name
+// extra: did you mean lastname?
+```
+
+
+
 [[polymorphism]]
 
 [[inventions]]
