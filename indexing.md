@@ -11,8 +11,8 @@ Angle offers
 * a in {a:1 b:2} == 1
 * a of {a:1 b:2} == 1
 
-The bracket version allows complex expressions, whereas `'#' 'in' and 'of'` [bind](precedence) tightly, so
-`1 + 1 in {1:2} == 1 + {1:2}['1'] == 1+1`
+The bracket version allows complex expressions, whereas `'#' 'in' and 'of'` [bind](precedence) tightly, so  
+`1 + 1 in {1:2} == 1 + {1:2}['1'] == 1+2`
 
 `{a:1 b:2}[a]` is related to [[pattern]] [[matching]] and [[evaluation]]
 `{a:1 b:2}(a)`
