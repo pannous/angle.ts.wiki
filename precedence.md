@@ -1,0 +1,2 @@
+Custom precedence of custom operators is a [[first class citizen]] and key [[feature]] of the [angle](Home) programming language.
+It makes many [[macros]] unnecessary and instead allows building elegant code from [[first principles]]
