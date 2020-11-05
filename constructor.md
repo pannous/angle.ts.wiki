@@ -33,8 +33,9 @@ Now every construction `person{name:"blah"}` must provide the name argument/fiel
 The [[optional]] default for class fields is opposite to the function argument defaults, where un-required args can be marked with '?' or with default value. 
 `function log(n, base=10)=…`
 
-To avoid senseless redundant constructors, given fields _need not be set by the constructors_!!
-Only if special logic on the fields is desired, can they be set:
+To avoid senseless redundant constructors, given fields _need not be explicitly set by the constructors_!!  
+Instead all data given to the constructor gets matched automatically to the fields (as seen above in person{address=…} )  
+Only if special logic on the fields is desired, can they be set:  
 ```
 class person{
   init(name){
