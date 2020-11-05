@@ -12,9 +12,10 @@ person{name:"Joe" number:12345 address:{street=…}}
 * every [[code]] with a local-only binding is a [[closure]]
 
 ## Significant colon
-There is a subtle difference between
+There is a subtle difference between  
 `person{name:"Joe" address{street:"no way 123"}}`  
 `person:{name="Joe" address:{street="no way 123"}}`  
+
 While both construct an object `person`, the variant with colon constructs pure data while the variant without colon constructs the person **via a [[constructor]]**, if available.
 
 So if previously [[type]] person is defined like
