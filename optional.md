@@ -1,3 +1,5 @@
+optional [[types]] and [[schemes]]
+
 To avoid null errors Angle offers the swift way
 ```
 class car{
@@ -13,9 +15,13 @@ age of car with year = car.year
 age of car{year} = car.year
 ```
 
-The [[scheme]] of the type can be deep:
+The [[scheme]] of the type can be deep:   
 ```arrival time of package{destination{address{zip or street}}} = calculate distance to zip …```
+To avoid redundancy, the type scheme leafs act as local symbols, so in the above example 'zip' is available to the block.
 
+The [[untyped]] variant would just be
+```arrival time of package is calculate distance to its zip```
+Relying on deep [[accessor]] [[indexing]] 
 
 make optionally as `unknown` default but enable way to specify the requirement of fields:
 ```
