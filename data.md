@@ -11,6 +11,13 @@ person{name:"Joe" number:12345 address:{street=…}}
 * every [[block]] with concrete binding is [[code]]
 * every [[code]] with a local-only binding is a [[closure]]
 
+## Significant colon
+There is a subtle difference between
+`person{name:"Joe" address{street:"no way 123"}}`
+`person:{name="Joe" address:{street="no way 123"}}`
+While both construct an object `person`, the variant with colon constructs pure data while the variant without colon constructs the person **via a [[constructor]]**, if available.
+
+
 Apart from the above canonical format, Angle can also consume [[lisp]]/[mark](https://github.com/pannous/mark)/polish-notation style data:  
 ```(person (name Joe))```
 
