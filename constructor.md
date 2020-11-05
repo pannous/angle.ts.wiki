@@ -28,7 +28,21 @@ class person{
   address
 }
 ```
-Now every construction person{name:"blah"} must provide the name argument/field property.
+Now every construction `person{name:"blah"}` must provide the name argument/field property.
 
 The [[optional]] default for class fields is opposite to the function argument defaults, where un-required args can be marked with '?' or with default value. 
 `function log(n, base=10)=…`
+
+To avoid senseless redundant constructors, given fields _need not be set by the constructors_!!
+Only if special logic on the fields is desired, can they be set:
+```
+class person{
+  init(name){
+    this.name=name.upperCase
+ }
+}
+```
+In general, this special logic is to be avoided and it is often a sign of bad style.
+
+Instead it should be moved to class functions, traits or even avoided altogether if there are generalized functions for those fields: 
+``` print capitalized name of person ```
