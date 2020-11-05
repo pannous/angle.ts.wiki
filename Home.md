@@ -13,6 +13,8 @@ julia style
 movie-time (user:{name, address: zip} ) = ...
 ```
 
+Nested optionality thanks to Rick Hickey from closure
+
 [[polymorphism]]
 
 [[inventions]]
