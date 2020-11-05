@@ -1,5 +1,7 @@
 # Truthiness in angle
 Angle stays close to python truthiness: 
+
+[[Falsey]] values are:
 ```
 ''==false
 0==false
