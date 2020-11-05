@@ -85,9 +85,17 @@ Number a = 3
 square of number = it*it
 ```
 
-### Indexing with '#'
+### [[Indexing]] with '#'
 Colors = red, green, blue  
 Color#1 is red
+
+### [[Indexing]] with '[[in]]' '[[of]]' '[[from]]'
+`friends = { peter{wife:jule} karl{existent:false}}`
+* peter from friends == friends[peter]
+* peter of friends == friends[peter]
+* peter in friends == friends[peter]
+* friends.peter == friends[peter]
+
 
 ### universal in-place assignment
 Just like in Julia anything can be made into an operator.
