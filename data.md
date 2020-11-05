@@ -11,7 +11,7 @@ person{name:"Joe" number:12345 address:{street=…}}
 * every [[block]] with concrete binding is [[code]]
 * every [[code]] with a local-only binding is a [[closure]]
 
-Apart from the above canonical format, Angle can also consume [[lisp]]/[mark](https://github.com/pannous/mark)/polish-notation style data:
+Apart from the above canonical format, Angle can also consume [[lisp]]/[mark](https://github.com/pannous/mark)/polish-notation style data:  
 ```(person (name Joe))```
 
 Since these formats have different semantics, the lisp style needs a special keyword to activate the slightly modified parser.
