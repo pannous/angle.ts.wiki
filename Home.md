@@ -22,7 +22,7 @@ movie-time(peter) // compiler warning/error: movie time requires peter to have a
 // extra: did you mean lastname?
 ```
 
-
+[[null]] [[optional]] [[typing]]
 
 [[polymorphism]]
 
@@ -31,3 +31,5 @@ movie-time(peter) // compiler warning/error: movie time requires peter to have a
 [[features]]
 
 [[choices]]
+
+[[questions]]
