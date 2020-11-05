@@ -15,7 +15,7 @@ age of car with year = car.year
 age of car{year} = car.year
 ```
 
-The [[scheme]] of the type can be deep:   
+The [[scheme]] of the type can be adhoc and deep within function declarations:   
 ```arrival time of package{destination{address{zip or street}}} = calculate distance to zip …```
 To avoid redundancy, the type scheme leafs act as local symbols, so in the above example 'zip' is available to the block.
 
