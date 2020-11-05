@@ -9,7 +9,7 @@ age of car with year = car.year
 age of car{year} = car.year
 ```
 
-Now the function age is applicable to all classes and sub-classes of 'car' _provided they have a year property_!
+Now the function `age` is applicable to all classes and sub-classes of `car` _provided they have a year property_!
 
 
 The [[scheme]] of the type can be adhoc and deep within function declarations:   
