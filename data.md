@@ -5,8 +5,18 @@ person{name="Joe"}
 person{name:"Joe" number:12345 address:{street=…}}
 ```
 
+Everything is a [[node]] internally.
+Nodes have internal primitive [[types]]:
+{} [[objects]], [] [[patterns]] and () [[groups]]
+Denoted by different braces: {} [] ()
+In data, without [[evaluation]] these groupings are similar:
+`{1 2 3} [1 2 3] (1 2 3)` all denote a [[list]] with 3 elements.
+`{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements.
 
-[[block]], [[code]] and [[closure]] are very similar concepts:  
+However upon [[evaluation]], [[compilation]] and [[interpretation]] they can have different semantics.
+`{}` is the most ambitious of those three groupings:
+
+[[block]], [[code]] and [[closure]] denoted by `{}` are very similar concepts:  
 * every [[data]] with the intention of being [evaluated](evaluation) is a [[block]]
 * every [[block]] with concrete binding is [[code]]
 * every [[code]] with a local-only binding is a [[closure]]
