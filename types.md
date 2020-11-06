@@ -1,0 +1,15 @@
+[[data]] in angle is a tree of [[nodes]]
+
+A node has a [[type]], which is itself a node.
+A node has these different internal primitive types(kinds), all aligning to 64 bits in the form of [[smart pointers]]:
+
+[[NodeTypes.h]] and [[NodeValues.h]]
+To avoid name clashing, all type names end with s:
+* [[nil]]s : Null types
+* [[object]]s : {…} [[block]] [[data]]  with children denoted by {}, closures
+* [[group]]s : (…) meta params parameter attributes lists denoted by ()
+* [[pattern]]s : […] selectors matches, annotations! [public export extern] function mul(x,y){x*y}
+* [[string]]s
+* [[long]]s : also for storing ints and bools 
+* [[real]]s : for storing floats and doubles
+* [[pointer]]s : internal wasm [[pointer]]
