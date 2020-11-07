@@ -1,6 +1,12 @@
-Keywords are just predefined [[functors]] or [[operators]] which cannot be redefined, but whose behavior can be refined:
+A guiding philosophy of angle is to make sigil special chars (!@#$%^&*[}...) completely optional.
+A [[guiding principle]] of [[wasp]] is to make julia like beautiful math possible.
+
+Keywords are just predefined [[functors]] or [[operators]] which cannot be redefined, but whose behavior can be _refined_ ⚠:
 [keywords](https://github.com/pannous/angle/blob/master/core/english_tokens.py)
 
 Otherwise they go through the exact same parsing and [[precedence]] mechanisms as custom operators and functions.
 
 (Only exception: the 'if' keyword is not implemented as if(condition:block then:block else:block?) functor for efficiency reasons and to allow syntactic sugar such as `if 1:exit`.
+
+[[optional]] values get denoted via [[maybe]] or '?' sigil [[keyword]].  
+[[required]] values get denoted via '!' sigil [[keyword]], or by default.
