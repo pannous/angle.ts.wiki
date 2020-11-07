@@ -11,8 +11,9 @@ so 'find' would return (for example) :
 
 ```
 0x00000000.00000000 == (int,0) 
-0xC0000000.00000048 ==  (char,'A') for primitives
-0xC8000000.00001D4x ==  (unicode charpoint 0x1D4x ,'ᵀ') for primitives
+0xC0000000.00000048 == (char,'A') for primitives
+0xC8000000.00001D4x == (unicode charpoint 0x1D4x ,'ᵀ') for primitives
+0xB7010203.04050607 == (seven bytes: DOS file names ;)
 0xC000A000.DEADBEEF = pointer to char array (with or without length bytes)
 0x10000000.DEADBEEF = pointer to string
 0xA0000000.DEADBEEF = pointer to arguments map {order:'irrelevant',year:2018}
