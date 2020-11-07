@@ -9,3 +9,5 @@ An alternative to [[smart pointers]] would be: all i32 are pointers to linear me
 Internally, within functions i32 can still be used for counters, loops etc.
 So the trick would be to use long whenever the keyword int appears in angle variables, but use int whenever the variables are not exposed.
 Since users expect int only to represent i32 values, there is no loss in precision if long is cast to int when calling external imports...
+
+Interesting path: add wasm-unknown-unknown-[[angle]] as target for rust etc
