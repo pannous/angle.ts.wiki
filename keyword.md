@@ -2,7 +2,7 @@ A guiding philosophy of angle is to make sigil special chars (!@#$%^&*[}...) com
 A [[guiding principle]] of [[wasp]] is to make julia like beautiful math possible.
 
 Keywords are just predefined [[functors]] or [[operators]] which cannot be redefined, but whose behavior can be _refined_ ⚠:
-Most english particles and [prepositions](https://github.com/pannous/angle/blob/master/core/english_tokens.py) act as keyword.
+Most english particles and [prepositions](https://github.com/pannous/angle/blob/master/angle/english_tokens.py) act as keyword.
 Noteworthily [[in]] [[on]] [[of]] [[to]] [[with]] [[while]] [[it]] [[that]] [[which]]
 
 Otherwise they go through the exact same parsing and [[precedence]] mechanisms as custom operators and functions.
