@@ -2,6 +2,8 @@ An [ABI](https://en.wikipedia.org/wiki/Application_binary_interface) Application
 
 Since WASM is pretty primitive and language agnostic, there is a unique opportunity to define a new ABI! One which at least contains a minimal concept of classes.
 
+That is: the data representation of types and the calling convention how these types are passed.
+
 An alternative to [[smart pointers]] would be: all i32 are pointers to linear memory, look there to see the type (use i64 for long/int). Whenever interacting with other (c-compiled) code, any ABI breaks anyways. It's per se impossible to know if the other end treats i64 as long or pointer. The rationale for using i32 as pointers and i64 as numbers is that 99.9% percent of functions handle types other than int32.
 
 Internally, within functions i32 can still be used for counters, loops etc.
