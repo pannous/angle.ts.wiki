@@ -10,7 +10,8 @@ The first 32 bits could be used for types, the second 32 bits for values.
 so 'find' would return (for example) :
 
 ```
-0x00000000.00000000 == (int,0) 
+0x00000000.00000000 == (int,0,[[null]]) 
+0x00000000.10000000 == (int,2^28) 
 0xC0000000.00000048 == (char,'A') for primitives
 0xC8000000.00001D4x == (unicode charpoint 0x1D4x ,'ᵀ') for primitives
 0xB7010203.04050607 == (seven bytes: DOS file names ;)
