@@ -1,4 +1,4 @@
-Because web assembly is only a 32 bit machine right now but offers 64 bit long pointers we can use those extra bits to store type information.
+Because web assembly is only a 32 bit machine right now but offers 64 bit long values usable as pointers we can use those extra bits to store type information.
 
 These rich pointers / valued pointers / [tagged pointers](https://en.wikipedia.org/wiki/Tagged_pointer) would allow distinctions between different typed nulls, and different [[missing]] / [[unknown]] / [[undefined]] [[null]] [[values]], all with the same return type.
 ```
@@ -10,25 +10,54 @@ The first 32 bits could be used for types, the second 32 bits for values.
 so 'find' would return (for example) :
 
 ```
-0x00000000.00000000 == (int,0,[[null]]) 
-0x00000000.10000000 == (int,2^28) 
+0x00000000.00000000 == (int60,0,[[null]]) 
+0x7F000000.FFFFFFFF == (int32,2^32-1)   NOTE: 0x7F==-1 in LEB128
+0x7F00F000.FFFFFFFF == pointer to int32
+0x7E00F000.DEADBEAF == pointer to int64
+0x7D000000.FFFFFFFF == (float32)
+0x7C00F000.DEADBEAF == pointer to float64
+0x00000000.10000000 == (int16,2^28) 
 0xC0000000.00000048 == (char,'A') for primitives
 0xC8000000.00001D4x == (unicode charpoint 0x1D4x ,'ᵀ') for primitives
 0xB7010203.04050607 == (seven bytes: DOS file names ;)
 0xC000A000.DEADBEEF = pointer to char array (with or without length bytes)
 0x10000000.DEADBEEF = pointer to string
-0xA0000000.DEADBEEF = pointer to arguments map {order:'irrelevant',year:2018}
-0xFA000000.00000000 == (missing,x) 
-0xFE000000.00000000 == (error,x) 
-0xFF000000.00000000 == (undefined,x) 
+0xA0000000.DEADBEEF = pointer to angle data string {order:'irrelevant',year:2018} (arguments maps etc)
+0xAA000000.DEADBEEF = pointer to analyzed angle node tree.
+missing,
+0xFA000000.00000000 == (error:failing, x) fail
+0xFE000000.00000000 == (error:missing, x) fehl
+0xFF000000.00000000 == (undefined,x) Folgefehler
+0xFFFFFFFF.FFFFFFFF == ? -1 vs 0x00000000.FFFFFFFF
 etc
 ```
+The first byte expresses the internal type
+
+
+For reasons of ABI security, stability and debuggability, typed struct values (class instances) in linear memory also have a redundant header denoting their type.
+
+Typically it starts with 0xDADA0000 followed by same the header as a smart pointer.
+so `0x0xDADA000010000007` would denote a string of length 7 following immediately after.
+Problem: we now have 
+* wasm strings = length ([[LEB128]]-encoded)+chars
+* chars 0-terminated (c-style)
+* char[7] value pointers (0xB7…)
+* [[string]] classes
+* [[node]]s of type string with string field
+* angle-wasm instance structs of each above type. 'classed' data. 
+* indirect type headers 0xE0000012 ... to string classes.
+ 
+(MAYBE: but with the second [[byt]] changed to 'E' for extended, so `0x1E000007` would denote a string of length 7
+
+
 
 Since very big numbers are rarely used, and the transition to [[numbers]] with arbitrary precision should be completely seemingless and hidden from the user, one could also encode i30 and i60 within i32 and i64 to store some extra information and be compatible with above scheme.
 ```
 0xB0123456.789ABCDE = i60 number : i64 minus 4 bit 0xB header for BigNum ;)
 0xD0000000.DEADBEEF = 32 bit pointer to i64 value in linear memory 
 0xE0000012.DEADBEEF = pointer to object of type 12 ([[Node]] of [[real]]s or custom ⁽ᵘˢᵉʳ⁾ class)
+0xFB000000.DEADBEEF = pointer to [[LEB128]] arbitrary precision number in linear memory
+0xEB010000.00000000 = number 1 represented as i56 subset of [[LEB128]] arbitrary precision number stored in value pointer
 ```
 
 0x00000000 = 31 bit numbers  - 0xEFFF.FFFF (2 billion)
@@ -46,3 +75,8 @@ leading bits: 11=pointer i30
 
 A similar scheme is already part of wasm specification:
 https://en.wikipedia.org/wiki/LEB128  // little endian 257 = 0x81 (001) + 0x02 (256)
+
+By convention all i64 operations with and within the angle ABI are smart pointers. Numbers bigger than i60 (0xB0… 'pointers') need to be represented as pointers to arbitrary precision numbers, or [[LEB128]] in linear memory.
+
+An alternative to smart pointers would be: all i32 are pointers to linear memory, look there to see the type (use i64 for long/int).
+Whenever interacting with other (c-compiled) code, any ABI breaks anyways. It's per se impossible to know if the other end treats i64 as long or pointer.
