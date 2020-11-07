@@ -3,6 +3,8 @@
 A node has a [[type]], which is itself a node.
 A node has these different internal primitive types(kinds), all aligning to 64 bits in the form of [[smart pointers]]:
 
+[[optional]] and [[required]] type values are encoded with a special bit.
+
 [[NodeTypes.h]] and [[NodeValues.h]]
 To avoid name clashing, all type names end with s:
 * [[nil]]s : Null types
