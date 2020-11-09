@@ -12,7 +12,7 @@ import test.h
 import graphics
 import github:pannous/angle
 ```
-The arguments of the keyword import are quoted, meaning that they are parsed literally without semantic connections to the programs [[reference]]s and [[symbol]]s such as [[variable]]s. Even if graphics is an object declared before the import statement, it is naturally obvious that `import graphics` does not refer to it. (todo:wording)
+The arguments of the keyword import are read self-quoted, meaning that they are parsed literally (letter by letter instead of interpreted) without semantic connections to the programs [[reference]]s and [[symbol]]s such as [[variable]]s. Even if graphics is an object declared before the import statement, it is naturally obvious that `import graphics` does not refer to it. (todo:wording)
 
 Auto-quoting keywords and functions are those which are followed by quotes without needing special notation upon occurrence.
 The `import` keyword is an example of an auto-quoting keyword, as seen above.
