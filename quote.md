@@ -21,8 +21,10 @@ It could be defined via the **literal** argument type as
 Depending on the signature of download, the package literal could be auto converted to a string:=
 `download package:string := curl(package,cache=/tmp)`
 
-TODO: `curl path:string cache:path?:= ... where path=literal of form "/"+…`
-
+<TODO>: 
+A more structured definition of `import` would be
+`import package:path` where path has a reduced/specified? literal constructur which expects specific forms such as github:pannous/angle. (protocol':'domain'/'resource)
+`curl path:string cache:path?:= ... where path=literal of form "/"+…`
 
 To turn functions into auto-quoting symbols, there are two mechanisms:
 This contrasts with [[block]] as type keyword in function arguments:
