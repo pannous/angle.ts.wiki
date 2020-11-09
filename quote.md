@@ -17,16 +17,17 @@ The arguments of the keyword import are read self-quoted, meaning that they are 
 Auto-quoting keywords and functions are those which are followed by quotes without needing special notation upon occurrence.
 The `import` keyword is an example of an auto-quoting keyword, as seen above.
 
-Another form of quotes are [[block]]s:
+Another form of quotes are [[block]]s, expressed with curly braces:
 ```
 {a:b} 
 {1+2}
 {x y z}
+{if 1<2 : 3 else 4 }
 person:{name=James}
 ```
 Even though they are often predestined to be evaluated `(1+2)=3` the point of blocks is that they can be passed around lazyly and evaluated later, if at all. This is different to groups (1+2), which (often) get [[evaluated]] on the spot.
 
-For more on the difference between [[data]] and blocks see [[evaluation]].
+For more on the difference between [[data]] and blocks see [[evaluation]] and [[closure]]s.
 
 To turn functions into auto-quoting symbols, there are two mechanisms:
 
