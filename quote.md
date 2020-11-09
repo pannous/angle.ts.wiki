@@ -1,7 +1,7 @@
 A quote is an uninterpreted, unevaluated and possibly unanalyzed and unparsed block of data.
 In a sense, a [[block]] is a first-level quote of code as data.
 
-Strings are extreme forms of quotes, other forms such as [[makro]]s have at least partial inner semantics.
+Strings are extreme forms of quotes, other forms such as [[macro]]s have at least partial inner semantics.
 There is a historic reasons why strings are denoted with double-quotes: "example".
 Literals are strings without quotes. The occur in contexts, where no code is expected (after certain keywords and functions) :
 
@@ -47,6 +47,6 @@ This contrasts with [[block]] as type keyword in function arguments:
 `if condition:block then:block else:block = …`
 Here the then-block is not evalutated when the (fictional) if-function is called but handed over as a block which is lazyly only applied if the condition block evaluates to true (inside the call, or outside the call does not matter).
 
-* The := construct acts as a soft-makro, taking any symbol as group `f x := 2x`
+* The := construct acts as a soft-macro, taking any symbol as group `f x := 2x`
 
 A quote can be unquoted and applied, whence it may become evaluatable depending on the context.
