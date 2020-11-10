@@ -1,1 +1,1 @@
-see [[function]]/[[operator]] [[keyword]][[precedence]]
+see [[function]]/[[operator]] [[keyword]] [[precedence]]
