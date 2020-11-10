@@ -21,6 +21,6 @@ Functions are unary prefix [[operators]], that is in an expression
 Every function generates a suffix operator:
 square 2 == 2 squared
 
-[[Todo]] : do the have the same precedence? I.e. does  
+[[Todo]] : do they have the same precedence? I.e. does  
 `square 1+2 == 1+2 squared`  
 `square 1+2 == 1 + (2 squared)` ?
