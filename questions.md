@@ -60,6 +60,6 @@ solution: the last case only arises with
 in which case even the index of _wife_ is returned as a number (3)
 
 ## suffix function operator precedence
-[[Todo]] : do they have the same precedence? I.e. does  
+[[Todo]] : do [[function]]s and their corresponding suffix [[operator]]s have the same precedence? I.e. does  
 `square 1+2 == 1+2 squared`  
 `square 1+2 == 1 + (2 squared)` ?
