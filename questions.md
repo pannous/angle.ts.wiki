@@ -59,7 +59,7 @@ solution: the last case only arises with
 ```for index i,v of xs``` 
 in which case even the index of _wife_ is returned as a number (3)
 
-# suffix function operator precedence
+## suffix function operator precedence
 [[Todo]] : do they have the same precedence? I.e. does  
 `square 1+2 == 1+2 squared`  
 `square 1+2 == 1 + (2 squared)` ?
