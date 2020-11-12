@@ -4,6 +4,6 @@
 
 [[inventions]]
 
-[[keywords]]
+[[keyword]]s
 
 [[examples]]
