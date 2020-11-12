@@ -1,0 +1,14 @@
+A functor is a function which takes [[code]] [[block]]s ([[closures]]) as argument.
+
+They can be [[evaluated]] with () or !
+
+E.g. ```
+map function on list  = for each l in list: function!(l)
+map square on [1 2 3] == [1 4 9]
+
+IF condition:block then:block otherwise:block?
+  if(condition()) : then()
+  else otherwise()
+end
+
+```
