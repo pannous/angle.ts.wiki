@@ -8,7 +8,7 @@ Fibonacci in Angle is
 fibonacci number = if number<2 : 0 else fibonacci number-1 + fibonacci number-2
 ```
 
-[[maps]]
+[[map]]s
 
 Note how [[number]] simulataneously acts as [[type]] and [[variable]] name.
 
