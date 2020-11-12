@@ -101,3 +101,23 @@ Color#1 is red
 Just like in Julia anything can be made into an operator.
 Each operator automatically works with assignment: `a ⊛= b` is always a shorthand for `a = a ⊛ b`.
 If a was not [[mutable]] the same error occurs.
+
+### universal broadcasting
+All functions are automatically broadcasting on lists and pair values:
+```
+square number=number*number
+square [1 2 3] == [1 4 9]
+
+square [a:1 b:2 c:3] == [a:1 b:4 c:9]
+
+delete file = run `rm $file.name`
+delete files in ls /   # 🧐
+```
+Use [[all]]all keyword and polymorphism if fine-grained behavior is required:
+```
+print numbers = print "one at a time please"
+print number  = printf("%d",d)
+
+print [1 2 3] == "one at a time please"
+print all [1 2 3] == "1" "2" "3"
+```
