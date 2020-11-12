@@ -102,6 +102,10 @@ Just like in Julia anything can be made into an operator.
 Each operator automatically works with assignment: `a ⊛= b` is always a shorthand for `a = a ⊛ b`.
 If a was not [[mutable]] the same error occurs.
 
+### plural
+Since Angle is inspired by English, each type declaration generates a plural form with tailing 's':
+`number => numbers==number[]==[number]` (swift style)
+
 ### universal broadcasting
 All functions are automatically broadcasting on lists and pair values:
 ```
