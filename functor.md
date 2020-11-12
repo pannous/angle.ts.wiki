@@ -1,6 +1,6 @@
 A functor is a function which takes [[code]] [[block]]s ([[closures]]) as argument.
 
-They can be [[evaluated]] with () or !
+They can be [evaluated](evaluation) with () or !
 
 E.g. 
 ```
