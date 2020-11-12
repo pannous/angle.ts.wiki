@@ -2,7 +2,8 @@ A functor is a function which takes [[code]] [[block]]s ([[closures]]) as argume
 
 They can be [[evaluated]] with () or !
 
-E.g. ```
+E.g. 
+```
 map function on list  = for each l in list: function!(l)
 map square on [1 2 3] == [1 4 9]
 
