@@ -1,3 +1,8 @@
+The [[all]] keyword takes a [[block]] making it a [[functor]] similar to [[map]]:
+`all files{ delete it }`
+
+If no block is given, then
+
 The `all` keyword is a destructor, splicing a list into its items.
 
 It is usually not needed: 
