@@ -1,8 +1,12 @@
 [[Home]]
 
+[[data]]
+
 [[features]]
 
 [[inventions]]
+
+[[evaluation]]
 
 [[keyword]]s
 
