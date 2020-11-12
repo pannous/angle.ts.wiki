@@ -6,8 +6,8 @@ person{name:"Joe" number:12345 address:{street=…}}
 ```
 
 Everything is a [[node]] internally.
-Nodes have internal primitive [[types]]:
-{} [[objects]], [] [[patterns]] and () [[groups]]
+Nodes have internal primitive [[type]]s:
+{} [[object]]s, [] [[pattern]]s and () [[group]]s
 Denoted by different braces: {} [] ()
 In data, without [[evaluation]] these groupings are similar:
 `{1 2 3} [1 2 3] (1 2 3)` all denote a [[list]] with 3 elements.
