@@ -1,7 +1,9 @@
 A quote is an uninterpreted, unevaluated and possibly unanalyzed and unparsed block of data.
 In a sense, a [[block]] is a first-level quote of code as data.
 
-Strings are extreme forms of quotes, other forms such as [[macro]]s have at least partial inner semantics.
+**[[String]]s** are extreme forms of quotes, in which every character is literally uninterpreted.
+**[[Template]]s** are strings in which some parts ($values) are interpreted: `	॓I am $age years old	॓`  
+ other forms such as [[macro]]s have at least partial inner semantics.
 There is a historic reasons why strings are denoted with double-quotes: "example".
 Literals are strings without quotes. The occur in contexts, where no code is expected (after certain keywords and functions) :
 
