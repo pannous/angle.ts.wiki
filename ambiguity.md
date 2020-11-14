@@ -1,0 +1,12 @@
+Ambiguity should ideally be resolved by the compiler by asking questions.
+
+`a {x=1}` Did you mean a:{x=1} or [a,{x=1}] ?
+
+One way to resolve ambiguities us by inserting braces
+```
+square 3 + 4 times 3
+square(3 + (4 times 3))
+```
+
+Even though there might not be an ambiguity to the compiler, it can be helpful to insert braces to make it easier for the user to parse the meaning:
+`a or b and c   =>   a or (b and c)`
