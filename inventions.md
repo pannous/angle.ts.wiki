@@ -96,6 +96,13 @@ Color#1 is red
 * peter in friends == friends[peter]
 * friends.peter == friends[peter]
 
+### Gap filling
+[[Gap filling]] :
+Use local variables as missing arguments to functions
+```
+f(x):=x*x
+x=7;f() # 7
+```
 
 ### Gap Feeding 
 Gap Feeding of missing arguments with locals in [[function]] [[call]]s
