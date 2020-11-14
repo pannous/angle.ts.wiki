@@ -1,8 +1,8 @@
 # ❓ open questions? 
 
 ### arbitrary keys in [[pairs]]
-hash={peter:123} # symbolic peter
-hash[peter]=123 # reference peter 
+`hash={peter:123}` # [[symbolic]] peter
+`hash[peter]=123` # [[reference]] peter 
 
 ### repeated symbol execution
 In which situations does a symbol get executed multiple times?
