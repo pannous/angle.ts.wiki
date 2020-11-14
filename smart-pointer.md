@@ -33,22 +33,9 @@ etc
 ```
 The first byte expresses the internal type
 
-
-For reasons of ABI security, stability and debuggability, typed struct values (class instances) in linear memory also have a redundant header denoting their type.
-
-Typically it starts with 0xDADA0000 followed by same the header as a smart pointer.
-so `0x0xDADA000010000007` would denote a string of length 7 following immediately after.
-Problem: we now have 
-* wasm strings = length ([[LEB128]]-encoded)+chars
-* chars 0-terminated (c-style)
-* char[7] value pointers (0xB7…)
-* [[string]] classes
-* [[node]]s of type string with string field
-* angle-wasm instance structs of each above type. 'classed' data. 
-* indirect type headers 0xE0000012 ... to string classes.
- 
-(MAYBE: change the second [[hex]] to 'E' for extended, so `0x1E000007` would denote a string of length 7, following immediately in linear memory. Problem: when passing this string, it would have to be transformed to a string pointer 0x1000DADA to that string.
-0x1E is a good choice for the header as it rarely occurs in usual UTF8: '\x1e': ASCII/Unicode U+001E (category Cc: Other, control)
+To prevent overflow errors in [[int28]]/[[int60]] and float28/float60 additions, the heading hex 0x01 and 0x03 should be reserved/unused.
+As for multiplication, the expected type of int28*int28 should be int60 and int60*int60->[[bignum]].
+For signed/negative int, maybe the hex 0xF / 0xFF should be reserved.
 
 ```
 0xB0123456.789ABCDE = i60 number : i64 minus 4 bit 0xB header for BigNum ;)
@@ -83,3 +70,23 @@ By convention all i64 operations with and within the angle ABI are smart pointer
 
 An alternative to smart pointers would be: all i32 are pointers to linear memory, look there to see the type (use i64 for long/int).
 Whenever interacting with other (c-compiled) code, any ABI breaks anyways. It's per se impossible to know if the other end treats i64 as long or pointer.
+
+
+### [[Data]] layout in memory
+
+For reasons of ABI security, stability and debuggability, typed struct values (class instances) in linear memory also have a redundant header denoting their type.
+
+Typically it starts with 0xDADA0000 followed by same the header as a smart pointer.
+so `0x0xDADA000010000007` would denote a string of length 7 following immediately after.
+Problem: we now have 
+* wasm strings = length ([[LEB128]]-encoded)+chars
+* chars 0-terminated (c-style)
+* char[7] value pointers (0xB7…)
+* [[string]] classes
+* [[node]]s of type string with string field
+* angle-wasm instance structs of each above type. 'classed' data. 
+* indirect type headers 0xE0000012 ... to string classes.
+ 
+(MAYBE: change the second [[hex]] to 'E' for extended, so `0x1E000007` would denote a string of length 7, following immediately in linear memory. Problem: when passing this string, it would have to be transformed to a string pointer 0x1000DADA to that string.
+0x1E is a good choice for the header as it rarely occurs in usual UTF8: '\x1e': ASCII/Unicode U+001E (category Cc: Other, control)
+
