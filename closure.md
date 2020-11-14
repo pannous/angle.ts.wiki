@@ -3,3 +3,17 @@
 * every [[data]] with the intention of being [evaluated](evaluation) is a [[block]]
 * every [[block]] with concrete binding is [[code]]
 * every [[code]] with a local-only binding is a [[closure]]
+
+
+Is it possible to write closure as `x : x*x` ?
+so {x:x*x}(3)=9 ?
+
+map [1 2 3] x:x*x  == [1 4 9] ?
+
+Alternative syntax:
+```
+map [1 2 3] x=>x*x
+map [1 2 3] x->x*x
+map [1 2 3] {|x| x*x}
+map [1 2 3] {x in x*x}  
+``` # [[beauty]]ful [[swift]]
