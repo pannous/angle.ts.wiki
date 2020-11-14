@@ -1,3 +1,7 @@
+In the [[shell]], [[assignment]]s are treated [[symbolic]]ally! `z=y*y` would be erroneous in a normal block, if y was not defined! 
+
+`z=y*y` with the same [[evalutation]] semantics is written `z:=y*y` in a normal block.
+
 := is identical to `be` [[assignment]] and [[charged]] [[method]] [[definition]] :
 ```
 square x be x*x
