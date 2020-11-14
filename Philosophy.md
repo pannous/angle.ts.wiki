@@ -1,0 +1,16 @@
+[Less can be more](https://lukeplant.me.uk/blog/posts/less-powerful-languages/)
+
+The more powerful a language, the greater the burden on software tools, which either are need to be more complicated in order to work, or are forced to do less than they could. This includes:
+
+    compilers — with big implications for performance
+    automated refactoring and VCS tools — with big implications for maintenance.
+
+Similarly, the burden also increases for humans — for anyone attempting to understand the code or modify it.
+Extreme: APL
+
+However we think the perfect language gives users the power to write APL like code yet discourage them through other means, or at least give a way to resolve those symbols into readable segments.
+
+It is now established wisdom that
+
+### Globals should be discouraged
+when you use a construct that affects your whole program, then you have to reason globally about the changes it makes. 
