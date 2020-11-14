@@ -11,7 +11,8 @@ z=y*y
 y=x+x
 x=3
 ```
-
+:attention:
+In the [[shell]], assignments are treated symbolically! `z=y*y` would be erroneous in a normal block, if y was not defined! 
 In the [[shell]] objects are printed in their symbolic form and evaluated until their final value is revealed:
 ```
 >>> z
