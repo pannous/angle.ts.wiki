@@ -10,4 +10,6 @@ It's (only) main shortcomings are:
 * verbose hash maps {1 => 2, 3 => 4} vs {1:2 3:4}
 
 best features of crystal:
+* clear syntax, yet compiled
 * if suffix: a = 2 if some_condition
+* operator overloading
