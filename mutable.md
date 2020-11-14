@@ -7,7 +7,7 @@ There are two kinds of mutability:
 x="hello"
 x+=" world" # ok, value was mutable
 x="bye" # ok, variable was mutable
-
+```
 * immutable variables point to the same object during their lifetime.
 * immutable objects stay completely unchanged during their lifetime.
 
