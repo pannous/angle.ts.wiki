@@ -2,13 +2,18 @@
 
 The opposite of **pure** [[function]]s are [[input]] [[output]] [[io]] and [[random]] functions.
 
-Purity can be declared or inferred
+Purity can be declared or **inferred**
 ```
 square x = x*x
 square.pure? true
 
 purely square x = x*x  # ok declared purity confirmed inferred purity by compiler
 square.pure? true
+
+time := now!
+time.input? true # reads time from system
+time.random? true # time changes and is somewhat random
+time.output? false
 
 purely calculate fibonacci number n := fib_cache[n]=fib(n)  # error: function declared as pure uses externals
 purely calculate fibonacci number n := return fib_cache[n]  # error: function declared as pure has side effects 
