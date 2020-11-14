@@ -1,5 +1,8 @@
 # open questions
 
+# [[be]] vs [[is]] [[assignment]]
+`square = x*x` # error: unknown symbol x OR treat as [[:=]]
+
 ## [[binding]] of 'in' [[operator]]
 
 [[indexing]] operators '#' 'in' and 'of'` [bind](precedence) tightly, so 
