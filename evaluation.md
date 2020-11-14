@@ -12,7 +12,8 @@ y=x+x
 x=3
 ```
 :warning: 
-In the [[shell]], assignments are treated symbolically! `z=y*y` would be erroneous in a normal block, if y was not defined! 
+In the [[shell]], [[assignment]]s are treated [[symbolic]]ally! `z=y*y` would be erroneous in a normal block, if y was not defined! 
+
 In the [[shell]] objects are printed in their symbolic form and evaluated until their final value is revealed:
 ```
 >>> z
@@ -27,6 +28,7 @@ To see the final value of directly, objects are evaluated with o() o? or o!
 >>> z!
 36
 ```
+
 The shell also has a _direct_ mode in which the intermediate steps are omitted and just the final value is printed. Which way is default can be configured.
 
 Objects being **charged** means that data is treated as code, and that their symbol gets evaluated.
