@@ -17,6 +17,9 @@ x = 4
 square == 16
 ```
 
+Lazy assignment should be [[discouraged]] because it facilitates un[[pure]] code!
+
+
 Direct assignment `=` evaluates all symbols not occurring on the left hand side immediately:
 
 ```
