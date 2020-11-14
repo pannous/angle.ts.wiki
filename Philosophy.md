@@ -1,4 +1,4 @@
-[Less can be more](https://lukeplant.me.uk/blog/posts/less-powerful-languages/)
+### [Less can be more](https://lukeplant.me.uk/blog/posts/less-powerful-languages/)
 
 The more powerful a language, the greater the burden on software tools, which either are need to be more complicated in order to work, or are forced to do less than they could. This includes:
 
@@ -14,3 +14,5 @@ It is now established wisdom that
 
 ### Globals should be discouraged
 when you use a construct that affects your whole program, then you have to reason globally about the changes it makes. 
+
+Interestingly this is why many dislike lisp: because all functions are global and not bound to objects, resulting in an incredible cluttering and ugly names (to counteract name clashing).
