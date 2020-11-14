@@ -12,6 +12,6 @@
 
 [[iteration]]
 
-[[todo]] [[open questions]]
+[[todo]] open [[questions]]
 
 [[examples]]
