@@ -1,5 +1,26 @@
 # open questions
 
+### repeated symbol execution
+In which situations does a symbol get executed multiple times?
+```
+square x:=x*x # only once: x is argument
+square x=x*x  # only once: x is argument
+square:=x*x   # twice (or never if kept symbolically)
+square=x*x    # only once: x is context variable, or twice?
+```
+Related :
+### tainted io arguments
+[[Todo]] Pure functions can/cannot[[?]] be tainted by io arguments
+```
+square x:=x*x # pure
+square random # pure: random is only invoked once as argument
+square random() # same
+vs
+square [[&]]random # square the FUNCTION random, not it's return value
+square &random == random()*random()
+```
+
+
 ### gap filling
 [[gap filling ]] is probably a [[bad]] idea
 What is the point of providing arguments, when unbound external symbols are resolved anyways?
