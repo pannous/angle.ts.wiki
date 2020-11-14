@@ -1,4 +1,4 @@
-:= is identical to [[`be`]] [[assignment]] and [[charged]] [[method]] [[definition]] :
+:= is identical to `be` [[assignment]] and [[charged]] [[method]] [[definition]] :
 ```
 square x be x*x
 square x := x*x
