@@ -75,3 +75,17 @@ info:{get help} # code evaluated on the spot
 
 () denotes code by default
 {} denotes data by default
+
+### [[closures]]
+Is it possible to write [[closures]] as `x : x*x` ?
+so {x:x*x}(3)=9 ?
+
+map [1 2 3] x:x*x  == [1 4 9] ?
+
+Alternative syntax:
+```
+map [1 2 3] x=>x*x
+map [1 2 3] x->x*x
+map [1 2 3] {|x| x*x}
+map [1 2 3] {x in x*x}  
+``` # [[beauty]]ful [[swift]]
