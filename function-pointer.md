@@ -1,4 +1,4 @@
-Functions in Angle are [[charged]], like in ruby/[[crystal]]: 
+Functions in Angle are [[charged]], like in ruby/[[crystal]]:  
 :warning: **Functions are invoked without parentheses!**
 ```
 time := now
