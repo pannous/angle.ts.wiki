@@ -5,11 +5,36 @@ Prefix operators expect their arguments on the right-hand side `-x, ++x, !x, ½x
 Circumfix operators are such as (...) {...} "..." are all built in and not overwritable [[todo]]
 N-ary operators are currently not supported ( x = 5 % 7  [[todo]]: because they can be rewritten x%7==5 ? )
 
-Operators are usually [[pure]] meaning that they are side effects free and do not use global information
+UTF symbols and their english aliases are almost completely identical when parsing and evaluating
+1 + 2 == 1 plus 2 == 1 add 2
+
+List of operators and their aliases:
+```
+* and && 
+* times *
+* div / ÷
+* equal equals =
+* be :=
+* more bigger >
+* less smaller <
+```
+Keywords that resolve to operators depending on context:
+```
+is in of to from sub super
+```
+
+Operators are usually [[pure]] meaning that they are side effects free and do not use global information.
 
 Operators can be modifying, such as `++`, `+=` and `<<` as in
 
 `cout << "Hello" << " " << "world!" << endl;`
+
+## Operator overloading
+The behavior of operators can be documented or changed by declaring either the symbol or the name
+`to add a tree to an image: paint tree on image`  
+`tree + image := paint tree on image`
+
+All Operators automatically receive a self modifying variant `x ⊛= b` is always a shorthand for `x = x ⊛ b` for all custom operator.
 
 
 Introducing a new operator changes the lexical specification of the language, which changes the lexical analysis. The arity and precedence of the operator is then part of the phrase syntax of the language, which changes the phrase-level analysis. For example, adding an operator @ requires lexing and tokenizing this character, and the phrase structure (syntax tree) depends on the arity and precedence of this operator.
