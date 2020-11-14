@@ -1,6 +1,17 @@
 # open questions
 
-# [[be]] vs [[is]] [[assignment]]
+### gap filling
+[[gap filling ]] is probably a [[bad]] idea
+What is the point of providing arguments, when unbound external symbols are resolved anyways?
+```
+f y:= y*y+v
+f(y=2,v=3) # 7
+y=2,v=3;f() # 7
+```
+
+
+
+### [[be]] vs [[is]] [[assignment]]
 `square = x*x` # error: unknown symbol x OR treat as [[:=]]
 
 ## [[binding]] of 'in' [[operator]]
