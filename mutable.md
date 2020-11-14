@@ -14,6 +14,8 @@ x="bye" # ok, variable was mutable
 The first variant is called 'let' variable:
 
 ```
+final x="hello"
+val x="hello"
 let x="hello"
 x+=" world"  # ok, value was mutable
 x="bye" # error: variable was immutable
