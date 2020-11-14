@@ -1,6 +1,6 @@
 see [[evaluation]] and [[full evaluation]]
 
-[[partial evaluation]]:
+[[todo]] [[partial evaluation]]:
 ```
 friends{peter james created:now!}
 print friends!
