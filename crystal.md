@@ -7,9 +7,28 @@ It's (only) main shortcomings are:
 * this makes compilation often very time consuming aka slow
 
 * missing WASM target
+* ugly and, or operators && ||
+* data is second class citizen
+
+minor issues: 
 * verbose hash maps {1 => 2, 3 => 4} vs {1:2 3:4}
+* next = break
+* the block mechanism is cumbersome:
+
+def twice(&block)
+  yield
+  yield
+end
 
 best features of crystal:
 * clear syntax, yet compiled
 * if suffix: a = 2 if some_condition
 * operator overloading
+* block of code is executed with the yield keyword
+
+Interesting:  
+* The difference between using do ... end and { ... } is that do ... end binds to the left-most call, while { ... } binds to the right-most call
+[[It]] like operator &.
+* method &.some_method
+* with ... yield
+* a non-captured block is always inlined
