@@ -1,5 +1,10 @@
 # Bad ideas
 
+Writing ugly code should be discouraged systematically: 
+* by making dangerous and ambiguous constructs ugly.
+* by giving compiler warnings
+* by giving compiler hints of how to transform bad code into [[good]] code
+
 The following ideas for the Angle language need some serious reconsideration:
 
 Overuse of [[significant whitespace]]
