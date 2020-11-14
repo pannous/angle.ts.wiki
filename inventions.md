@@ -97,6 +97,16 @@ Color#1 is red
 * friends.peter == friends[peter]
 
 
+### Gap Feeding 
+Gap Feeding of missing arguments with locals in [[function]] [[call]]s
+```
+to integrate a function from a to b ...
+from = 1
+to = 2
+integrate sin  # feeds locals as arguments
+```
+[[Bad]] idea? 
+
 ### universal in-place assignment
 Just like in Julia anything can be made into an operator.
 Each operator automatically works with assignment: `a ⊛= b` is always a shorthand for `a = a ⊛ b`.
