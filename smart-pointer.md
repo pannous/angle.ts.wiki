@@ -75,7 +75,8 @@ Whenever interacting with other (c-compiled) code, any ABI breaks anyways. It is
 
 In this 32 bit smart pointer scheme only a very limited number of types could be declared:
 * 0x0 [[int28]]
-* 0x1 or 0xF [[signed int28]]
+* 0x1 or 0xF [[signed int28]] 
+* 0x10 long pointer (i64*/int64*)
 * 0x1E little endian something vs 0xBE
 * 0x2 float28 (really?)
 * 0x5 Json5 string (vs 0xA angle string / 0xD data / 0xF pointer to object!)
