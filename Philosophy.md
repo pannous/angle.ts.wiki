@@ -8,7 +8,9 @@ The more powerful a language, the greater the burden on software tools, which ei
 Similarly, the burden also increases for humans — for anyone attempting to understand the code or modify it.
 Extreme: APL
 
-However we think the perfect language gives users the power to write APL like code yet discourage them through other means, or at least give a way to resolve those symbols into readable segments.
+However we think the perfect language gives users the power to write APL like code yet discourage them through other means, or at least give a way to resolve those symbols into readable segments:
+
+Reasoning tools that help tame the power of expressive language features.
 
 It is now established wisdom that
 
