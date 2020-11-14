@@ -1,4 +1,4 @@
-
+# Angle [[Philosophy]]
 
 ### break trade offs
 It is good realize that "everything is a trade off "
