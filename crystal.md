@@ -1,5 +1,5 @@
 We love the crystal programming language.
-It's (only) main shortcomings are:
+It's (only) main **shortcomings** are:
 
 * missing uniform serialization resulting in
 * lack of caching:
@@ -20,13 +20,14 @@ def twice(&block)
   yield
 end
 
-best features of crystal:
+**best features** of crystal:
 * clear syntax, yet compiled
 * if suffix: a = 2 if some_condition
 * operator overloading
 * block of code is executed with the yield keyword
 
 Interesting:  
+* very clear statements of language goals
 * The difference between using do ... end and { ... } is that do ... end binds to the left-most call, while { ... } binds to the right-most call
 [[It]] like operator &.
 * method &.some_method
