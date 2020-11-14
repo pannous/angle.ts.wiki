@@ -50,6 +50,7 @@ Problem: we now have
 (MAYBE: but with the second [[byt]] changed to 'E' for extended, so `0x1E000007` would denote a string of length 7
 
 
+[[int60]] is a [[smart pointer]] 0xB000.... in which 7 of the 8 hexes are used for the numeric value and the first [[hex]] 0xB is used to denote the type
 
 Since very big numbers are rarely used, and the transition to [[numbers]] with arbitrary precision should be completely seemingless and hidden from the user, one could also encode i30 and i60 within i32 and i64 to store some extra information and be compatible with above scheme.
 ```
