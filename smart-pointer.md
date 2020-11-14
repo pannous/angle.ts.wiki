@@ -10,14 +10,15 @@ The first 32 bits could be used for types, the second 32 bits for values.
 so 'find' would return (for example) :
 
 ```
-0x00000000.00000000 == (int60,0,[[null]]) 
-0x7F000000.FFFFFFFF == (int32,2^32-1)   NOTE: 0x7F==-1 in LEB128
+0x00000000.00000000 == int60,0,null OR
+0x00000000.10000000 == int32,2^28)  
+0x7F000000.FFFFFFFF == signed int32,2^32-1   OR
+0x7FFFFFFF.FFFFFFFF == signed int60,2^32-1   NOTE: 0x7F==-1 in LEB128
 0x7F00F000.FFFFFFFF == pointer to int32
 0x7E00F000.DEADBEAF == pointer to int64
-0x7D000000.FFFFFFFF == (float32)
+0x7D000000.FFFFFFFF == float32
 0x7C00F000.DEADBEAF == pointer to float64
-0x00000000.10000000 == (int16,2^28) 
-0xC0000000.00000048 == (char,'A') for primitives
+0xC0000000.00000048 == char 'A' for primitives
 0xC8000000.00001D4x == (unicode charpoint 0x1D4x ,'ᵀ') for primitives
 0xB7010203.04050607 == (seven bytes: DOS file names ;)
 0xC000A000.DEADBEEF = pointer to char array (with or without length bytes)
@@ -68,9 +69,30 @@ https://en.wikipedia.org/wiki/LEB128  // little endian 257 = 0x81 (001) + 0x02 (
 
 By convention all i64 operations with and within the angle ABI are smart pointers. Numbers bigger than [i28](int28)/[i60](int60) (0xB0… 'pointers') need to be represented as pointers to arbitrary precision numbers, or [[LEB128]] in linear memory.
 
-An alternative to smart pointers would be: all i32 are pointers to linear memory, look there to see the type (use i64 for long/int).
-Whenever interacting with other (c-compiled) code, any ABI breaks anyways. It's per se impossible to know if the other end treats i64 as long or pointer.
+An alternative to 64 bit smart pointers would be: 
+all i32 > 0xF000.0000 are pointers to linear memory, look there to see the type (use i64 for long/int).
+Whenever interacting with other (c-compiled) code, any ABI breaks anyways. It is per se impossible to know if the other end treats i64 as long or pointer.
 
+In this 32 bit smart pointer scheme only a very limited number of types could be declared:
+* 0x0 [[int28]]
+* 0x1 or 0xF [[signed int28]]
+* 0x2 float28 (really?)
+* 0x6 pointer to [[int60]]
+* 0x7 Septet : 7 hexes: 3 byte/char string: AAA aba (why lol)
+* 0xA String pointer (vs 0xF pointer to string object!)
+* 0xA Angle Pointer (vs 0xF pointer to object!)
+* 0xB Bytes (char*)
+* 0xC0 Code/Closure
+* 0xC1 Code/Closure indirection
+* 0xCA Char UTF24 Unicode 
+* 0xC8 Char pointer to UTF8 vs ([[LEB128]]-encoded)+chars
+* 0xD Data pointer (direct typed data instead of 0xF any pointer)
+* 0xE Error/Exception (including values Nil,NaN,Infinity,-Infinity,[[unknown]],[[missing]],[[undefined]] ...
+* 0xF0 Pʰointer
+* 0xF1 Function pointer (indirection, call immediately)
+* 0xFF negative signed int24 ?
+
+I LIKE IT!
 
 ### [[Data]] layout in memory
 
