@@ -1,4 +1,4 @@
-**Pure** [[functions]] are **side effects free** and **do not use external information**.
+**Pure** [[function]]s are **side effects free** and **do not use external information**.
 
 
 Purity can be declared or inferred
