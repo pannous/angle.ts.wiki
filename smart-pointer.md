@@ -77,10 +77,11 @@ In this 32 bit smart pointer scheme only a very limited number of types could be
 * 0x0 [[int28]]
 * 0x1 or 0xF [[signed int28]]
 * 0x2 float28 (really?)
+* 0x5 Json5 string (vs 0xA angle string / 0xD data / 0xF pointer to object!)
 * 0x6 pointer to [[int60]]
 * 0x7 Septet : 7 hexes: 3 byte/char string: AAA aba (why lol)
 * 0xA String pointer (vs 0xF pointer to string object!)
-* 0xA Angle Pointer (vs 0xF pointer to object!)
+* 0xA Angle string (vs 0xD data / 0x5 Json5 / 0xF pointer to object!)
 * 0xB Bytes (char*)
 * 0xC0 Code/Closure
 * 0xC1 Code/Closure indirection
