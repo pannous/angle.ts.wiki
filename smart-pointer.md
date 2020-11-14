@@ -47,12 +47,9 @@ Problem: we now have
 * angle-wasm instance structs of each above type. 'classed' data. 
 * indirect type headers 0xE0000012 ... to string classes.
  
-(MAYBE: but with the second [[byt]] changed to 'E' for extended, so `0x1E000007` would denote a string of length 7
+(MAYBE: change the second [[hex]] to 'E' for extended, so `0x1E000007` would denote a string of length 7, following immediately in linear memory. Problem: when passing this string, it would have to be transformed to a string pointer 0x1000DADA to that string.
+0x1E is a good choice for the header as it rarely occurs in usual UTF8: '\x1e': ASCII/Unicode U+001E (category Cc: Other, control)
 
-
-[[int60]] is a [[smart pointer]] 0xB000.... in which 7 of the 8 hexes are used for the numeric value and the first [[hex]] 0xB is used to denote the type
-
-Since very big numbers are rarely used, and the transition to [[numbers]] with arbitrary precision should be completely seemingless and hidden from the user, one could also encode i30 and i60 within i32 and i64 to store some extra information and be compatible with above scheme.
 ```
 0xB0123456.789ABCDE = i60 number : i64 minus 4 bit 0xB header for BigNum ;)
 0xD0000000.DEADBEEF = 32 bit pointer to i64 value in linear memory 
@@ -61,10 +58,15 @@ Since very big numbers are rarely used, and the transition to [[numbers]] with a
 0xEB010000.00000000 = number 1 represented as i56 subset of [[LEB128]] arbitrary precision number stored in value pointer
 ```
 
+[[int60]] is a [[smart pointer]] 0xB000.... in which 7 of the 8 hexes are used for the numeric value and the first [[hex]] 0xB is used to denote the type
+
+Since very big numbers are rarely used, and the transition to [[numbers]] with arbitrary precision should be completely seemingless and hidden from the user, one could also encode i30 and i60 within i32 and i64 to store some extra information and be compatible with above scheme.
+
 0x00000000 = 31 bit numbers  - 0xEFFF.FFFF (2 billion)
+0x01234567 = 28 bit numbers  - 0x0FFF.FFFF (268 million) [[int28]]
 0xF0000000 = 31 bit pointer to Node in linear memory, representing _anything_. 
 
-Because usually programs have <2^24 ≈ 16 million pointers, the marker 0xF0 would be distinguishable (for debugging).
+Because usually programs have less then 2^24 ≈ 16 million pointers, the marker 0xF0 would be distinguishable (for debugging).
 This ABI convention would also allow straight-forward passing of value pointers to and fro JS, which only supports i32 args and returns from wasm imports+exports.
 
 OR
@@ -77,7 +79,7 @@ leading bits: 11=pointer i30
 A similar scheme is already part of wasm specification:
 https://en.wikipedia.org/wiki/LEB128  // little endian 257 = 0x81 (001) + 0x02 (256)
 
-By convention all i64 operations with and within the angle ABI are smart pointers. Numbers bigger than i60 (0xB0… 'pointers') need to be represented as pointers to arbitrary precision numbers, or [[LEB128]] in linear memory.
+By convention all i64 operations with and within the angle ABI are smart pointers. Numbers bigger than [i28](int28)/[i60](int60) (0xB0… 'pointers') need to be represented as pointers to arbitrary precision numbers, or [[LEB128]] in linear memory.
 
 An alternative to smart pointers would be: all i32 are pointers to linear memory, look there to see the type (use i64 for long/int).
 Whenever interacting with other (c-compiled) code, any ABI breaks anyways. It's per se impossible to know if the other end treats i64 as long or pointer.
