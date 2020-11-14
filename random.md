@@ -9,3 +9,5 @@ time.output? false
 ```
 
 Are not all input functions random? No, in some cases, some stability can be assumed on the input.
+
+Todo: rename/add? [[changing]] functions vs random
