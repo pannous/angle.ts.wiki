@@ -1,5 +1,6 @@
 **Pure** [[function]]s are **side effects free** and **do not use external information**.
 
+The opposite of **pure** [[function]]s are [[input]] [[output]] [[io]] and [[random]] functions.
 
 Purity can be declared or inferred
 ```
