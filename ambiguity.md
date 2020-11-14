@@ -10,3 +10,5 @@ square(3 + (4 times 3))
 
 Even though there might not be an ambiguity to the compiler, it can be helpful to insert braces to make it easier for the user to parse the meaning:
 `a or b and c   =>   a or (b and c)`
+
+The reasoning behind this is that the developer might not always we be aware of the [[function]] [[operator]] [[precedence]].
