@@ -9,10 +9,15 @@ Is it possible to write closure as `x : x*x` ?
 `so {x:x*x}(3)=9` ?
 `map [1 2 3] x:x*x  == [1 4 9]` ?
 
+[[todo]]
+
 Alternative syntax:
 ```
 map [1 2 3] x=>x*x
 map [1 2 3] x->x*x
 map [1 2 3] {|x| x*x}
+map [1 2 3] [x]{x*x}
+map [1 2 3] (x){x*x}
 map [1 2 3] {x in x*x}  
 ``` # [[beauty]]ful [[swift]]
+
