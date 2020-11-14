@@ -36,6 +36,6 @@ If the value is identical then it is OK to re-declare a variable.
 In JavaScript it is allowed to re-declare variables without let:
 ```
 let x=1
-x=2 # ok
+x=2 # ok in JavaScript
 let x=2 # error
 ```
