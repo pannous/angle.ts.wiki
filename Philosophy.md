@@ -1,3 +1,11 @@
+This Philosophy section amends the Angle [[guiding principles]] by containing more general insights, monologues and thought snippets.
+
+Brevity is [[beauty]]
+
+It is good that students learn Haskell to unlearn imperative patterns.
+
+SwiftUI is an epitome of a [beautiful](beauty) declarative framework.
+
 ### [Less can be more](https://lukeplant.me.uk/blog/posts/less-powerful-languages/)
 
 The more powerful a language, the greater the burden on software tools, which either are need to be more complicated in order to work, or are forced to do less than they could. This includes:
@@ -18,3 +26,9 @@ It is now established wisdom that
 when you use a construct that affects your whole program, then you have to reason globally about the changes it makes. 
 
 Interestingly this is why many dislike lisp: because all functions are global and not bound to objects, resulting in an incredible cluttering and ugly names (to counteract name clashing).
+
+
+### If statements should be discouraged
+Instead we should aim for [[declarative]] pattern [[matching]]
+
+### Statefulness should be discouraged
