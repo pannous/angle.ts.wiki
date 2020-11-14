@@ -1,6 +1,6 @@
 [[Home]]
 
-[[data]] & [[code]] [[block]]s
+[[data]] & [[code]] [blocks](block)
 
 [[features]]
 
