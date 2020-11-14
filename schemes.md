@@ -20,7 +20,7 @@ The [[untyped]] variant would just be
 ```arrival time of package is calculate distance to its zip```
 Relying on deep [[accessor]] [[indexing]] 
 
-[[struct]]s and named tuples
+### [[struct]]s and named tuples
 structs are instances of classes without the [[header]] in memory.
 Or put the other way round: classes are thin meta wrappers around structs.
 While the type information for struct instances is only available at compile time, the [[header]] of [[class]] [[instances]] is part of the data in memory.
