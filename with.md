@@ -14,3 +14,7 @@ with context do
   move to offset.x offset.y
 end
 ```
+
+The with keyword has the [[signature]]
+
+`with object block ...`
