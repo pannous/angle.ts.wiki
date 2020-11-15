@@ -2,13 +2,19 @@ In the [[shell]], [[assignment]]s are treated [[symbolic]]ally! `z=y*y` would be
 
 `z=y*y` with the same [[evaluation]] semantics is written `z:=y*y` in a normal block.
 
-:= is identical to `be` [[assignment]] and [[charged]] [[method]] [[definition]] :
+`:=` is identical to `be` [[assignment]] and [[charged]] [[method]] [[definition]] :  
 ```
 square x be x*x
 square x := x*x
 to square x: x*x
 ```
 All three are identical.
+
+## variables vs functions 
+```
+name, age, source = "Crystal, 123, GitHub".split(", ")
+name age, source := "Crystal, 123, GitHub".split(", ")
+```
 
 Difference between symbolic assignment `:=`, lazy assignment `:=` and direct assignment `=` :
 
