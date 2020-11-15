@@ -12,3 +12,10 @@ Even though there might not be an ambiguity to the compiler, it can be helpful t
 `a or b and c   =>   a or (b and c)`
 
 The reasoning behind this is that the developer might not always we be aware of the [[function]] [[operator]] [[precedence]].
+
+## variables vs functions 
+ambiguous assignment concepts:
+```
+name, age, source = "Crystal, 123, GitHub".split(", ")
+name age, source := "Crystal, 123, GitHub".split(", ")
+```
