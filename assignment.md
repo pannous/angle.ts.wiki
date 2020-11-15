@@ -10,12 +10,6 @@ to square x: x*x
 ```
 All three are identical.
 
-## variables vs functions 
-```
-name, age, source = "Crystal, 123, GitHub".split(", ")
-name age, source := "Crystal, 123, GitHub".split(", ")
-```
-
 Difference between symbolic assignment `:=`, lazy assignment `:=` and direct assignment `=` :
 
 If symbols in the body of `:=` do not occur on the right hand side, they remain lazy symbols waiting for [[evaluation]].
@@ -49,3 +43,10 @@ Contrast the last behavior of
 `square x = x*x`
 `square = x : x*x`
 
+
+## variables vs functions 
+[[todo]] [[ambiguous]] assignment concepts:
+```
+name, age, source = "Crystal, 123, GitHub".split(", ")
+name age, source := "Crystal, 123, GitHub".split(", ")
+```
