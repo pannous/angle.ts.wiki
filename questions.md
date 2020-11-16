@@ -1,4 +1,17 @@
 # ❓ open questions? 
+### property it or value
+property age with implicit getter (value) and setter:  
+`age:set{value=it}` OR
+`age:set{it=value}` ?
+
+The preferred style is a free declaration:
+
+`To set the age of a person: value be it` OR  
+`To set the age of a person: it be value` OR  
+`To set the age of a person: its value be value` [[?]]
+
+the keyword `value` represents the internal value of the property
+the keyword `it` represents the argument to the setter of the property
 
 ### arbitrary keys in [[pairs]]
 `hash={peter:123}` # [[symbolic]] peter
