@@ -1,9 +1,9 @@
-# resolution: interactive
+### resolution: interactive
 Ambiguity should ideally be resolved by the compiler by asking questions.
 
 `a {x=1}` Did you mean a:{x=1} or [a,{x=1}] ?
 
-# resolution: braces
+### resolution: braces
 One way to resolve ambiguities us by inserting braces
 ```
 square 3 + 4 times 3
