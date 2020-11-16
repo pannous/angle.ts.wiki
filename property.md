@@ -1,6 +1,15 @@
-The name of key-value [[pairs]] in Angle [[data]] [[object]]s is 'property'.
+A property is a field with get and set methods.
+Because functions in angle can be invoked without parenthesis, 
+properties, fields and functions are opaque to the developer, allowing for refactoring and ABI changes without breaking compatibility.
 
-person{name:"Joe" number:12345}
+<https://blog.willbanders.dev/articles/a-case-for-properties.html>
+
+The name of key-value [[pairs]] in Angle [[data]] [[object]]s is 'field'.
+
+person{name:"Joe" number():random age:get{date - 1996}}
+* field 'name' 
+* member function `number`
+* property (getter function) age
 
 They can be accessed as usual 
 * with dot syntax `person.name` 
