@@ -20,3 +20,6 @@ They can be accessed as usual
 * with index syntax `person[name:]`
 * with [[possessive]] syntax `person's name`
 * with [possessive](of) syntax `name of person`
+
+[[Question]] how shall setters be represented? in meta field? of course
+person{ birthday=2000-10-10 age:{date - birthday}set{birthday=it} }
