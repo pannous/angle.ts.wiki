@@ -83,7 +83,7 @@ info:{get help} # code evaluated on the spot
 Is it possible to write [[closure]]s as `x : x*x` ?
 so `{x:x*x}(3)=9` ?
 
-map [1 2 3] x:x*x  == [1 4 9] ?
+`map [1 2 3] x:x*x  == [1 4 9] ?`
 
 Alternative syntax:
 ```
