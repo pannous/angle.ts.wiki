@@ -1,5 +1,7 @@
 # open [[questions]]
 
+## merge todo with questions?
+
 ### References as keys
 `a=Mike(); my_map={a:b}; other_map={a:c}` 
 The reference problem is orthogonal to the Question: 
