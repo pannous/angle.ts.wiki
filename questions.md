@@ -1,4 +1,7 @@
 # ❓ open questions? 
+## [[todo]]
+merge [[todo]] with questions?
+
 ### property it or value
 property age with implicit getter (value) and setter:  
 `age:set{value=it}` OR
