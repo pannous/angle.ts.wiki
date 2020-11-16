@@ -7,6 +7,24 @@ person{ age:get{date - 1996} }
 ```
 <https://blog.willbanders.dev/articles/a-case-for-properties.html>
 
+property age with implicit getter (value) and setter:  
+`age:set{value=it}` OR
+`age:set{it=value}` ?
+
+The preferred style is a free declaration:
+
+`To set the age of a person: value be it` OR
+`To set the age of a person: its value be value` [[?]]
+
+the keyword `value` represents the internal value of the property
+the keyword `it` represents the argument to the setter of the property
+
+property age with setter:  
+`age{it}set{value=it} `
+
+Typed property age with getter and setter:  
+`year age{value}set{value=it}`
+
 The name of key-value [[pairs]] in Angle [[data]] [[object]]s is 'field'.
 
 person{name:"Joe" number():random age:get{date - 1996}}
