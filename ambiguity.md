@@ -13,6 +13,12 @@ Even though there might not be an ambiguity to the compiler, it can be helpful t
 
 The reasoning behind this is that the developer might not always we be aware of the [[function]] [[operator]] [[precedence]].
 
+### functions or functors
+```map [1 2 3] square``` could be read as
+```map [1 2 3] :square``` symbolic function pointer 
+```map ([1 2 3] square) == map [1 4 9]``` 
+The last interpretation makes no sense just be sure to test that it never happens
+
 ## variables vs functions 
 ambiguous [[assignment]] concepts:
 ```
