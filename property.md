@@ -7,9 +7,9 @@ properties, fields and functions are opaque to the developer, allowing for refac
 The name of key-value [[pairs]] in Angle [[data]] [[object]]s is 'field'.
 
 person{name:"Joe" number():random age:get{date - 1996}}
-* field 'name' 
-* member function `number`
-* property (getter function) age
+* **field** `name`
+* **member** function/method `number`
+* **property** (getter function) `age`
 
 They can be accessed as usual 
 * with dot syntax `person.name` 
