@@ -87,11 +87,17 @@ so `{x:x*x}(3)=9` ?
 
 Alternative syntax:
 ```
+map [1 2 3] x:x*x
 map [1 2 3] x=>x*x
 map [1 2 3] x->x*x
-map [1 2 3] {|x| x*x}
-map [1 2 3] {x in x*x}  
-``` # [[beauty]]ful [[swift]]
+map [1 2 3] (x){x*x}  
+map [1 2 3] {it*it}
+map [1 2 3] it*it # no! it could be already evaluated!!
+map [1 2 3] {|x| x*x} #meh
+map [1 2 3] {x in x*x} 
+
+```
+ # [[beauty]]ful [[swift]]
 
 ### repeated symbol execution
 
