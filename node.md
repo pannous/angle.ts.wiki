@@ -22,7 +22,7 @@ Node{
      }  
   }
 }
-
+```
 
 `{a:b c:d} => a(value:b next:c)`  
 `{a{b c} d:e} => a(children:[b c] next:d)`
