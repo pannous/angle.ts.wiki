@@ -92,3 +92,12 @@ map [1 2 3] x->x*x
 map [1 2 3] {|x| x*x}
 map [1 2 3] {x in x*x}  
 ``` # [[beauty]]ful [[swift]]
+
+### repeated symbol execution
+
+In which situations does a symbol get executed multiple times?
+
+square x:=x*x # only once: x is argument
+square x=x*x  # only once: x is argument
+square:=x*x   # twice (or never if kept symbolically)
+square=x*x    # only once: x is context variable, or twice?
