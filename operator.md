@@ -1,8 +1,11 @@
-Functions expect their arguments on the right hand side
-Suffix operators expect their arguments on the left-hand side e.g. ²=square `x²`
-Infix operators expect their arguments on both side: `x+y` `x*y` ...
-Prefix operators expect their arguments on the right-hand side `-x, ++x, !x, ½x`
-Circumfix operators are such as (...) {...} "..." are all built in and not overwritable [[todo]]
+Functions group externally square 1 + 2 == square(1 + 2) VS √4+5=√(4)+5
+Operators group tighter than functions 
+
+Functions expect their arguments on the right hand side  
+Suffix operators expect their arguments on the left-hand side e.g. ²=square `x²`  
+Infix operators expect their arguments on both side: `x+y` `x*y` ...  
+Prefix operators expect their arguments on the right-hand side `-x, ++x, !x, ½x`  
+Circumfix operators are such as (...) {...} "..." are all built in and not overwritable [[todo]]  
 N-ary operators are currently not supported ( x = 5 % 7  [[todo]]: because they can be rewritten x%7==5 ? )
 
 UTF symbols and their english aliases are almost completely identical when parsing and evaluating
