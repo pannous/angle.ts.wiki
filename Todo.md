@@ -1,5 +1,7 @@
 # open [[questions]]
 
+isSetter 
+
 ## merge todo with questions?
 
 ### References as keys
