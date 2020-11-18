@@ -15,6 +15,17 @@ Even though there might not be an ambiguity to the compiler, it can be helpful t
 
 The reasoning behind this is that the developer might not always we be aware of the [[function]] [[operator]] [[precedence]].
 
+## ambiguous references
+### ambiguous it keyword
+
+In [lambda](closures) expressions, the `it` keyword refers to the first (implicit argument), otherwise it refers to [[self]] or the last [[result]], which can be very ambivalent:
+
+```
+double=it*2 # ok, [evaluate](evaluation) immediately?
+double:it*2 # may evaluate to anything later
+double:=it*2 # ok, implicit argument for function 'double'
+```
+
 ### functions or functors
 ```map [1 2 3] square``` could be read as
 ```map [1 2 3] :square``` symbolic function pointer 
