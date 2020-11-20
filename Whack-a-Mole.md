@@ -1,6 +1,7 @@
 # Avoid wackamole programming
 Definition of wackamole programming: fixing one test case breaks another.
 [The Whack-a-Mole Problem](https://www.informit.com/articles/article.aspx?p=2235828&seqNum=14)
+Related: [technical depth](https://en.wikipedia.org/wiki/Technical_debt).
 
 ### Root causes of wackamole programming
 * Adding logic instead of reducing logic
