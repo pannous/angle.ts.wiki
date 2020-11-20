@@ -1,0 +1,1 @@
+The swift programming language and specifically the SwiftUI framework offers a new gold standard for [[beauty]] in compiled languages
