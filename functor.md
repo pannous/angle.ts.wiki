@@ -1,4 +1,4 @@
-A functor is a function which takes [[code]] [[block]]s ([[closures]]) as argument.
+A functor is a [higher order function](https://en.wikipedia.org/wiki/Higher-order_function) which takes [[code]] [[block]]s ([[closures]]) as argument.
 
 They can be [evaluated](evaluation) with () or !
 
