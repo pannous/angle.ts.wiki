@@ -1,1 +1,1 @@
-The swift programming language and specifically the SwiftUI framework offers a new gold standard for [[beauty]] in compiled languages
+The swift programming language and specifically the SwiftUI framework offers a new gold standard for [[beauty]] in compiled languages. Ambitious goal: get Chris Lattner on board for the [[Angle]] programming language.
