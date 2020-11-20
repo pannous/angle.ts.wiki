@@ -124,3 +124,10 @@ double=it*2 # instant evaluation or it as last result
 double:it*2 # it may later be evaluated in contect
 ```
 Todo: [[ambiguity]]
+
+### execution of lambdas
+A block is executed by giving it a group on the right:
+`((fun f x -> f (f x)) ((+)3) 7) (* 13 *)`
+since groups of one element are the element itself `(x)==x`, there is an [[ambiguity]] if the braces are omitted
+
+
