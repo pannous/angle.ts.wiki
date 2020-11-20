@@ -1,7 +1,7 @@
 Welcome to the Angle wiki!
 
 Hello World in Angle is
-`"Hello World"` as the last object is the [[return]] value and the last return value in main file is printed.
+`"Hello World"` as the last object in a [[block]] is its [[return]] value and the last [[result]] in the root block of the main file is printed.
 
 Fibonacci in Angle is
 ```
