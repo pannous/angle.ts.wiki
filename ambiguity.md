@@ -6,8 +6,9 @@ Ambiguity should ideally be resolved by the compiler by asking questions.
 ### burden of calls withoug parens 
 `square 3` yields a certain [[beauty]]
 However when mixing function calls and operators, things can get ambiguous quickly:
-`square 3 + square 3` can be read as `square (3 + square 3)` or `(square 3) + square 3`   
 `square 3 * 3 ` can be read as `square (3 * 3)` or `(square 3) * 3`   
+`square 3 + square 3` can be read as `square (3 + square 3)` or `(square 3) + square 3`   
+
 
 ### resolution: braces
 One way to resolve ambiguities us by inserting braces
