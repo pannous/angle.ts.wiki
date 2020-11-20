@@ -102,12 +102,12 @@ map [1 2 3] {x in x*x}
 ### repeated symbol execution
 
 In which situations does a symbol get executed multiple times?
-
+```
 square x:=x*x # only once: x is argument
 square x=x*x  # only once: x is argument
 square:=x*x   # twice (or never if kept symbolically)
 square=x*x    # only once: x is context variable, or twice?
-
+```
 ### result keyword
 The `result` keyword always refers to the last object in the stack, either the last declaration or the return value of the last function call. ⚠️ since everything in angle is an expression, the special `result` variable is also set in code such as
 ```
