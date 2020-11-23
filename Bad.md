@@ -2,6 +2,8 @@
 
 The following ideas for the Angle language need some serious reconsideration:
 
+But before condemning some progressive ideas as _bad_, ask [[questions]] about how to resolve [[ambiguity]] etc
+
 ### Overuse of [[significant whitespace]]
 
 [[ambiguity]] in braceless function calls:
