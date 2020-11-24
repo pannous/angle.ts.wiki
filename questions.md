@@ -1,6 +1,19 @@
 # ❓ open questions? 
 ## [[todo]]
 merge [[todo]] with questions?
+### matching by type name
+does matching by type name lead to undesired behavior?
+Ambiguity is ok unless it is detected early and resolvable.
+
+
+consider
+```
+get first character in string
+get first 'a' in string 
+```
+both have different signatures and semantics the first returns a character the second returns a position of a character
+
+is this conceptually fixable?
 
 ### property it or value
 property age with implicit getter (value) and setter:  
