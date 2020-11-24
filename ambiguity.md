@@ -9,6 +9,9 @@ However when mixing function calls and operators, things can get ambiguous quick
 `square 3 * 3 ` can be read as `square (3 * 3)` or `(square 3) * 3`   
 `square 3 + square 3` can be read as `square (3 + square 3)` or `(square 3) + square 3`   
 
+### ambiguity in c
+```while (char c = dest[i] and i>0) ```
+set c to 0 or 1!!
 
 ### resolution: braces
 One way to resolve ambiguities us by inserting braces
