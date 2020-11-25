@@ -13,6 +13,7 @@ Could easily be a read as (fibonacci number)-1, resulting in infinite recursion 
 
 ### unicode identifiers
 While [Using Emojis in Mathematical Notation](https://news.ycombinator.com/item?id=25185816) can be cute, it is certainly a bad idea to promote it: Unicode is full of invisible character, potential diacritics, similar-looking glyps, control character that can break the display in a lot of annoying ways.
+Here is one way to fix it: Automatically all Unicode operators to their textual representation.
 
 ### broadcasting?
 
