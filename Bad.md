@@ -11,6 +11,9 @@ But before condemning some progressive ideas as _bad_, ask [[questions]] about h
 `fibonacci number = if number<2 : 0 else fibonacci number-1 + fibonacci number-2`
 Could easily be a read as (fibonacci number)-1, resulting in infinite recursion :(
 
+### unicode identifiers
+While [Using Emojis in Mathematical Notation](https://news.ycombinator.com/item?id=25185816) can be cute, it is certainly a bad idea to promote it: Unicode is full of invisible character, potential diacritics, similar-looking glyps, control character that can break the display in a lot of annoying ways.
+
 ### broadcasting?
 
 Are there situations in which [[broadcasting]] is detrimental?
