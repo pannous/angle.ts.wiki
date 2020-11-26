@@ -27,11 +27,7 @@ map [1 2 3] {x in x*x}
 
 Rust style:
 ```
-let a = [1, 4, 2, 3];
-
-// this iterator sequence is complex.
-let sum = a.iter()
-    .cloned()
+let sum = [1, 4, 2, 3].iter().cloned()
     .filter(|x| x % 2 == 0)
     .fold(0, |sum, i| sum + i);
 ```
