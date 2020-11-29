@@ -1,5 +1,7 @@
 [[Home]]
 
+[[Philosophy]]
+
 [[data]] & [[code]] [blocks](block)
 
 [[features]]
