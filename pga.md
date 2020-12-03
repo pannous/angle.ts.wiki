@@ -10,8 +10,9 @@ Which Projective Geometric Algebra can represent/distinguish the following entit
 
 point ∨ point = line  ∞-A-B-∞
 point ⟇ point = segment  A-B
+point → point = ray A-B-∞
 point - point = vector A->B (directed segment)  
-point → point = arrow  A->B at A (anchored vector)
+point ↦ point = arrow  A->B at A (anchored vector)
 point ⟇ direction = ray (e.g. {x:0->∞} )  
 line ∨ line = plane
 segment ⟇ segment = face
