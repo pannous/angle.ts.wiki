@@ -1,4 +1,4 @@
-Welcome to the [[Wasp]]/[[Angle]] wiki!
+Welcome to the [[Wasp]]/[[Angle]] wiki!!
 
 Hello World in Angle is
 `"Hello World"` as the last object in a [[block]] is its [[return]] value and the last [[result]] in the root block of the main file is printed.
