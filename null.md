@@ -16,8 +16,6 @@ Instead of the [[swift]]y `if let x_found=maybe_x {}` syntax, Angle uses `if tru
 
 ```
 String? may_be_missing=some_func()
-print(may_be_missing!.size) // unsafe
-print(may_be_missing?.size) // unsafe
 if may_be_missing {
    print(may_be_missing.size) // surely not missing
 }
