@@ -41,3 +41,6 @@ peter{last-name=fox zip=1234}
 movie-time(peter) // compiler warning/error: movie time requires peter to have a name
 // extra: did you mean lastname?
 ```
+
+Related: Nullable Types and Typed [[Null]].
+
