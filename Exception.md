@@ -16,7 +16,7 @@ if i32.eq 0xE0000000 ;; error
  end 
 end
 else
- pop ;; forget our and calculation
+ pop ;; forget our i32.and calculation
 end
 ```
 These extra 20ish bytes per function call are forgivable, especially if the compiler is smart about whether the callee throws or not and whether there is a catch block.
