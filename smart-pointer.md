@@ -76,7 +76,7 @@ An alternative to 64 bit smart pointers would be:
 all i32 > 0xF000.0000 are pointers to linear memory, look there to see the type (use i64 for long/int).
 Whenever interacting with other (c-compiled) code, any ABI breaks anyways. It is per se impossible to know if the other end treats i64 as long or pointer.
 
-In this 32 bit smart pointer scheme only a very limited number of types could be declared:
+In this 32 bit smart pointer scheme only a very limited number of primitive types could be declared:
 * 0x0 [[int28]]
 * 0x1 or 0xF [[signed int28]] 
 * 0x10 long pointer (i64*/int64*)
@@ -95,11 +95,17 @@ In this 32 bit smart pointer scheme only a very limited number of types could be
 * 0xC8 Char pointer to UTF8 vs ([[LEB128]]-encoded)+chars
 * 0xD Data pointer (direct typed data instead of 0xF any pointer)
 * 0xE Error/Exception (including values Nil,NaN,Infinity,-Infinity,[[unknown]],[[missing]],[[undefined]] ...
+* 0xEF [[Exception]] pointer: check all returns until catch block is reached
 * 0xF0 Pʰointer
 * 0xF1 Function pointer (indirection, call immediately)
 * 0xFF negative signed int24 ?
 
 I LIKE IT!
+
+One big advantage off small smart pointers is that they are more easily debuggable.
+One disadvantage is that they may not be future proof for large code bases.
+
+
 
 ### [[Data]] layout in memory
 
