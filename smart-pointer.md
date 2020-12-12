@@ -18,21 +18,24 @@ so 'find' would return (for example) :
 0x7E00F000.DEADBEAF == pointer to int64
 0x7D000000.FFFFFFFF == float32
 0x7C00F000.DEADBEAF == pointer to float64
-0xC0000000.00000048 == char 'A' for primitives
-0xC8000000.00001D4x == (unicode charpoint 0x1D4x ,'ᵀ') for primitives
-0xB7010203.04050607 == (seven bytes: DOS file names ;)
+0xC0000000.00000048 == char 'A' 
+0xC8000000.00001D4x == unicode charpoint 0x1D4x 'ᵀ' for primitives
+0xB7010203.04050607 == seven bytes: DOS file names ;)
 0xC000A000.DEADBEEF = pointer to char array (with or without length bytes)
-0x10000000.DEADBEEF = pointer to string
+0x10000000.DEADBEEF = pointer to string (with type header)
 0xA0000000.DEADBEEF = pointer to angle data string {order:'irrelevant',year:2018} (arguments maps etc)
 0xAA000000.DEADBEEF = pointer to analyzed angle node tree.
 missing,
-0xFA000000.00000000 == (error:failing, x) fail
-0xFE000000.00000000 == (error:missing, x) fehl
-0xFF000000.00000000 == (undefined,x) Folgefehler
+0xFA000000.00000000 == error:failing, x fail
+0xFE000000.00000000 == error:missing, x fehl
+0xFE000001.00000123 == exception:type 1, payload at 123  maybe 0xE0 ?  
+0xFF000000.00000000 == undefined,x Folgefehler
 0xFFFFFFFF.FFFFFFFF == ? -1 vs 0x00000000.FFFFFFFF
 etc
 ```
 The first byte expresses the internal type
+
+One not so striking reason to use a 64 instead of a 32 bit scheme is that UTF60 codepoints are repräsentable.
 
 To prevent overflow errors in [[int28]]/[[int60]] and float28/float60 additions, the heading hex 0x01 and 0x03 should be reserved/unused.
 As for multiplication, the expected type of int28*int28 should be int60 and int60*int60->[[bignum]].
