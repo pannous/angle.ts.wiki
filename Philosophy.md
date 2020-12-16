@@ -12,6 +12,12 @@ It is good that students learn Haskell to unlearn imperative patterns.
 
 SwiftUI is an epitome of a [beautiful](beauty) declarative framework.
 
+### difficult to misuse
+
+it's not clear how to achieve it but being difficult to misuse seems like a very valuable goal.
+
+ergonomic, and performant 
+
 ### [Less can be more](https://lukeplant.me.uk/blog/posts/less-powerful-languages/)
 
 The more powerful a language, the greater the burden on software tools, which either are need to be more complicated in order to work, or are forced to do less than they could. This includes:
