@@ -4,7 +4,7 @@ The fundamental data type in Angle is a map.
 
 Just like how in lisp everything is a list, in angle everything is a map.  
 
-Or internally: a [[node]] with parent, children and values.
+Or internally: a [[node]] with internal [[kind]], parent, children and values.
 
 `Peter{address="Home 1"}`
 
