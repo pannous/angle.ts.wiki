@@ -33,3 +33,6 @@ delete all files in ls /   # 🧐
 ```
 
 Even though the map functor is part of angle, in 99% situations it should be superfluous via [[all]]/[[iteration]] as seen above.
+
+similarly, applying a map is one of the most fundamental operations. The rust `match element map` functor is supported but may still be too verbose if used very often. There is possibly [[ambiguity]] with adopting math notation though `f={a:1 b:2}   f(a) == 1`. This MAY be resolved by reading f(a=2) and f(a) very differently, because in the current scheme `f(a=2) == {a:2 b:3}` or worse f(a=2)==3, because the last expression of the block is returned [[todo]].
+ 
