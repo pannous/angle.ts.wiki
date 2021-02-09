@@ -3,15 +3,19 @@ Ambiguity should ideally be resolved by the compiler by asking questions.
 
 `a {x=1}` Did you mean a:{x=1} or [a,{x=1}] ?
 
+### grouping vs application
+Consider `a b` `(a) (b)` `{a} (b)` and `{a}(b)`.  
+Are they the same? A group with one element is identical to the element itself:  
+Axiom `(a) == a`
+Is a block with one element identical to the element itself?  
+{a} == a ?
+Is `{a} (b)` a list with elements {a} and b or is it b [applied](evaluation) to {a} `{a}(b)` ?
+
 ### burden of calls withoug parens 
 `square 3` yields a certain [[beauty]]
 However when mixing function calls and operators, things can get ambiguous quickly:
 `square 3 * 3 ` can be read as `square (3 * 3)` or `(square 3) * 3`   
 `square 3 + square 3` can be read as `square (3 + square 3)` or `(square 3) + square 3`   
-
-### ambiguity in c
-```while (char c = dest[i] and i>0) ```
-set c to 0 or 1!!
 
 ### resolution: braces
 One way to resolve ambiguities us by inserting braces
@@ -24,6 +28,10 @@ Even though there might not be an ambiguity to the compiler, it can be helpful t
 `a or b and c   =>   a or (b and c)`
 
 The reasoning behind this is that the developer might not always we be aware of the [[function]] [[operator]] [[precedence]].
+
+### ambiguity in c
+```while (char c = dest[i] and i>0) ```
+sets c to 0 or 1 because and binds stronger than assignment!!
 
 ## ambiguous references
 ### ambiguous it keyword
@@ -40,11 +48,21 @@ double:=it*2 # ok, implicit argument for function 'double'
 ```map [1 2 3] square``` could be read as
 ```map [1 2 3] :square``` symbolic function pointer 
 ```map ([1 2 3] square) == map [1 4 9]``` 
+
 The last interpretation makes no sense just be sure to test that it never happens
 
 ## variables vs functions 
 ambiguous [[assignment]] concepts:
 ```
-name, age, source = "Crystal, 123, GitHub".split(", ")
-name age, source := "Crystal, 123, GitHub".split(", ")
+name, age, source = "Crystal, 123, GitHub".split(", ") # deconstruction assignment
+name age, source := "Crystal, 123, GitHub".split(", ") # function 'name' with arguments age, source
 ```
+The last case is especially problematic with 
+
+# Multi word variable names and typed variables
+name age := age+1
+The function 'name' with parameter age could also be read as name_age or age(type=name)
+
+### block evaluation
+Ideally we could reconcile `f={a:1 b:2}   f[a] == 1` with the current mechanism `f(a=3) == {a:3 b:2}` or `f(a=3) == b:2` or `f(a=3)==2`  because the last expression of the block is returned.
+[[Map]] [[match]]ing versus [[block]] [[selection]] versus [[construction]].
