@@ -1,4 +1,4 @@
-Each [[node]] has one of the following internal types (call **kind** to distinguish it from the external object type) :
+Each [[node]] has one of the following internal types (called **kind** to distinguish it from the external object type) :
 
 ```
 enum Type {
