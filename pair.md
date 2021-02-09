@@ -1,5 +1,5 @@
 [[key]]-[[value]] pairs are a fundamental building block of the angle language:
-`hello:world` is an object with name hello and value world (both unspecified symbols)
+`hello:world` is an [[object]] with name hello and value world (both unspecified symbols)
 
 builtin [[data]] and [[block]]s are maps of key pairs.
 
