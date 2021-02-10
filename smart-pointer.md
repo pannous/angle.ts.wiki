@@ -53,12 +53,12 @@ For signed/negative int, maybe the hex 0xF / 0xFF should be reserved.
 
 Since very big numbers are rarely used, and the transition to [[numbers]] with arbitrary precision should be completely seemingless and hidden from the user, one could also encode i30 and i60 within i32 and i64 to store some extra information and be compatible with above scheme.
 
-0x00000000 = 31 bit numbers  - 0xEFFF.FFFF (2 billion)
-0x01234567 = 28 bit numbers  - 0x0FFF.FFFF (268 million) [[int28]]
-0xF0000000 = 31 bit pointer to Node in linear memory, representing _anything_. 
+0x00000000 = 31 bit numbers - 0xEFFF.FFFF (2 billion)
+0x01234567 = 28 bit numbers - 0x0FFF.FFFF (268 million) [[int28]]
+0xF0000000 = 31 bit pointer to Node in linear memory, representing _anything_.
 
-Because usually programs have less then 2^24 ≈ 16 million pointers, the marker 0xF0 would be distinguishable (for debugging).
-This ABI convention would also allow straight-forward passing of value pointers to and fro JS, which only supports i32 args and returns from wasm imports+exports.
+Because usually programs have less then 2^24 ≈ 16 million pointers, the marker 0xF0 would be distinguishable (for debugging). This ABI convention would also
+allow straight-forward passing of value pointers to and fro JS, which only supports i32 args and returns from wasm imports+export_section.
 
 OR
 
