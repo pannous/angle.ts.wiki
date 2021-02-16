@@ -35,7 +35,7 @@ sometimes it is desirable to access variables which are not directly in the pare
  circle:{radius:5 color:red}
 }
 ```
-this is unambivalent if there are no other occurrences of red, however it might be necessary to specify the exact reference via path or making it global via ID. [[todo]] Each subpath acts as a pattern for the current scope: 
+color:red is unambivalent if there are no other occurrences of red, however it might be necessary to specify the exact reference via path or making it global via ID. [[todo]] Each subpath acts as a pattern for the current scope: 
 ```
 {
  colors:{red:(1 0 0) green:(0 1 0)}
