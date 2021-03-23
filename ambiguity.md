@@ -3,6 +3,10 @@ Ambiguity should ideally be resolved by the compiler by asking questions.
 
 `a {x=1}` Did you mean a:{x=1} or [a,{x=1}] ?
 
+`a>b:c` Did you mean `a>b : c` or `a > b:c` ?
+
+[[significant whitespace]] / semantic resolution
+
 ### grouping vs application
 Consider `a b` `(a) (b)` `{a} (b)` and `{a}(b)`.  
 Are they the same? A group with one element is identical to the element itself:  
