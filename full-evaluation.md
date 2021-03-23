@@ -1,6 +1,7 @@
 ### full [[evaluation]]
 
-Un[[charged]] or [[data]], [[blocks]] or [[quote]]d [[code]] can be forced to be fully evaluated with the `evaluate ` keyword or with the `!!` sigil. This is usually not necessary: in most [[pure]] functions it is ok to treat symbols as lazily un-evaluated until the very last moment.
+Un[[charged]] or [[data]], [[blocks]] or [[quote]]d [[code]] can be forced to be fully evaluated with the `interpret ` keyword or with the `!!` sigil. This is
+usually not necessary: in most [[pure]] functions it is ok to treat symbols as lazily un-evaluated until the very last moment.
 
 One example where immediate fully evaluation can be desirable would be
 `friends{peter james created:now!!}`

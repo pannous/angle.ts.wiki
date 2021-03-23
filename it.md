@@ -2,7 +2,7 @@ In [lambda](closures) expressions, the `it` keyword refers to the first (implici
 
 ```
 double:=it*2 # ok, implicit argument for function 'double'
-double:it*2 # may evaluate to anything later
-double=it*2 # ok, [evaluate](evaluation) immediately?
+double:it*2 # may interpret to anything later
+double=it*2 # ok, [interpret](evaluation) immediately?
 ```
 Todo: [[ambiguity]]?

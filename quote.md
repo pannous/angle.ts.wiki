@@ -34,7 +34,7 @@ For more on the difference between [[data]] and blocks see [[evaluation]] and [[
 To turn functions into auto-quoting symbols, there are two mechanisms:
 
 It could be defined via the **literal** argument type as
-`import package:literal := download(package) and evaluate result`
+`import package:literal := download(package) and interpret result`
 
 Depending on the signature of download, the package literal could be auto converted to a string:=
 `download package:string := curl(package,cache=/tmp)`
