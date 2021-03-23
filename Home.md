@@ -2,8 +2,8 @@ Welcome to the [[Wasp]]/[[Angle]] wiki!
 
 Hello World in Angle is  
 `"Hello World"`  
-since the last object in a [[block]] is its [[return]] value  
-and the last [[result]] in the root block of the main file is printed.
+
+The deep formal reason why this is a valid program is that the last object in a [[block]] is its [[return]] value and the last [[result]] in the root block of the main file is printed.
 
 Fibonacci in Angle is
 ```
