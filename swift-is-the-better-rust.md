@@ -24,7 +24,8 @@ impl<T> Debug for List<T> {
 }
 ``` 
 For those who are blind let me outline the obvious:
-`fn` `impl` ok we get it: the shorter the better, APL is the ultimate
+`fn` `impl` ok we get it: the shorter the better, [APL is the ultimate](https://en.wikipedia.org/wiki/APL_(programming_language)#Game_of_Life)
+
 `Result<(),…` what is this? Results are not first class citizens in your language? Of cause your fn returns a result, it's a function after all. This is not helpful expliciticity, this is just stupid.
 Similar `std::fmt::` either you provide clear Error handling as first class citizen or you don't. If you hide your Error mechanism in ugly std::fmt:: namespaces you deem it to be … (todo: find allegory) _so bad that you scream: don't use it_?
 
