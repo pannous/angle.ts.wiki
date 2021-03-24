@@ -1,6 +1,6 @@
 ## Why swift is an acceptable rust
 
-Inspired by the [why-ruby-is-an-acceptable-lisp](http://www.randomhacks.net/2005/12/03/why-ruby-is-an-acceptable-lisp/) debate.
+Inspired by the [why-ruby-is-an-acceptable-lisp](http://www.randomhacks.net/2005/12/03/why-ruby-is-an-acceptable-lisp/) de[bate](https://news.ycombinator.com/item?id=12470715).
 
 This is the easy part. Even [[rust]] lovers will probably readily agree that there are many situations in which Swift does suffice in solving the problem. But we go one step further:
 
