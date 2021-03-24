@@ -9,8 +9,11 @@ This is the easy part. Even [[rust]] lovers will probably readily agree that the
 
 Todo replace all emotional rant with purely objective observations.
 
+
 There might be a specific situations in which the guarantees of rust are essential and not easily replicable in swift.
 However for the majority of use cases we argue that Rust is overkill in a not flattering way: It's excessive verbosity and syntactic WTF's are certainly detrimental to the developer experience but also in a way adverse to code quality: "Beauty is the ultimate defence against complexity." David Gelernter 
+
+Corollary: Syntax matters.
 
 Anyone with a half decent taste must be repelled by code such as the following:
 ```
@@ -63,6 +66,11 @@ stack backtrace:
    at /rustc/a15f484b918a4533ad633ea903ccce82910af342/library/core/src/panicking.rs:50:5
 ```
 
+Do you see what is wrong with this?
+Do you see what is wrong with the code? It's easy:
+In the line `println!("Foo = {:?}", Bar)` Bar does not implement the `Display` trait … or something.
+    
+
 To wrap it up:
 If there is a future in which I will love, or even like/accept Rust, it has to quicken the recent goodwill efforts such as seen in Haskell: 
 Rust will have to turn all it's semantically sound inventions into syntactically beautiful first class citizens:
@@ -71,3 +79,4 @@ Some(&'=', Box<Expression<U>>).unwrap();
 Boxing, optionality and unwrapping should be internal concepts rather than anything a developer should ever encounter.
 
 Just look at swift.
+
