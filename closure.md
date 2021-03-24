@@ -4,8 +4,15 @@
 * every [[block]] with concrete binding is [[code]]
 * every [[code]] with a local-only binding is a [[closure]]
 
+The javascript closures notation x => x*x is beautiful but a bit hard to type   
+`square = x :: x*x` better alternative?
 
-Is it possible to write closure as `x : x*x` ? `so {x:x*x}(3)=9` ?
+Are the concepts of map and closure unifyable? If so one might simply write  
+`square = x : x*x`
+
+Is it possible to write closure as `x : x*x`? so  
+`{x:x*x}(3) == 9` ?   
+`map [1 2 3] {x:x*x}  == [1 4 9]` or even  
 `map [1 2 3] x:x*x  == [1 4 9]` ?
 
 [[todo]]
@@ -25,7 +32,7 @@ map [1 2 3] {x in x*x}
  # [[beauty]]ful [[swift]]
 
 
-Rust style:
+Rust and ruby style:
 ```
 let sum = [1, 4, 2, 3].iter().cloned()
     .filter(|x| x % 2 == 0)
