@@ -23,7 +23,10 @@ map [1 2 3] x:x*x
 map [1 2 3] x::x*x
 map [1 2 3] x=>x*x
 map [1 2 3] x->x*x
+map [1 2 3] x >> x*x   # c++ are gonna hate this, as are bit shifts
+map [1 2 3] x :> x*x   # functor fun ;) 
 map [1 2 3] (x){x*x}  
+map [1 2 3] «x» x*x
 map [1 2 3] {it*it}
 map [1 2 3] it*it # no! it could be already evaluated!!
 map [1 2 3] {|x| x*x} #meh
@@ -31,6 +34,8 @@ map [1 2 3] {x in x*x}
 ```
  # [[beauty]]ful [[swift]]
 
+The :: syntax is nice because it is matches the 'block' semantic and is easy to type 
+Special superfluous symbols 𐬺 𐬻 𐬼 𐬽 𝄈 ⣤⠶⠛⠭⣉⣒
 
 Rust and ruby style:
 ```
@@ -38,3 +43,4 @@ let sum = [1, 4, 2, 3].iter().cloned()
     .filter(|x| x % 2 == 0)
     .fold(0, |sum, i| sum + i);
 ```
+has it's own charm because it is easier to type than => and |x| is reminiscent of (x) as parameter.
