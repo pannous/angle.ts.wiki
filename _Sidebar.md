@@ -1,6 +1,6 @@
-[[Home]]
+[[Home]] 
 
-[[Philosophy]]
+[[Philosophy]] [•](https://github.com/pannous/hieros/wiki/carry)
 
 [[data]] & [[code]] [blocks](block)
 
