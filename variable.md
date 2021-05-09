@@ -47,3 +47,8 @@ Here `colors.red` can be understood
 * as an enum colors with value red 
 * as a reference path for the parent scopes
 * in an agnostic way
+
+### mutable 
+`let person be...` variables cannot be reassigned
+`the person` reference to previous declaration
+`a person` declaration or reference
