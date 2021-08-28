@@ -29,7 +29,15 @@ ideally future IDEs offer support for different layout of those inherited proper
 integrate parent properties alphabetically or separate by degree of inheritance.
 
 ### functions
-variables are different to [[function]]s which are denoted by `:=` instead of '='
+variables are different to [[function]]s 
+
+The parser should differentiate between variables and functions via these heuristics:
+1. functions have braces left of the assignment `square(n)=n*n` or
+2. functions have blocks right of the assignment `square = {it*it}` or
+3. functions use `:=` for the assignment `square:=it*it`
+
+The difference to `square=it*it` is that variables get evaluated instantly and only once, whereas
+The function `square:=it*it` is a dangling [[closure]]
 
 ### cross-referencing from neighbor scope
 sometimes it is desirable to access variables which are not directly in the parent scope:
