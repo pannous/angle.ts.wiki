@@ -5,7 +5,15 @@ to square a number: return it * it
 square of a number = it * it
 square(number n)=n*n
 square(n)=n*n
+square:=it*it
 ```
+The parser should differentiate between [[variable]]s and functions via these heuristics:
+1. functions have braces left of the assignment `square(n)=n*n` or
+2. functions have blocks right of the assignment `square = {it*it}` or
+3. functions use `:=` for the assignment `square:=it*it`
+
+The difference to `square=it*it` is that variables get evaluated instantly and only once, whereas
+The function `square:=it*it` is a dangling [[closure]]
 
 Under the hood all are represented equally: as the [[charged]] [[data]]
 ```
