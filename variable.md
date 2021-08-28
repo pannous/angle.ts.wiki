@@ -1,8 +1,9 @@
 A scoped variable is a key in the current [[object]] [[map]].
 There are subtle differences between [[constant]] variable declarations and [[mutating]] variable assignments.
-In a creating constructor scope, symbols are assumed to be newly defined:
+In the root score and constructor scopes, symbols are assumed to be newly defined:
 
 ```
+a=3
 {a:3}
 ```
 Here a is freshly created. If it exists in an outer scope
@@ -26,6 +27,9 @@ it.b.c==4
 ```
 ideally future IDEs offer support for different layout of those inherited properties in auto completion:
 integrate parent properties alphabetically or separate by degree of inheritance.
+
+### functions
+variables are different to [[functions]] which are denoted by `:=` instead of '='
 
 ### cross-referencing from neighbor scope
 sometimes it is desirable to access variables which are not directly in the parent scope:
