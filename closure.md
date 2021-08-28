@@ -4,6 +4,9 @@
 * every [[block]] with concrete binding is [[code]]
 * every [[code]] with a local-only binding is a [[closure]]
 
+closures are anonymous functions and [[function]]s are just names closures.
+Todo: is a closure bound to a [[variable]] identical to a function?
+
 The javascript closures notation x => x*x is beautiful but a bit hard to type   
 `square = x :: x*x` better alternative?
 
@@ -14,7 +17,8 @@ Is it possible to write closure as `x : x*x`? so
 `{x:x*x}(3) == 9` ?   
 `map [1 2 3] {x:x*x}  == [1 4 9]` or even  
 `map [1 2 3] x:x*x  == [1 4 9]` ?
-
+`map [1 2 3] {it*it}`
+`map [1 2 3] square`
 [[todo]]
 
 Alternative potential syntax for closures:
@@ -34,7 +38,7 @@ map [1 2 3] {x in x*x}
 ```
  # [[beauty]]ful [[swift]]
 
-The :: syntax is nice because it is matches the 'block' semantic and is easy to type 
+The :: syntax is nice because it matches the 'block' semantic and is easy to type 
 Special superfluous symbols 𐬺 𐬻 𐬼 𐬽 𝄈 ⣤⠶⠛⠭⣉⣒
 
 Rust and ruby style:
