@@ -1,4 +1,4 @@
-Signals can be broadcasted from any branch of any thread at any time using `send` `raise` or `throw`.
+Signals can be broadcasted from any branch of any [[thread]] at any time using `send` `raise` or `throw`.
 They can be received in multiple locations using the `catch` and `on` keywords.
 Unlike [[error]]s, which are value types, exceptions are special [[signals]] which can only be received higher up in the call stack.
 
