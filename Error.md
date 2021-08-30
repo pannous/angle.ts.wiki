@@ -26,7 +26,7 @@ fun do_dirty_stuff(){
 Exceptions can be converted (back) into errors with the `try` keyword:
 `int? i=try parse (string)`  needs no further catch block
 
-Exceptions are special [[signals]]
+Exceptions are special [[signal]]s
 Because errors have their own value mechanism, using signals for control flow is encouraged:
 ```
 fun check the surroundings {
