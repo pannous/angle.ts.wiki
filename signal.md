@@ -49,6 +49,7 @@ These Signal capturing keywords can also be used on function names to create (as
 def test: print "test"
 after tested: print "ok"
 test()
-
 ```
 
+Todo:  shall event listeners be registrable post-hoc? that is should they semantically be pre inserted before the code by the compiler?
+The rational behind this is that events might be over before the listeners are properly registered
