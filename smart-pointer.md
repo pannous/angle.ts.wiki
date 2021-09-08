@@ -78,20 +78,24 @@ Whenever interacting with other (c-compiled) code, any ABI breaks anyways. It is
 
 In this 32 bit smart pointer scheme only a very limited number of primitive types could be declared:
 * 0x0 [[int28]]
-* 0x1 or 0xF [[signed int28]] 
+* 0x1 or 0xF [[signed int28]]
 * 0x10 long pointer (i64*/int64*)
 * 0x1E little endian something vs 0xBE
 * 0x2 float28 (really?)
+* 0x3 byte[3]/char[3] ABC (why lol) see 0x4, 0x7
+* 0x4 ASCII-4 : 4 letters à 7 bit in 7 hexes à 4 bit (28 bit)
 * 0x5 Json5 string (vs 0xA angle string / 0xD data / 0xF pointer to object!)
 * 0x6 pointer to [[int60]]
-* 0x7 Septet : 7 hexes: 3 byte/char string: AAA aba (why lol)
+* 0x7 Septet : 7 hexes see 0x3, 0x4
 * 0xA String pointer (vs 0xF pointer to string object!)
-* 0xA Angle string (vs 0xD data / 0x5 Json5 / 0xF pointer to object!)
+* 0xA Angle string (vs 0xD data / 0x5 Json5 / 0xCA chars / 0xF pointer to object!)
 * 0xB Bytes (char*)
 * 0xBE Big Endian something vs 0x1E
 * 0xC0 Code/Closure
 * 0xC1 Code/Closure indirection
-* 0xCA Char UTF24 Unicode 
+* 0xC2 Char UTF24 Unicode
+* 0xCA Char array
+* 0xCC Char* c-style array
 * 0xC8 Char pointer to UTF8 vs ([[LEB128]]-encoded)+chars
 * 0xD Data pointer (direct typed data instead of 0xF any pointer)
 * 0xE Error/Exception (including values Nil,NaN,Infinity,-Infinity,[[unknown]],[[missing]],[[undefined]] ...
