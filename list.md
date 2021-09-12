@@ -1,2 +1,48 @@
-The fundamental data type of lisp is a list, 
-The fundamental data type of wasp is a [[node]] which contains a list of other nodes, which might be [[key]]-[[value]]-[[pair]]s, naturally forming [[map]]s which can be evaluated as [[block]]s.
+`{1 2 3} [1 2 3] (1 2 3)` all denote a list with 3 elements.
+`{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements.
+
+The fundamental data type of lisp is a list,   
+The fundamental data type of wasp is a [[node]].
+A node can express different forms of [[data]], it contains a list of other nodes, which might be [[key]]-[[value]]-[[pair]]s, naturally forming [[map]]s which can be evaluated as [[block]]s.
+
+lists can have different enclosures '()' '[]' '{}' and grouping symbols ',' ';' '\n' '\t' ' ' '|'.
+Without special context, all combinations of enclosures and groupings are identical denotations for lists:
+```
+a={1 2 3}
+b=[x,y,z]
+c=("u";"v";"w")
+d=1,2,3
+e=1;2;3
+f={
+ x=1
+ y=2
+ z=3
+}// functions as lists of statements/expressions separated by '\n' are still a kind of list
+```
+
+As such, cvs and tsv files are valid data in [[wasp]].
+Lists with different enclosures and groupings can be nested to form higher order [[array]]s, [[map]]s, [matrices](matrix), [[tensor]]s etc:
+`m=(1 2; 3 4)`
+
+within curly braces `{}` all groupings act as column forming!
+otherwise ' ' and ',' act as row forming, whilst ';' and '\n' act as column forming!
+
+```
+x=(1 2) y={3 4} 
+x*y = 11 // 1*3+2*4
+```
+
+All functions automatically consume lists via auto [[broadcasting]]:
+```
+square:=it*it
+square 1 2 3 == 1 4 9
+```
+
+lists have outer operators, inner operators and element wise operators:
+```
+x=(1 2)
+x x = (1 2; 1 2) // outer concatenation
+x + x = (1 2 1 2)  // list concatenation
+x \+ x = (2 4)  // inner addition
+x /+ x = (2 3; 3 4) // outer addition
+```
