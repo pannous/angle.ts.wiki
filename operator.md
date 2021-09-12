@@ -41,3 +41,7 @@ All Operators automatically receive a self modifying variant `x ⊛= b` is alway
 
 
 Introducing a new operator changes the lexical specification of the language, which changes the lexical analysis. The arity and precedence of the operator is then part of the phrase syntax of the language, which changes the phrase-level analysis. For example, adding an operator @ requires lexing and tokenizing this character, and the phrase structure (syntax tree) depends on the arity and precedence of this operator.
+
+See k programming language
+https://estradajke.github.io/k9-simples/k9/index.html
+https://news.ycombinator.com/item?id=28493283
