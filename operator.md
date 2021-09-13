@@ -6,7 +6,10 @@ Suffix operators expect their arguments on the left-hand side e.g. ²=square `x�
 Infix operators expect their arguments on both side: `x+y` `x*y` ...  
 Prefix operators expect their arguments on the right-hand side `-x, ++x, !x, ½x`  
 Circumfix operators are such as (...) {...} "..." are all built in and not overwritable [[todo]]  
-N-ary operators are currently not supported ( x = 5 % 7  [[todo]]: because they can be rewritten x%7==5 ? )
+
+General N-ary operators are currently not supported ( x = 5 % 7  [[todo]]: because they can be rewritten x%7==5 ? )
+Special hardwired ternary operators: array#position=value, list[index]=value, data[pattern]=value, condition?then:else 
+The first cases can be handled via [[reference]]s
 
 UTF symbols and their english aliases are almost completely identical when parsing and evaluating
 1 + 2 == 1 plus 2 == 1 add 2
