@@ -1,6 +1,3 @@
-Functions group externally square 1 + 2 == square(1 + 2) VS √4+5=√(4)+5
-Operators group tighter than functions 
-
 Functions expect their arguments on the right hand side  
 Suffix operators expect their arguments on the left-hand side e.g. ²=square `x²`  
 Infix operators expect their arguments on both side: `x+y` `x*y` ...  
@@ -43,6 +40,8 @@ Keywords that resolve to operators depending on context:
 is in of to from sub super
 ```
 
+The '=' operator is context sensitive: usually it acts as assignment like :=, in conditions it acts as comparison like ==
+
 Operators are usually [[pure]] meaning that they are side effects free and do not use global information.
 
 Operators can be self modifying, such as `++`, `+=` and `<<` as in
@@ -64,6 +63,10 @@ All Operators automatically receive a self modifying variant:
 `x ⊛= b` is always a shorthand for `x = x ⊛ b` for all custom operator.
 
 Introducing a new operator changes the lexical specification of the language, which changes the lexical analysis. The arity and precedence of the operator is then part of the phrase syntax of the language, which changes the phrase-level analysis. For example, adding an operator @ requires lexing and tokenizing this character, and the phrase structure (syntax tree) depends on the arity and precedence of this operator.
+
+Functions group externally: square 1 + 2 == square(1 + 2) VS √4+5=√(4)+5
+Operators group tighter than functions 
+
 
 See k programming language
 https://estradajke.github.io/k9-simples/k9/index.html
