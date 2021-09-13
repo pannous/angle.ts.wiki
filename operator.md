@@ -14,12 +14,29 @@ UTF symbols and their english aliases are almost completely identical when parsi
 List of operators and their aliases:
 ```
 * and && 
-* times *
+* or ||
+* not !
+* times mul *
 * div / ÷
-* equal equals =
-* be :=
-* more bigger >
-* less smaller <
+* mod modulo %
+* equal equals ==
+* more / bigger >
+* less / smaller <
+* exp / to the ^
+* increase ++ 
+* increase … by  +=
+* reduce --
+* reduce … by  -=
+* divide … by  /=
+* to … / … be :=  
+* is := or == or instance
+* then / pipe |
+* of in @
+* 's with .
+* that / with / filter []
+* index nr 1st 2nd 3rd 4th nth _th #
+* xor nand (NO symbol!) 
+
 ```
 Keywords that resolve to operators depending on context:
 ```
@@ -28,17 +45,23 @@ is in of to from sub super
 
 Operators are usually [[pure]] meaning that they are side effects free and do not use global information.
 
-Operators can be modifying, such as `++`, `+=` and `<<` as in
+Operators can be self modifying, such as `++`, `+=` and `<<` as in
 
 `cout << "Hello" << " " << "world!" << endl;`
+
+## control flow keywords
+if then else otherwise
+once when times
+try catch except
+while until unless
 
 ## Operator overloading
 The behavior of operators can be documented or changed by declaring either the symbol or the name
 `to add a tree to an image: paint tree on image`  
 `tree + image := paint tree on image`
 
-All Operators automatically receive a self modifying variant `x ⊛= b` is always a shorthand for `x = x ⊛ b` for all custom operator.
-
+All Operators automatically receive a self modifying variant:
+`x ⊛= b` is always a shorthand for `x = x ⊛ b` for all custom operator.
 
 Introducing a new operator changes the lexical specification of the language, which changes the lexical analysis. The arity and precedence of the operator is then part of the phrase syntax of the language, which changes the phrase-level analysis. For example, adding an operator @ requires lexing and tokenizing this character, and the phrase structure (syntax tree) depends on the arity and precedence of this operator.
 
