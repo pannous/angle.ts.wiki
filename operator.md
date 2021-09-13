@@ -1,9 +1,9 @@
-Functions expect their arguments on the right hand side  
-Suffix operators expect their arguments on the left-hand side e.g. ²=square `x²`  
-Infix operators expect their arguments on both side: `x+y` `x*y` ...  
+Functions expect their arguments on the right hand side, unless they appear in passive form: `square 2 = 2 squared`  
 Prefix operators expect their arguments on the right-hand side `-x, ++x, !x, ½x`  
+Infix operators expect their arguments on both side: `x+y` `x*y` ...  
+Suffix operators expect their arguments on the left-hand side e.g. ²=square `x²`  
 Circumfix operators are such as (...) {...} "..." are all built in and not overwritable [[todo]]  
-N-ary operators are currently not supported ( x = 5 % 7  [[todo]]: because they can be rewritten x%7==5 ? )
+N-ary operators are currently not supported ( x = 5 % 7  [[todo]]: because they can be rewritten x%7==5 ? )  
 
 UTF symbols and their english aliases are almost completely identical when parsing and evaluating
 1 + 2 == 1 plus 2 == 1 add 2
