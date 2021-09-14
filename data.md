@@ -50,5 +50,6 @@ html lang="en" {
             content="kdl is a document language, mostly based on SDLang, with xml-like semantics that looks like you're invoking a bunch of CLI commands!"
         title "kdl - Kat's Document Language"
         link rel="stylesheet" href="/styles/global.css"
-    }```
+    }
+```
 https://github.com/kdl-org/kdl/blob/main/examples/website.kdl#L27
