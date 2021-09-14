@@ -38,3 +38,17 @@ Apart from the above canonical format, Angle can also consume [[lisp]]/[mark](ht
 ```(person (name Joe))```
 
 Since these formats have different semantics, the lisp style needs a special keyword to activate the slightly modified parser.
+
+Another slightly different format treats each line as a node instead of list:
+```
+html lang="en" {
+    head {
+        meta charset="utf-8"
+        meta name="viewport" content="width=device-width, initial-scale=1.0"
+        meta \
+            name="description" \
+            content="kdl is a document language, mostly based on SDLang, with xml-like semantics that looks like you're invoking a bunch of CLI commands!"
+        title "kdl - Kat's Document Language"
+        link rel="stylesheet" href="/styles/global.css"
+    }```
+https://github.com/kdl-org/kdl/blob/main/examples/website.kdl#L27
