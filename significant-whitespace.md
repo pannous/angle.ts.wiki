@@ -12,3 +12,4 @@ Since these are border cases there are compile directives/flags to switch to des
 
 Done: compiler warning: a {x} => DYM a{x} or a,{x}  
 Done: make +1 compiler warning: who writes unnecessary plus signs??
+Todo: general warning or error as in swift "inconsistent white space on both sides of operator"
