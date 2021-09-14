@@ -39,7 +39,7 @@ Apart from the above canonical format, Angle can also consume [[lisp]]/[mark](ht
 
 Since these formats have different semantics, the lisp style needs a special keyword to activate the slightly modified parser.
 
-Another slightly different format treats each line as a node instead of list:
+Another slightly different format (kdl) treats each line as a node instead of list:
 ```
 html lang="en" {
     head {
@@ -47,9 +47,25 @@ html lang="en" {
         meta name="viewport" content="width=device-width, initial-scale=1.0"
         meta \
             name="description" \
-            content="kdl is a document language, mostly based on SDLang, with xml-like semantics that looks like you're invoking a bunch of CLI commands!"
+            content="kdl is a document language, mostly based on SDLang, with xml-like semantics"
         title "kdl - Kat's Document Language"
         link rel="stylesheet" href="/styles/global.css"
     }
+    body {
+        main {
+            h1 class="text-4xl text-center" "kdl - Kat's Document Language"
+            section class="kdl-section" id="description" {
+                p {
+                    - "kdl is a document language, mostly based on "
+                    a href="https://sdlang.org" "SDLang"
+                    - " with xml-like semantics that looks like you're invoking a bunch of CLI commands"
+                }
+                p "It's meant to be used both as a serialization format and a configuration language, and is light compared to XML."
+            }
+        }
+    }
+}
 ```
 https://github.com/kdl-org/kdl/blob/main/examples/website.kdl#L27
+To illustrate the difference, `mutable x=7` is parsed as `(mutable x)=7` in wasp and `mutable (x=7)` in [kdl](https://github.com/kdl-org/kdl).
+
