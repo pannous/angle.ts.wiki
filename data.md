@@ -39,8 +39,9 @@ Apart from the above canonical format, Angle can also consume [[lisp]]/[mark](ht
 
 Since these formats have different semantics, the lisp style needs a special keyword to activate the slightly modified parser.
 
+### Kat description language 
 Another slightly different format called [kdl](https://github.com/kdl-org/kdl) treats each line as a node instead of list:
-```
+```katy data format
 html lang="en" {
     head {
         meta charset="utf-8"
