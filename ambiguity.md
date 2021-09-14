@@ -8,11 +8,13 @@ Ambiguity should ideally be resolved by the compiler by asking questions.
 [[significant whitespace]] / semantic resolution
 
 ### single element lists
-in general in wasp lists of one element are identical to the element:  
-`(x)=x`
-however this might lead to conflicts
-`(x)+y=(x y) ≠ x+y` 
-resolvable by the parser?
+in general in wasp lists plus element means extending the list:
+`(x,y)+z=(x,y,z)`
+in general in wasp lists of one element are identical to the element:   
+`(x)=x`  
+however this might lead to conflicts, eg in list extensions:  
+`(x)+y=(x y) ≠ x+y`  
+resolvable by the parser?  
 
 ### grouping vs application
 Consider `a b` `(a) (b)` `{a} (b)` and `{a}(b)`.  
