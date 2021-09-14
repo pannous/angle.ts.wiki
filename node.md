@@ -27,5 +27,5 @@ Node{
 `{a:b c:d} => a(value:b next:c)`  
 `{a{b c} d:e} => a(children:[b c] next:d)`
 
-Question: can children&value be merged? Not if we allow references as keys: `[use:{a:b} reuse:{a:c}]`
+Question: can children&value be merged? Not if we allow referenceIndices as keys: `[use:{a:b} reuse:{a:c}]`
 The reference problem is orthogonal!

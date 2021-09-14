@@ -33,7 +33,7 @@ The reasoning behind this is that the developer might not always we be aware of 
 ```while (char c = dest[i] and i>0) ```
 sets c to 0 or 1 because and binds stronger than assignment!!
 
-## ambiguous references
+## ambiguous referenceIndices
 ### ambiguous it keyword
 
 In [lambda](closures) expressions, the `it` keyword refers to the first (implicit argument), otherwise it refers to [[self]] or the last [[result]], which can be very ambivalent:
