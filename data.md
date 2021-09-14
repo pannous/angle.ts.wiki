@@ -67,4 +67,11 @@ html lang="en" {
 }
 ```
 To illustrate the difference, `mutable x=7` is parsed as `(mutable x)=7` in wasp and `mutable[x=7]` in [kdl](https://github.com/kdl-org/kdl).
+The only thing I don't like in kdl are 
+* string values need to be quoted
+* the `-` for text nodes without name/identifier/key. The (false) reason is that 
+quotes at the beginning of nodes denote complex identifiers: person "home address":berlin
+This is fine, but the distinguishing syntax role should be: if a quoted node is empty it is a text node
 
+With that rule both formats are nearly compatible and the remaining difference can be put behind a parser directive or flag.
+It is really just a question of whether 'space binds stronger than =' as in wasp or not as in kdl.
