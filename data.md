@@ -75,3 +75,10 @@ This is fine, but the distinguishing syntax role should be: if a quoted node is 
 
 With that rule both formats are nearly compatible and the remaining difference can be put behind a parser directive or flag.
 It is really just a question of whether 'space binds stronger than =' as in wasp or not as in kdl.
+
+### border cases and ambiguity
+See [[significant whitespace]] and [[ambiguity]]  
+Since these are border cases there is a compiler pragma/directive/flag to switch to each desired behavior on demand  
+e.g. when parsing lisp, sexp, mark, csv or kdl [[data]], each mode also activated by file extension
+
+These seemingly different [[data]] formats are really structurally quite similar an create minimal bearing on the parser.
