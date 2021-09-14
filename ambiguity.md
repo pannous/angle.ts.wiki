@@ -7,6 +7,13 @@ Ambiguity should ideally be resolved by the compiler by asking questions.
 
 [[significant whitespace]] / semantic resolution
 
+### single element lists
+in general in wasp lists of one element are identical to the element:  
+`(x)=x`
+however this might lead to conflicts
+`(x)+y=(x y) ≠ x+y` 
+resolvable by the parser?
+
 ### grouping vs application
 Consider `a b` `(a) (b)` `{a} (b)` and `{a}(b)`.  
 Are they the same? A group with one element is identical to the element itself:  
