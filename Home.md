@@ -1,4 +1,4 @@
-Welcome to the [[Wasp]]/[[Angle]] programming language wiki!
+Welcome to the [Wasp](https://github.com/pannous/wasp/)/[[Angle]] programming language wiki!
 
 Hello World in Angle is  
 `"Hello World"`  
