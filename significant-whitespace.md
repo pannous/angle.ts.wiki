@@ -1,6 +1,6 @@
 Angle shamelessly has many situations with significant white-space:
 * `2x ≠ [2 x]` implicit multiplication vs lists
-* `1 + 1 ≠ 1 +1 == [1 1]` (addition vs signed number in list)
+* `1 + 1 ≠ 1 +1 == [1,1]` (addition vs signed number in list)
 * `1 - 1 ≠ 1 -1 == (1, -1)` (subtraction vs signed number in list)
 * a{x} ≠ a {x} == [a x] (compile time ambiguity, because the second reading is rarely intended?)
 * a{x} b{x} ≠ a{x}b{x} (  meta field b belongs to [[property]] a, example: age{value}set{value=it} )
