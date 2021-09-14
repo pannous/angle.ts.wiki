@@ -66,7 +66,7 @@ html lang="en" {
     }
 }
 ```
-To illustrate the difference, `mutable x=7` is parsed as `(mutable x)=7` in wasp and `mutable[x=7]` in [kdl](https://github.com/kdl-org/kdl).
+To illustrate the difference, `mutable x=7` is parsed as `(mutable x)=7` in wasp and `mutable[x=7]` in [kdl](https://github.com/kdl-org/kdl). Another difference is a significant white space behind node ids: `form {}` in wasp is a compile time [[ambiguity]].
 The only thing I don't like in kdl are 
 * string values need to be quoted
 * the `-` for text nodes without name/identifier/key. The (false) reason is that 
