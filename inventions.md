@@ -2,8 +2,15 @@
 Not new inventions, but cherry-picking the most beautiful, powerful and sane features of other modern programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java.
 Those [adoptions](features) include **it** keyword in closures, multiple dispatch, optional typing, self hosting (secondary goal to not bias language design)
 
+### Indexing by number
+[[Angle]] has the goal to be maximally welcoming to beginners, 
+yet mathematically sound and compatible to old programming languages where possible. Thus  
+`assert_emit("nums={1 4 9};nums#3", 9)`  
+is identical to old style 0-based indexing  
+`assert_emit("nums={1 4 9};nums[2]", 9)`  
+
 ### It keyword
-The **it** keyword in closures was a great invention ( first seen in Kotlin?) we extend this to much wider user cases, in fact **it** becomes the catch all keyword for the current object, variable or result; where Julia has _ans_ etc. 
+The **it** keyword in closures was a great invention ( first seen in Kotlin?) we extend this to much wider user cases, in fact **it** becomes the catch all keyword for the current object, variable or [[result]]; where Julia has _ans_ etc. 
 
 `square of number = it*it`
 
@@ -142,6 +149,13 @@ Use [[all]]all keyword and polymorphism if fine-grained behavior is required:
 print numbers = print "one at a time please"
 print number  = printf("%d",d)
 
-print [1 2 3] == "one at a time please"
-print all [1 2 3] == "1" "2" "3"
+print [1 2 3] = "one at a time please"
+print all [1 2 3] = "1" "2" "3"
 ```
+
+
+### Context sensitive `is` '='
+In angle the `is` operator acts as [[assignment]]/[[declaration]] unless it appears in a [[condition]] or [[expression]]:
+a=123
+if a=123 print "ok"
+print a=123  // true
