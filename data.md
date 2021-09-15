@@ -36,3 +36,48 @@ Apart from the above canonical format, Angle can also consume [[lisp]]/[mark](ht
 ```(person (name Joe))```
 
 Since these formats have different semantics, the lisp style needs a special keyword to activate the slightly modified parser.
+
+### Kat description language 
+Another slightly different format called [kdl](https://github.com/kdl-org/kdl) treats each line as a node instead of list:
+```katy data format
+html lang="en" {
+    head {
+        meta charset="utf-8"
+        meta name="viewport" content="width=device-width, initial-scale=1.0"
+        meta \
+            name="description" \
+            content="kdl is a document language, mostly based on SDLang, with xml-like semantics"
+        title "kdl - Kat's Document Language"
+        link rel="stylesheet" href="/styles/global.css"
+    }
+    body {
+        main {
+            h1 class="text-4xl text-center" "kdl - Kat's Document Language"
+            section class="kdl-section" id="description" {
+                p {
+                    - "kdl is a document language, mostly based on "
+                    a href="https://sdlang.org" "SDLang"
+                    - " with xml-like semantics that looks like you're invoking a bunch of CLI commands"
+                }
+                p "It's meant to be used both as a serialization format and a configuration language, and is light compared to XML."
+            }
+        }
+    }
+}
+```
+To illustrate the difference, `mutable x=7` is parsed as `(mutable x)=7` in wasp and `mutable[x=7]` in [kdl](https://github.com/kdl-org/kdl). Another difference is a significant white space behind node ids: `form {}` in wasp is a compile time [[ambiguity]].
+The only thing I don't like in kdl are 
+* string values need to be quoted
+* the `-` for text nodes without name/identifier/key. The (false) reason is that 
+quotes at the beginning of nodes denote complex identifiers: person "home address":berlin
+This is fine, but the distinguishing syntax role should be: if a quoted node is empty it is a text node
+
+With that rule both formats are nearly compatible and the remaining difference can be put behind a parser directive or flag.
+It is really just a question of whether 'space binds stronger than =' as in wasp or not as in kdl.
+
+### border cases and ambiguity
+See [[significant whitespace]] and [[ambiguity]]  
+Since these are border cases there is a compiler pragma/directive/flag to switch to each desired behavior on demand  
+e.g. when parsing lisp, sexp, mark, csv or kdl [[data]], each mode also activated by file extension
+
+These seemingly different [[data]] formats are really structurally quite similar an create minimal bearing on the parser.

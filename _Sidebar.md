@@ -1,6 +1,6 @@
-[[Home]]
+[[Home]] 
 
-[[Philosophy]]
+[[Philosophy]] [•](https://github.com/pannous/hieros/wiki/carry)
 
 [[data]] & [[code]] [blocks](block)
 
@@ -14,6 +14,6 @@
 
 [[iteration]]
 
-[[todo]] [[bad]] ideas and open [[questions]]
+[[todo]] : [[bad]] ideas and open [[questions]]
 
 [[examples]]
