@@ -23,7 +23,7 @@ y*y
 6*6
 36
 ```
-To see the final value of directly, objects are evaluated with o() o? or o!
+To see the final value of directly, objects are evaluated with `o()` `o?` or `o!`
 ```
 >>> z!
 36

@@ -77,7 +77,7 @@ It is really just a question of whether 'space binds stronger than =' as in wasp
 
 ### border cases and ambiguity
 See [[significant whitespace]] and [[ambiguity]]  
-Since these are border cases there is a compiler pragma/directive/flag to switch to each desired behavior on demand  
-e.g. when parsing lisp, sexp, mark, csv or kdl [[data]], each mode also activated by file extension
+Since these are [[border case]]s, there is a compiler pragma/directive/flag to switch to each desired behavior on demand  
+e.g. when parsing lisp, sexp, mark, csv or kdl [[data]]; each such mode is also activated via file extension.
 
 These seemingly different [[data]] formats are really structurally quite similar an create minimal bearing on the parser.
