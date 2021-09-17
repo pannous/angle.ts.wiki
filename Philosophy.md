@@ -20,6 +20,8 @@ ergonomic, and performant
 
 ### [Less can be more](https://lukeplant.me.uk/blog/posts/less-powerful-languages/)
 
+Cleverness in code starts working against you as a code base and organizations scale
+
 The more powerful a language, the greater the burden on software tools, which either are need to be more complicated in order to work, or are forced to do less than they could. This includes:
 
     compilers — with big implications for performance
