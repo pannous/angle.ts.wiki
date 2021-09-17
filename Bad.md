@@ -4,6 +4,7 @@ The following ideas for the Angle language need some serious reconsideration:
 
 But before condemning some progressive ideas as _bad_, ask [[questions]] about how to resolve [[ambiguity]] etc
 
+
 ### magic and cleverness
 Cleverness in code starts working against you as a code base and organizations scale
 
@@ -29,3 +30,9 @@ Writing bad or ugly code should be discouraged systematically:
 * by making dangerous and ambiguous constructs ugly.
 * by giving compiler warnings
 * by giving compiler hints of how to transform bad code into [[good]] code
+
+### unidentified trade-offs
+Most Everything in computing is a [[trade-off]]. Identify yours!
+
+### false trade-offs
+Not everything in computing is a [[trade-off]]. Identify your false trade-offs, and break through established falsehoods
