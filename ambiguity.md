@@ -62,8 +62,6 @@ double:=it*2 # ok, implicit argument for function 'double'
 ```map [1 2 3] :square``` symbolic function pointer 
 ```map ([1 2 3] square) == map [1 4 9]``` 
 
-The last interpretation makes no sense just be sure to test that it never happens
-
 ## variables vs functions 
 ambiguous [[assignment]] concepts:
 ```
