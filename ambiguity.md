@@ -79,3 +79,7 @@ The function 'name' with parameter age could also be read as name_age or age(typ
 ### block evaluation
 Ideally we could reconcile `f={a:1 b:2}   f[a] == 1` with the current mechanism `f(a=3) == {a:3 b:2}` or `f(a=3) == b:2` or `f(a=3)==2`  because the last expression of the block is returned.
 [[Map]] [[match]]ing versus [[block]] [[selection]] versus [[construction]].
+
+### is not
+`a is not b // ambiguity: a == !b vs a != b`
+
