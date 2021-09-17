@@ -2,7 +2,7 @@ Number is an abstract type in Angle.
 
 It encapsulates [[integer]] [[float]] ([[real]]) [[bignum]] [[natural]] [[rational]] and [[complex]] numbers
 
-as well as primitive/internal types bool, byte(unsigned int8), word (unsigned int16), int32, int64 (always signed), [[leb128]] and [[smart pointers]] ~ int28 and int60 
+as well as primitive/internal types [[bool]], [[byte]] (unsigned int8), unsigned int16 (previously known as ‘word’), int32, int64 (always signed), [[leb128]] and [[smart pointers]] : [[int28]] and [[int60]]
 
 Number is usually the only type users should care about:
 `fibonacci number = if number<2 : 0 else fibonacci(number - 1) + fibonacci it - 2`
