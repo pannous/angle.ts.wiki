@@ -18,7 +18,7 @@ f={
  x=1
  y=2
  z=3
-}// functions as lists of statements/expressions separated by '\n' are still a kind of list
+}// functions as lists of statements/expression separated by '\n' are still a kind of list
 ```
 
 * square braces can have special semantics as [[pattern]]s 

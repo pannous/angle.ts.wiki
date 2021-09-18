@@ -1,4 +1,6 @@
-Custom [[precedence]] of custom [[operators]] is a [[first class citizen]] and key [feature](features) of the [angle](Home) programming language. It makes many macros unnecessary and instead allows building elegant code from first [[principles]].
+Custom [[precedence]] of custom [[operators]] is a [[first class citizen]] and key [feature](features) of
+the [angle](Home) programming language. It makes many macros unnecessary and instead allows building elegant code from
+first [[principles]].
 
 So the if condition could be implemented entirely clean via:  
 `IF(condition:block then:block else:block?) = condition and then or !condition and else`  

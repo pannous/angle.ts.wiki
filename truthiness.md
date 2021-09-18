@@ -35,15 +35,18 @@ Todo:
 ```
 
 
-A "truthy" value will satisfy the check performed by if or while statements. We use "truthy" and "falsy" to differentiate from the bool values True and False.
+A "truthy" value will satisfy the check performed by if or while statements. We use "truthy" and "falsy" to
+differentiate from the bool values True and False.
 
 This allows general natural usage of logic for ternary conditional operators:
 `a and b or c` is similar to
 `if a then b else c`
 `or`/`else` ARE NOT IDENTICAL:
-`if 1 then 0 else 2 == 0` 
+`if 1 then 0 else 2 == 0`
 `1 and 0 or 2 == 2`  !!!
 
-If statements could thus be realized without any special internal logic. Only because we want to capture all different ways of writing if expressions is some special handling necessary. Search [testIf](https://github.com/pannous/wasp/search?q=testIf) function to see all variants.
+If statements could thus be realized without any special internal logic. Only because we want to capture all different
+ways of writing if expression is some special handling necessary.
+Search [testIf](https://github.com/pannous/wasp/search?q=testIf) function to see all variants.
 
 

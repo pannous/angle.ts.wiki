@@ -28,7 +28,7 @@ Is `{a} (b)` a list with elements {a} and b or is it b [applied](evaluation) to 
 `square 3` yields a certain [[beauty]]
 However when mixing function calls and operators, things can get ambiguous quickly:
 `square 3 * 3 ` can be read as `square (3 * 3)` or `(square 3) * 3`   
-`square 3 + square 3` can be read as `square (3 + square 3)` or `(square 3) + square 3`   
+`square 3 + square 3` can be read as `square (3 + square 3)` or `(square 3) + square 3`
 
 ### resolution: braces
 One way to resolve ambiguities us by inserting braces
@@ -49,7 +49,8 @@ sets c to 0 or 1 because and binds stronger than assignment!!
 ## ambiguous referenceIndices
 ### ambiguous it keyword
 
-In [lambda](closures) expressions, the `it` keyword refers to the first (implicit argument), otherwise it refers to [[self]] or the last [[result]], which can be very ambivalent:
+In [lambda](closures) expression, the `it` keyword refers to the first (implicit argument), otherwise it refers
+to [[self]] or the last [[result]], which can be very ambivalent:
 
 ```
 double=it*2 # ok, [interpret](evaluation) immediately?

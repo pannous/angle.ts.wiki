@@ -117,7 +117,8 @@ print result  # => "hi" !
 Functions which return void 'return' the last value in the result slot. Todo: [[bad]] concept? side effects and information leakage.
 
 ### it keyword
-In [lambda](closures) expressions, the `it` keyword refers to the first (implicit argument), otherwise it refers to [[self]] or the last [[result]].
+In [lambda](closures) expression, the `it` keyword refers to the first (implicit argument), otherwise it refers
+to [[self]] or the last [[result]].
 ```
 double:=it*2 # it creates implicit argument for function 'double'
 double=it*2 # instant evaluation or it as last result

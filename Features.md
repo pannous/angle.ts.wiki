@@ -21,46 +21,57 @@ Julia made the beginning with allowing \alpha in the console (repl), now this ap
 β = אa
 ```
 
-The map of unicode names to code points is extensive (adding custom names available) but can be omitted in compiled backends: It is mostly sufficient to handle those in the fronend.
+The map of unicode names to code points is extensive (adding custom names available) but can be omitted in compiled
+backends: It is mostly sufficient to handle those in the fronend.
 
-The pure ascii representations such as `4\{beta}+1` shall be called **UTF-code**. Our strings contain a bit to denote this data type.
-
+The pure ascii representations such as `4\{beta}+1` shall be called **UTF-code**. Our strings contain a bit to denote
+this data type.
 
 For (variable) identifiers and operators we even go one step further:
 Special unicode/ascii signs are universally equivalent in almost every respect:
-`1 + 2 == 1 add 2 ` in the earliest layers of the compiler, and indistinguishable by default (unless one really needs to know). Rendering these words as symbols or the other way around may even become a linter feature.
+`1 + 2 == 1 add 2 ` in the earliest layers of the compiler, and indistinguishable by default (unless one really needs to
+know). Rendering these words as symbols or the other way around may even become a linter feature.
 
 Equivalence such as `1 + 2 == 1 add 2 ` requires a sound operator precedence system:
 
 ### operators
-Like in swift and julia, most unicode symbols can be used as operators or functions.
-Angle goes one step further and lets you define **prefix**, **infix** and **suffix** operators with precedence on the spot.
-Now we can define within the language, without bloating the parts o and compile:
+
+Like in swift and julia, most unicode symbols can be used as operators or functions. Angle goes one step further and
+lets you define **prefix**, **infix** and **suffix** operators with precedence on the spot. Now we can define within the
+language, without bloating the parts o and compile:
+
 ```
 prefix operator ++ of a number reference n := increase n by one 
 operator ++ has precedence above operator *
 
 ```
-This is very important and central to the language as making operator precedence a first class citizen makes much of the language seem less ad hoc, but instead like lisp complex syntax arises from very simple _first principles_.
 
-One experimental feature (which may rose eyebrows and needs further investigation) is the automatic alignment of arguments:
+This is very important and central to the language as making operator precedence a first class citizen makes much of the
+language seem less ad hoc, but instead like lisp complex syntax arises from very simple _first principles_.
+
+One experimental feature (which may rose eyebrows and needs further investigation) is the automatic alignment of
+arguments:
+
 ```
 add 1 2
 1 add 2
 1 2 add
 ```
-Can all be resolved to add(1,2)? The big question is: under which circumstances and with which rules can we allow such an agnostic application of operators without creating a mess? One simple case is If there is only one operator involved.  Especially the last case `1 2 add` can cause a heavy burden on the reader, as can be experienced in WAT where stack notation and functional notation _can_ be freely mixed.
 
-The `operator` keyword takes any symbol and treats it as quoted, similar to the `function` and `import` keyword.
-Should we turn this into a general language feature?
+Can all be resolved to add(1,2)? The big question is: under which circumstances and with which rules can we allow such
+an agnostic application of operators without creating a mess? One simple case is If there is only one operator involved.
+Especially the last case `1 2 add` can cause a heavy burden on the reader, as can be experienced in WAT where stack
+notation and functional notation _can_ be freely mixed.
+
+The `operator` keyword takes any symbol and treats it as quoted, similar to the `function` and `import` keyword. Should
+we turn this into a general language feature?
 `function blah of symbol =... ?`
 `macro name literal ...`
 
 ### code, data and objects
+
 These three are almost the same:
-person ={ name: James, born: now }
-Can be treated as code and evaluated to
-person={ name: James, born: date:2020-10-22 }
+person ={ name: James, born: now } Can be treated as code and evaluated to person={ name: James, born: date:2020-10-22 }
 
 when does code get executed or data get evaluated to final objects?
 

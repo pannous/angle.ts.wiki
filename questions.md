@@ -63,21 +63,21 @@ f(y=2,v=3) # 7
 y=2,v=3;f() # 7
 ```
 
-
-
 ### [[be]] vs [[is]] [[assignment]]
+
 `square = x*x` # error: unknown symbol x OR treat as [[:=]]
 
 ## [[binding]] of 'in' [[operator]]
 
-[[indexing]] operators '#' 'in' and 'of'` [bind](precedence) tightly, so 
- 
+[[indexing]] operators '#' 'in' and 'of'` [bind](precedence) tightly, so
+
 `1 + 1 in {1:2} == 1 + {1:2}['1'] == 1+2`
 TODO: REALLY ?
 `1 + 1 in {1:3} == (1+1) in {1:3} == false`
 Solution: compiler error: mixing evalutations needs [[grouping]]
 
 ## early operator notation or late expression evalutation
+
 `a{x:1} != a {x:1}` but {x:1} becomes child of a  
 `a{x:1} == a:{x:1}` ?
 

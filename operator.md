@@ -1,5 +1,4 @@
-Functions group externally square 1 + 2 == square(1 + 2) VS √4+5=√(4)+5
-Operators group tighter than functions 
+Functions group externally square 1 + 2 == square(1 + 2) VS √4+5=√(4)+5 Operators group tighter than functions
 
 Functions expect their arguments on the right hand side  
 Suffix operators expect their arguments on the left-hand side e.g. ²=square `x²`  
@@ -44,6 +43,7 @@ List of operators and their aliases:
 * xor nand (NO symbol!) 
 
 ```
+
 Keywords that resolve to operators depending on context:
 ```
 is in of to from sub super
@@ -64,6 +64,7 @@ try catch except
 while until unless
 
 ## Operator overloading
+
 The behavior of operators can be documented or changed by declaring either the symbol or the name
 `to add a tree to an image: paint tree on image`  
 `tree + image := paint tree on image`
