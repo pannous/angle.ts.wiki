@@ -14,7 +14,7 @@
 
 [[iteration]]
 
-asynchronous [[task]]s
+[[task]]s ((a)asynchronous))
 
 [[todo]] : [[bad]] ideas and open [[questions]]
 
