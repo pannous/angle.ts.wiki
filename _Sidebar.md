@@ -2,7 +2,7 @@
 
 [[Philosophy]] [•](https://github.com/pannous/hieros/wiki/carry)
 
-[[data]] & [[code]] [blocks](block)
+[[data]] & [[code]] [[block]]s
 
 [[features]]
 
