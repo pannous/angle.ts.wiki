@@ -13,3 +13,5 @@ IF condition:block then:block otherwise:block?
 end
 
 ```
+
+redefining if. calling optional blocks results in nop if empty
