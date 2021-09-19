@@ -17,4 +17,4 @@ It should be superfluous in may situations:
 print characters in "hello"
 ```
 
-[[open questions]]
+open [[questions]]
