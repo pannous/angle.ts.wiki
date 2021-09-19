@@ -15,14 +15,16 @@ Here both photo and contact act as matching types and as variable identifiers. W
 The precise semantics of the above function can be specified later, for example by declaring 
 `a photo is an image` given maybe `image type is UIimage`
 
-In cases of ambiguity one can explicitly access types as such:
+As in other languages, class types are capitalized (not just by convention)
+
+(In cases of ambiguity) one can explicitly access types as such:
 ```angle
 image.kind = Photo
 image.kind = photo type
 image.kind = type of photo
 ```
 
-type of photo resolves to Photo type regardless of whether a photo variable is in context or not.
+`type of photo` resolves to Photo type regardless of whether a photo variable is in context or not.
 
 ### Of keyword
 Inverse dot: `a.b is b of a`  
