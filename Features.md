@@ -75,7 +75,10 @@ person ={ name: James, born: now } Can be treated as code and evaluated to perso
 
 when does code get executed or data get evaluated to final objects?
 
-This warrants a chapter of its own
+This warrants a chapter of its own: see [[evaluation]]
+
+### Automatic number type
+The internal [[number]] types are mostly isolated from the user facing number type, which handles automatic casting, up and downgrading between all different kinds of numbers: integers, reals, rational and complex numbers. Developers can unknowingly accept an int8 and return a bignum pointer if their calculation grows out of hand. Unless they really want all they need is `number` as parameter or variable type. Or no type at all if they rely on automatic typing.
 
 ### _As_ keyword for typing
 Following the above equivalence of certain symbols with [[keywords]], 'as' is the equivalent of '::' in julia.

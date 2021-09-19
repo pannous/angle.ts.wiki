@@ -2,29 +2,6 @@
 Not new inventions, but cherry-picking the most beautiful, powerful and sane features of other modern programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java.
 Those [adoptions](features) include **it** keyword in closures, multiple dispatch, optional typing, self hosting (secondary goal to not bias language design)
 
-### Indexing by number
-[[Angle]] has the goal to be maximally welcoming to beginners, 
-yet mathematically sound and compatible to old programming languages where possible. Thus  
-`assert_emit("nums={1 4 9};nums#3", 9)`  
-is identical to old style 0-based indexing  
-`assert_emit("nums={1 4 9};nums[2]", 9)`  
-
-### It keyword
-The **it** keyword in closures was a great invention ( first seen in Kotlin?) we extend this to much wider user cases, in fact **it** becomes the catch all keyword for the current object, variable or [[result]]; where Julia has _ans_ etc. 
-
-`square of number = it*it`
-
-Often _it_ is identical to _this_/_self_ unless there is another object in scope, in which _this_/_self_ are to be used. What might seem slightly complicated comes very naturally when applied.
-
-In cases where there is an ambiguity we have
-### Compile time ambiguity resolution
-Instead of throwing a compile error when faced with ambiguities, the compiler simply asks for the intended meaning and, if desired, writes that resolution to a cache, to a comment or even back to the source code.
-
-### To keyword
-'**to**' keyword to define verb functions
-```angle
-To square a number: return it times it
-```
 
 ### Match by type name:
 Merge the concept of type and variable (name) in simple functions:
@@ -38,14 +15,16 @@ Here both photo and contact act as matching types and as variable identifiers. W
 The precise semantics of the above function can be specified later, for example by declaring 
 `a photo is an image` given maybe `image type is UIimage`
 
-In cases of ambiguity one can explicitly access types as such:
+As in other languages, class types are capitalized (not just by convention)
+
+(In cases of ambiguity) one can explicitly access types as such:
 ```angle
-contact.kind = Photo
-contact.kind = photo type
-contact.kind = type of photo
+image.kind = Photo
+image.kind = photo type
+image.kind = type of photo
 ```
 
-type of photo resolves to Photo type regardless of whether a photo variable is in context or not.
+`type of photo` resolves to Photo type regardless of whether a photo variable is in context or not.
 
 ### Of keyword
 Inverse dot: `a.b is b of a`  
@@ -65,6 +44,58 @@ Number {
 
 [[Todo]] it ambiguity in nested scopes
 
+### Typed iteration 
+
+In contemporary dynamic programming languages there is often uncertainty what exactly a for loop iterates over:  
+`for(x in y)` or `for(x of y)` can mean:  
+```
+for key in map: print it
+for key, value in map: print key 
+for pair in map: print pair.key 
+```
+Thus in angle loop iteration takes type hints:
+```
+for each byte in "Hello" : print byte
+for each char in "你好" : print char
+for codepoints in "你好" : print it
+
+//how? simple: each takes a type as polymorphic argument:
+string{ 
+each(byte){return ...}
+each(char){return ...}
+each(grapheme){return ...}
+}
+
+```
+x in y is an alias for y.x to access properties and functions.
+for is a function that takes a list or an iterator and a block:
+`for(list, block):=i=list.size|while (i-->0) block(list [i])`
+
+### Indexing by #number
+[[Angle]] has the goal to be maximally welcoming to beginners,  
+yet mathematically sound and compatible to old programming languages where possible. Thus  
+`{1 4 9}#3 is 9`  
+which is identical to old style 0-based indexing  
+`nums={1 4 9};nums[2] == 9`  
+
+### It keyword
+The **it** keyword in closures was a great invention ( first seen in Kotlin?) we extend this to much wider user cases, in fact **it** becomes the catch all keyword for the current object, variable or [[result]]; where Julia has _ans_ etc. 
+
+`square of number = it*it`
+
+Often _it_ is identical to _this_/_self_ unless there is another object in scope, in which _this_/_self_ are to be used. What might seem slightly complicated comes very naturally when applied.
+
+In cases where there is an ambiguity we have
+### Compile time ambiguity resolution
+Instead of throwing a compile error when faced with ambiguities, the compiler simply asks for the intended meaning and, if desired, writes that resolution to a cache, to a comment or even back to the source code.
+
+### To keyword
+'**to**' keyword to define verb functions
+```angle
+To square a number: return it times it
+```
+
+
 ### Code completion on dispatch methods
 ```angle
 To square a number: return it times it
@@ -83,7 +114,7 @@ square of x is 9
 ```
 
 
-### keywords
+### Keywords
 Reserve all pronouns propositions and particles as [Keywords](https://github.com/pannous/angle/blob/master/angle/english_tokens.py)
 Once a word is defined as class it becomes a semi keyword in that properties/methods get assigned to the class:
 ```
@@ -91,6 +122,16 @@ Integers are numbers
 Number a = 3
 square of number = it*it
 ```
+
+### Dangling symbols
+In [[data]], lists and certain execution contexts, symbols don't need to be quoted:
+```
+person {
+  name: James
+  age: 35
+}
+```
+This format is more pleasant than [[json]] yet free of [[ambiguity]]
 
 ### [[Indexing]] with '#'
 Colors = red, green, blue  

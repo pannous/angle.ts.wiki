@@ -4,6 +4,8 @@ It encapsulates [[integer]] [[float]] ([[real]]) [[bignum]] [[natural]] [[ration
 
 as well as primitive/internal types [[bool]], [[byte]] (unsigned int8), unsigned int16 (previously known as ‘word’), int32, int64 (always signed), [[leb128]] and [[smart pointers]] : [[int28]] and [[int60]]
 
+The internal number types are mostly isolated from the user facing `number` [[type]], which handles automatic casting, up and downgrading between all different kinds of numbers: integers, reals, rational and complex numbers. Developers can unknowingly accept an int8 and return a bignum pointer if their calculation grows out of hand. Unless they really want all they need is number as parameter or variable type. Or no type at all if they rely on [[type inference]]
+
 Number is usually the only type users should care about:
 `fibonacci number = if number<2 : 0 else fibonacci(number - 1) + fibonacci it - 2`
 
