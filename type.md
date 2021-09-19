@@ -1,11 +1,37 @@
 [[data]] in [[angle]] is a tree of [[node]]s.
 A node has a [[type]], which is itself a node.
 
-Angle is an optionally typed language meaning types on variables and parameters are allowed and often helpful for the compiler and humans, but not strictly required due to [[type inference]].
-Values can further be expressed to be [[optional]] or [[required]], if secure code is desired.
+## Optional types and optional values
+
+### Optional types
+Angle is an optionally typed language meaning types are allowed but not strictly required.
+Types on variables and parameters are encouraged and often helpful for the compiler and humans, but mostly optional due to [[type inference]].
+### optional values
+Even though sounding similar, optional types and [[optional]] values are different concepts:
+Optional values means that the developer can express the fact that a value may be absent or on the other hand: [[required]].
+
+Example:
+```
+ contact {
+    name required,
+    phone number,
+    email optional
+  }
+```
+Here the field name must always have a provided value, but the type of name is not specified, inferred to be Name by [[type matching]], which is compatible to [[String]], as all nodes in angle.
+
+Here phone number on the other hand has a provided type of Number (through syntax and inference rules) but the field is not marked as required, making it semi optimal by default.
+
+Here email has inferred type Email but optional values:  
+It can be [[absent]] or [[missing]] or [[empty]], which is internally expressed by different kinds of typed [[null]]:  
+A [[missing]] person can never be handed to a function which expects numbers.
+
+## internal and user types
 
 Angle and wasp have internal types which should mostly be isolated from users,  
 as well as exposed types which should be the ones used by developers:
+
+###  user types
 
 * [[number]]
 * [[string]]
@@ -22,6 +48,8 @@ In fact map are just lists of pairs under the hood.
 
 
 While every node is any node, there are specializations:
+
+### Internal types
 
 A node has these different **internal primitive** types(kinds),  
 all aligning to 64 bits in the form of [[smart pointer]]s:
