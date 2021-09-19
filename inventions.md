@@ -2,7 +2,26 @@
 Not new inventions, but cherry-picking the most beautiful, powerful and sane features of other modern programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java.
 Those [adoptions](features) include **it** keyword in closures, multiple dispatch, optional typing, self hosting (secondary goal to not bias language design)
 
-### Indexing by number
+### typed iteration 
+```
+
+for each byte in "Hello" : print byte
+for each char in "你好" : print char
+for codepoint in "你好" : print it
+
+//how? simple: each takes a type as polymorphic argument:
+string{ 
+each(byte){return ...}
+each(char){return ...}
+each(grapheme){return ...}
+}
+
+```
+x in y is an alias for y.x to access properties and functions.
+for is a function that takes a list or an iterator and a block:
+`for(list, block):=i=list.size|while (i-->0) block(list [i])`
+
+### Indexing by #number
 [[Angle]] has the goal to be maximally welcoming to beginners, 
 yet mathematically sound and compatible to old programming languages where possible. Thus  
 `assert_emit("nums={1 4 9};nums#3", 9)`  
