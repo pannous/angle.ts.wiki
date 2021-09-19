@@ -2,6 +2,46 @@
 Not new inventions, but cherry-picking the most beautiful, powerful and sane features of other modern programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java.
 Those [adoptions](features) include **it** keyword in closures, multiple dispatch, optional typing, self hosting (secondary goal to not bias language design)
 
+
+### Match by type name:
+Merge the concept of type and variable (name) in simple functions:
+
+```angle
+To assign a photo to a contact:
+contact.image = photo
+```
+Here both photo and contact act as matching types and as variable identifiers. What sounds pretty complicated is very obvious in code (see above). 
+
+The precise semantics of the above function can be specified later, for example by declaring 
+`a photo is an image` given maybe `image type is UIimage`
+
+In cases of ambiguity one can explicitly access types as such:
+```angle
+contact.kind = Photo
+contact.kind = photo type
+contact.kind = type of photo
+```
+
+type of photo resolves to Photo type regardless of whether a photo variable is in context or not.
+
+### Of keyword
+Inverse dot: `a.b is b of a`  
+Also works in assignments and definitions:  
+`square of number = it*it`  
+Which is just the bracket less version of:
+`square(number) = it*it`
+
+In fact this is the preferred way to define (property) methods out of scope. In scope it would look like this:
+
+### Smart scopes
+```
+Number {
+ Square = it*it
+}
+```
+
+[[Todo]] it ambiguity in nested scopes
+
 ### typed iteration 
 ```
 
@@ -45,44 +85,6 @@ Instead of throwing a compile error when faced with ambiguities, the compiler si
 To square a number: return it times it
 ```
 
-### Match by type name:
-Merge the concept of type and variable (name) in simple functions:
-
-```angle
-To assign a photo to a contact:
-contact.image = photo
-```
-Here both photo and contact act as matching types and as variable identifiers. What sounds pretty complicated is very obvious in code (see above). 
-
-The precise semantics of the above function can be specified later, for example by declaring 
-`a photo is an image` given maybe `image type is UIimage`
-
-In cases of ambiguity one can explicitly access types as such:
-```angle
-contact.kind = Photo
-contact.kind = photo type
-contact.kind = type of photo
-```
-
-type of photo resolves to Photo type regardless of whether a photo variable is in context or not.
-
-### Of keyword
-Inverse dot: `a.b is b of a`  
-Also works in assignments and definitions:  
-`square of number = it*it`  
-Which is just the bracket less version of:
-`square(number) = it*it`
-
-In fact this is the preferred way to define (property) methods out of scope. In scope it would look like this:
-
-### Smart scopes
-```
-Number {
- Square = it*it
-}
-```
-
-[[Todo]] it ambiguity in nested scopes
 
 ### Code completion on dispatch methods
 ```angle
