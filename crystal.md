@@ -16,10 +16,12 @@ minor issues:
 * next = break
 * the block mechanism is cumbersome:
 
+```
 def twice(&block)
   yield
   yield
 end
+```
 
 **best features** of crystal:
 * clear syntax, yet compiled
