@@ -1,4 +1,4 @@
-A task object holds the state of [[async]] function calls. Very similar to c# and java, slightly similar to javascripts broken promises.
+A task object holds the state of [[async]] function calls. Very similar to c# and java [[thread]]s, slightly similar to javascripts broken promises.
 
 ```
 job=go download url
