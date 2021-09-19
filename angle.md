@@ -8,4 +8,4 @@ The guiding philosophy in angle is to have forgiving interfaces yet strict imple
 
 Wiki [[Home]]
 
-PS: sigils are those ugly often unspeakable special chars (!@#$%^&*[}...) of other languages
+** sigils are those ugly often unspeakable special chars (!@#$%^&*[}...) of other languages
