@@ -1,4 +1,4 @@
-Welcome to the [Wasp](https://github.com/pannous/wasp/)/[[Angle]] programming language wiki!
+Welcome to the [[Angle]] programming language, expressed in [Wasp](https://github.com/pannous/wasp/) syntax.
 
 Hello World in Angle is  
 `"Hello World"`  
@@ -9,8 +9,14 @@ Fibonacci in Angle is
 ```
 fibonacci number = if number<2 : 0 else fibonacci(number - 1) + fibonacci it - 2
 ```
+
 Note how [[number]] simulataneously acts as [[type]] and [[variable]] name.  
-Note how the unique argument `number` can be accessed via `it` keyword and brackets are optional
+Note how the unique [[argument]] `number` can be accessed via `it` keyword and brackets are optional
+
+[Auto typed](type-inference) fibonacci in Angle is
+```
+fib := if it<2 : 0 else fib(it-1) + fib it - 2
+```
 
 [[map]]s
 
