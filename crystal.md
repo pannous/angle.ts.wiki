@@ -1,4 +1,4 @@
-We love the crystal programming language.
+We love the [crystal](https://crystal-lang.org/) programming language.
 It's (only) main **shortcomings** are:
 
 * [[Type inference]] is **slow**
@@ -36,3 +36,5 @@ Interesting:
 * method &.some_method
 * with ... yield
 * a non-captured block is always inlined
+
+https://github.com/pannous/cheats/edit/master/cheats.crystal
