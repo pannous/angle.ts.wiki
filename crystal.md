@@ -1,5 +1,5 @@
 We love the [crystal](https://crystal-lang.org/) programming language.
-It's (only) main **shortcomings** are:
+It's only / main **shortcomings** are:
 
 * [[Type inference]] is **slow**
 * missing uniform serialization resulting in
