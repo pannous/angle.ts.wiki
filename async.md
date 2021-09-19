@@ -5,7 +5,7 @@ https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/
 
 Starting an async process belongs on the caller site, note on the callee site!
 
-Correct way of [[handling]] [[thread]]s: See [[zig]] and [[go]], hell, even [[Java]]
+Correct way of handling [[thread]]s: See [[zig]] and [[go]], hell, even [[Java]]
 
 `go figure()` right
 ```goable figure (){}; await figure()``` wrong
