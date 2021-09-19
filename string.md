@@ -42,4 +42,5 @@ for Page in text: print it
 could be implemented with the following [[dispatch]]
 `paragraphs of text:= split text by "<p>"  // heuristics;)`
 
-that's it because `for` loops over any list (here returned by property selection 'in')
+that's it because `for` loops over any list
+ (here returned by [[plural]] aware [[property]] [[selection]] 'in')
