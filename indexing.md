@@ -13,10 +13,10 @@ Angle offers
 
 The bracket version allows complex expressions, whereas `'#' 'in' and 'of'` [bind](precedence) tightly, so 
  
-`1 + 1 in {1:2} == 1 + {1:2}['1'] == 1+2`
-TODO: REALLY ?
-`1 + 1 in {1:3} == (1+1) in {1:3} == false`
-Solution: compiler error: mixing evalutations needs [[grouping]]
+`1 + 1 in {1:2} == 1 + {1:2}['1'] == 1+2`  
+TODO: REALLY ?  
+`1 + 1 in {1:3} == (1+1) in {1:3} == false`  
+Solution: compiler error: mixing indexing and [[expression]]s needs [[grouping]]
 
 `{a:1 b:2}[a]` is related to [[pattern]] [[matching]] and [[evaluation]]
 `{a:1 b:2}(a)`
