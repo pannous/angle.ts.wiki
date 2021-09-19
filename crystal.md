@@ -7,7 +7,7 @@ It's (only) main **shortcomings** are:
 * changing a line of code often results in the whole compilation of the project
 * this makes compilation often very time consuming aka slow
 
-* missing WASM target
+* **missing WASM target**
 * ugly operators && || for and, or 
 * **data is second class citizen**
 
