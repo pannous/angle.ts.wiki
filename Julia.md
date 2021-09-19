@@ -7,7 +7,7 @@ It even [runs in wasm](https://keno.github.io/julia-wasm/website/repl.htm), 42MB
 However it is struggling with some functional concepts such as currying:
 https://github.com/JuliaLang/julia/pull/24990#issuecomment-605531476
 
-As noted by the zig community this is mostly the result of mixing imperative with functional principles. This need not be seen as problematic yet warrants further investigation.
+As noted by the [[zig]] community this is mostly the result of mixing imperative with functional principles. This need not be seen as problematic yet warrants further investigation.
 
 Once they have decided upon which of the four proposals is most suitable it's time to introduce the **it**
 keyword as synonym or implemented as an alternative variant so that one gets the best of both worlds.
