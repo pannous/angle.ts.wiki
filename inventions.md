@@ -123,6 +123,15 @@ Number a = 3
 square of number = it*it
 ```
 
+### Dangling symbols
+In [[data]], lists and certain execution contexts, symbols don't need to be quoted:
+person {
+  name: James
+  age: 35
+}
+
+This format is more pleasant than [[json]] yet free of [[ambiguity]]
+
 ### [[Indexing]] with '#'
 Colors = red, green, blue  
 Color#1 is red
