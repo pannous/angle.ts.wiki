@@ -57,7 +57,7 @@ Thus in angle loop iteration takes type hints:
 ```
 for each byte in "Hello" : print byte
 for each char in "你好" : print char
-for codepoint in "你好" : print it
+for codepoints in "你好" : print it
 
 //how? simple: each takes a type as polymorphic argument:
 string{ 
