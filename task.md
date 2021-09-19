@@ -1,5 +1,12 @@
 A task object holds the state of [[async]] function calls. Very similar to c# and java, slightly similar to javascripts broken promises.
 
+```
+job=go download url
+job.stop
+```
+
+Tasks created with the `go` keywords are automatically started by default.
+
 A task is typed and from the developers perspective acts just as its type when passed as argument or when assigned:
 
 ```
@@ -11,3 +18,4 @@ print parse content
 
 what happens under the hood is that the execution of parse and print is delayed until the download finished.
 It is however NOT delayed by the second download.
+
