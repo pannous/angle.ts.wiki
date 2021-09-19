@@ -1,22 +1,45 @@
 The exposed string type is near identical to the internal string type:
 Both are a lightweight classes pointing to utf8 arrays, together with some meta information such as length.
 
-They can be queried for their length in bytes chars graphemes and codepoints:
+### different aspects of Unicode
+
+Strings can be queried for their length in bytes chars graphemes and codepoints:
 ```
 text="你好👋"
 print size of text in bytes
 print length of text in chars
+print count codepoints in text
 ```
-size defaults to byte length, length
+size defaults to byte length, length defaults to codepoints (todo: graphemes).
+otherwise `size length and count` are identical and can be used to access all aspects
 
-One can iterate over a strings bytes chars graphemes and codepoint as such:
+### iteration
+
+One can similarly iterate over a strings bytes chars graphemes and codepoint as such:
+
+`for x in text: ...` untyped x defaults to chars otherwise use
+
 ```
 text="你好👋"
-print text
-print bytes in text
-print chars in text
-print graphemes in text
-print codepoints in text
+for bytes in text: print it
+for chars in text: print it
+for graphemes in text: print it
+for codepoints in text: print it
 ```
-The print function off cause is only an example.
 Note that for extremely long texts, getting the different representations can become computationally expensive, but it is done only once internally.
+
+Other built in iterator types:
+```
+for word in text: print it
+for line in text: print it
+```
+
+custom iterators such as:
+```
+for paragraph in text: print it 
+for Page in text: print it
+```
+could be implemented with the following [[dispatch]]
+`paragraphs of text:= split text by "<p>"  // heuristics;)`
+
+that's it because `for` loops over any list (here returned by property selection 'in')
