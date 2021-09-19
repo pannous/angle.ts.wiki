@@ -17,9 +17,9 @@ The precise semantics of the above function can be specified later, for example 
 
 In cases of ambiguity one can explicitly access types as such:
 ```angle
-contact.kind = Photo
-contact.kind = photo type
-contact.kind = type of photo
+image.kind = Photo
+image.kind = photo type
+image.kind = type of photo
 ```
 
 type of photo resolves to Photo type regardless of whether a photo variable is in context or not.
