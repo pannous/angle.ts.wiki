@@ -1,4 +1,7 @@
-[[data]] in angle is a tree of [[node]]s in [[wasp]] syntax
+[[data]] in [[angle]] is a tree of [[node]]s in [[wasp]] syntax
+
+Angle and wasp have internal types which should mostly be isolated from users,  
+as well as exposed types which should be
 
 A node has a [[type]], which is itself a node.
 
