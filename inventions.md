@@ -44,7 +44,7 @@ Number {
 
 [[Todo]] it ambiguity in nested scopes
 
-### typed iteration 
+### Typed iteration 
 ```
 
 for each byte in "Hello" : print byte
@@ -66,9 +66,9 @@ for is a function that takes a list or an iterator and a block:
 ### Indexing by #number
 [[Angle]] has the goal to be maximally welcoming to beginners, 
 yet mathematically sound and compatible to old programming languages where possible. Thus  
-`assert_emit("nums={1 4 9};nums#3", 9)`  
-is identical to old style 0-based indexing  
-`assert_emit("nums={1 4 9};nums[2]", 9)`  
+`{1 4 9}#3 is 9`  
+which is identical to old style 0-based indexing  
+`nums={1 4 9};nums[2] == 9`  
 
 ### It keyword
 The **it** keyword in closures was a great invention ( first seen in Kotlin?) we extend this to much wider user cases, in fact **it** becomes the catch all keyword for the current object, variable or [[result]]; where Julia has _ans_ etc. 
