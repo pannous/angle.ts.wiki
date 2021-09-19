@@ -2,8 +2,10 @@
 
 Rust made verbose ugliness a first class citizen.
 
+```pub fn horror()->Result{Ok(Result(mut &self))}```
+
 Contrary to mainstream opinion and current hype, IMHO rust has an abhorrent verbose syntax. 
-Look at [[swift]] to see how optional types can be expressed beautifully without wrapping everything with ```pub fn horror()->Result{Ok(Result(mut &self))}```
+Look at [[swift]] to see how optional types can be expressed beautifully without wrapping everything with ```->Result{Ok(Result(mut &self))}```
 
 It's this mixture of abbreviations on the one hand and excessive [[sigil]]s and verbosity on the other that really does not resonate well.
 
