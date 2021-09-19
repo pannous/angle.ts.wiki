@@ -64,7 +64,7 @@ for is a function that takes a list or an iterator and a block:
 `for(list, block):=i=list.size|while (i-->0) block(list [i])`
 
 ### Indexing by #number
-[[Angle]] has the goal to be maximally welcoming to beginners, 
+[[Angle]] has the goal to be maximally welcoming to beginners,  
 yet mathematically sound and compatible to old programming languages where possible. Thus  
 `{1 4 9}#3 is 9`  
 which is identical to old style 0-based indexing  
