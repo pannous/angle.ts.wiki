@@ -11,7 +11,7 @@ It's this mixture of abbreviations on the one hand and excessive [[sigil]]s and 
 
 ```pub fn horror()->Result{Ok(Result(mut &self))}```
 
-Functions return results, yes, which may be ok, yes. This should be an invisible assumption of the [[ABI]]. 
+Functions return results, which may be ok. This should be an invisible assumption of the [[ABI]]. 
 
 Oddly this ugliness is often mixed with modern expressiveness;
 ```for i in 0 to 10 {}```
