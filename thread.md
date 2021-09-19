@@ -12,3 +12,5 @@ print await last or "no third"
 ```
 
 The `after` keyword creates an (aspect oriented) implicit [[signal]] listener on the variable `done`
+
+Concurrent or asynchronous [[task]]s can be paused, stopped, etc
