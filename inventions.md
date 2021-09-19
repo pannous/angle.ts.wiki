@@ -47,6 +47,15 @@ Number {
 ### Typed iteration 
 ```
 
+In contemporary dynamic programming languages there is often uncertainty what exactly a for loop iterates over:
+`for(x in y)` or `for(x of y)` can mean:
+```
+for key in map: print it
+for key, value in map: print key 
+for pair in map: print pair.key 
+```
+
+
 for each byte in "Hello" : print byte
 for each char in "你好" : print char
 for codepoint in "你好" : print it
@@ -106,7 +115,7 @@ square of x is 9
 ```
 
 
-### keywords
+### Keywords
 Reserve all pronouns propositions and particles as [Keywords](https://github.com/pannous/angle/blob/master/angle/english_tokens.py)
 Once a word is defined as class it becomes a semi keyword in that properties/methods get assigned to the class:
 ```
