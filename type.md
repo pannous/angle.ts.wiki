@@ -1,12 +1,10 @@
-[[data]] in angle is a tree of [[nodes]]
+[[data]] in angle is a tree of [[node]]s in [[wasp]] syntax
 
 A node has a [[type]], which is itself a node.
-A node has these different internal primitive types(kinds), all aligning to 64 bits in the form of [[smart pointers]]:
 
-[[optional]] and [[required]] type values are encoded with a special bit.
+A node has these different **internal primitive** types(kinds),  
+all aligning to 64 bits in the form of [[smart pointer]]s:
 
-[[NodeTypes.h]] and [[NodeValues.h]]
-To avoid name clashing, all type names end with s:
 * [[nil]]s : Null types
 * [[object]]s : {…} [[block]] [[data]]  with children denoted by {}, closures
 * [[group]]s : (…) meta params parameter attributes lists denoted by ()
@@ -15,3 +13,8 @@ To avoid name clashing, all type names end with s:
 * [[long]]s : also for storing ints and bools 
 * [[real]]s : for storing floats and doubles
 * [[pointer]]s : internal wasm [[pointer]]
+
+[[optional]] and [[required]] type values are encoded with a special bit.
+
+[[NodeTypes.h]] and [[NodeValues.h]]
+To avoid name clashing, all type names end with s:

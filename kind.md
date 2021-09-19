@@ -12,7 +12,7 @@ enum Type {
 	reference, // variable identifier name x
 	symbol, // one / plus / Jesus
 	operators, // or just symbol?
-	expressions, // one plus one
+	expression, // one plus one
 	declaration, // x:=1
 	strings,
 	codepoints,

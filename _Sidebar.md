@@ -2,7 +2,7 @@
 
 [[Philosophy]] [•](https://github.com/pannous/hieros/wiki/carry)
 
-[[data]] & [[code]] [blocks](block)
+[[data]] & [[code]] [[block]]s
 
 [[features]]
 
@@ -14,6 +14,9 @@
 
 [[iteration]]
 
-[[todo]] : [[bad]] ideas and open [[questions]]
+[[task]]s
 
 [[examples]]
+
+[[todo]] : [[bad]] ideas and open [[questions]]
+

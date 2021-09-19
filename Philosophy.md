@@ -1,6 +1,10 @@
-Angle tries to bring the syntax of programming languages closer to english, where appropriate without introducing unnecessary redundancies or ambiguities. This is difference to Knuths old idea of [literate programming.](https://en.wikipedia.org/wiki/Literate_programming)
+Angle tries to bring the syntax of programming languages closer to english, where appropriate without introducing
+unnecessary redundancies or ambiguities. This is difference to Knuths old idea
+of [literate programming.](https://en.wikipedia.org/wiki/Literate_programming)
 
-This convergence towards a more readable _english dialect_ is occurring across the board in many programming languages, notably the logic operators `and, or, not` in c++, the `in` operator in python and the `it` variable in lambdas as seen in kotlin.
+This convergence towards a more readable _english dialect_ is occurring across the board in many programming languages,
+notably the logic operators `and, or, not` in c++, the `in` operator in python and the `it` variable in lambdas as seen
+in kotlin.
 
 Angle adds to these gems the [[keyword]]s `is`, `be`, `of`, `that`, `which` among others.
 
@@ -19,6 +23,8 @@ it's not clear how to achieve it but being difficult to misuse seems like a very
 ergonomic, and performant 
 
 ### [Less can be more](https://lukeplant.me.uk/blog/posts/less-powerful-languages/)
+
+Cleverness in code starts working against you as a code base and organizations scale
 
 The more powerful a language, the greater the burden on software tools, which either are need to be more complicated in order to work, or are forced to do less than they could. This includes:
 

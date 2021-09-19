@@ -4,6 +4,10 @@ The following ideas for the Angle language need some serious reconsideration:
 
 But before condemning some progressive ideas as _bad_, ask [[questions]] about how to resolve [[ambiguity]] etc
 
+
+### magic and cleverness
+Cleverness in code starts working against you as a code base and organizations scale
+
 ### Overuse of [[significant whitespace]]
 
 [[ambiguity]] in braceless function calls:
@@ -12,8 +16,10 @@ But before condemning some progressive ideas as _bad_, ask [[questions]] about h
 Could easily be a read as (fibonacci number)-1, resulting in infinite recursion :(
 
 ### unicode identifiers
-While [Using Emojis in Mathematical Notation](https://news.ycombinator.com/item?id=25185816) can be cute, it is certainly a bad idea to promote: Unicode is full of invisible character, potential diacritics, similar-looking glyps, control character that can break the display in a lot of annoying ways.
-Here is one way to fix it: Automatically all Unicode operators to their textual representation.
+While [Using Emojis in Mathematical Notation](https://news.ycombinator.com/item?id=25185816) can be cute, it is
+certainly a bad idea to promote: Unicode is full of invisible character, potential diacritics, similar-looking glyps,
+control character that can break the display in a lot of annoying ways. Here is one way to fix it: Automatically all
+Unicode operators to their textual representation.
 
 ### broadcasting?
 
@@ -26,3 +32,9 @@ Writing bad or ugly code should be discouraged systematically:
 * by making dangerous and ambiguous constructs ugly.
 * by giving compiler warnings
 * by giving compiler hints of how to transform bad code into [[good]] code
+
+### unidentified trade-offs
+Most Everything in computing is a [[trade-off]]. Identify yours!
+
+### false trade-offs
+Not everything in computing is a [[trade-off]]. Identify your false trade-offs, and break through established falsehoods

@@ -1,6 +1,8 @@
 Projective Geometric Algebra
 
-A superior new/rediscovered/reworked formulation of Vector Geometry, in which all objects (points,lines,planes,translations,rotations...) are represented in a uniform way, e.g. as multi-vectors in [ℝ(3,0,1)](https://en.wikipedia.org/wiki/Geometric_algebra).
+A superior new/rediscovered/reworked formulation of Vector Geometry, in which all objects (
+points,lines,planes,translations,rotations...) are represented in a uniform way, e.g. as multi-vectors
+in [ℝ(3,0,1)](https://en.wikipedia.org/wiki/Geometric_algebra).
 
 It comes with a set of operators
 * a∧b outer/exterior wedge product: plane “meet“ plane⇒line , line∧line⇒point (intersection)

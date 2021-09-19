@@ -18,11 +18,11 @@ end
 However in certain situations angle _is_ **opinionated**:
 
 ### significant white space and new lines:
-In general whitespaces and newlines do carry semantics: 
-newlines hint at block starts, block ends, and definitely end of expressions.
-If one needs multiple expressions, these can be expressed by \
+In general whitespaces and newlines do carry semantics:
+newlines hint at block starts, block ends, and definitely end of expression. If one needs multiple expression, these can
+be expressed by \
 
-### There is no difference between statements and expressions
+### There is no difference between statements and expression
 That is our choice: all things shall return things, 
 return statements are optional and mostly a means of control flow 
 

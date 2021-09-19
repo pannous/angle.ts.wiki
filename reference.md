@@ -21,5 +21,5 @@ Swift doesn't copy until there's a mutation or the possibility of mutation.
 
 Internal usage:
 
-Special hardwired ternary operators: array#position=value, list[index]=value, data[pattern]=value, condition?then:else 
+Special hardwired ternary operators: array#position=value, list[index]=value, data[pattern]=value, condition?then:else
 The first cases can be handled via [[reference]]s

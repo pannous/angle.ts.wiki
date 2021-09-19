@@ -28,7 +28,7 @@ Is `{a} (b)` a list with elements {a} and b or is it b [applied](evaluation) to 
 `square 3` yields a certain [[beauty]]
 However when mixing function calls and operators, things can get ambiguous quickly:
 `square 3 * 3 ` can be read as `square (3 * 3)` or `(square 3) * 3`   
-`square 3 + square 3` can be read as `square (3 + square 3)` or `(square 3) + square 3`   
+`square 3 + square 3` can be read as `square (3 + square 3)` or `(square 3) + square 3`
 
 ### resolution: braces
 One way to resolve ambiguities us by inserting braces
@@ -49,7 +49,8 @@ sets c to 0 or 1 because and binds stronger than assignment!!
 ## ambiguous referenceIndices
 ### ambiguous it keyword
 
-In [lambda](closures) expressions, the `it` keyword refers to the first (implicit argument), otherwise it refers to [[self]] or the last [[result]], which can be very ambivalent:
+In [lambda](closures) expression, the `it` keyword refers to the first (implicit argument), otherwise it refers
+to [[self]] or the last [[result]], which can be very ambivalent:
 
 ```
 double=it*2 # ok, [interpret](evaluation) immediately?
@@ -61,8 +62,6 @@ double:=it*2 # ok, implicit argument for function 'double'
 ```map [1 2 3] square``` could be read as
 ```map [1 2 3] :square``` symbolic function pointer 
 ```map ([1 2 3] square) == map [1 4 9]``` 
-
-The last interpretation makes no sense just be sure to test that it never happens
 
 ## variables vs functions 
 ambiguous [[assignment]] concepts:
@@ -79,3 +78,7 @@ The function 'name' with parameter age could also be read as name_age or age(typ
 ### block evaluation
 Ideally we could reconcile `f={a:1 b:2}   f[a] == 1` with the current mechanism `f(a=3) == {a:3 b:2}` or `f(a=3) == b:2` or `f(a=3)==2`  because the last expression of the block is returned.
 [[Map]] [[match]]ing versus [[block]] [[selection]] versus [[construction]].
+
+### is not
+`a is not b // ambiguity: a == !b vs a != b`
+

@@ -1,4 +1,4 @@
-`{1 2 3} [1 2 3] (1 2 3)` all denote a list with 3 elements.
+`(1 2 3) {1 2 3} [1 2 3]` all denote a list with 3 elements.
 `{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements.
 
 The fundamental data type of lisp is a list,   
@@ -6,6 +6,7 @@ The fundamental data type of wasp is a [[node]].
 A node can express different forms of [[data]], it contains a list of other nodes, which might be [[key]]-[[value]]-[[pair]]s, naturally forming [[map]]s which can be evaluated as [[block]]s.
 
 lists can have different enclosures '()' '[]' '{}' and grouping symbols ',' ';' '\n' '\t' ' ' '|'.
+These different enclosures have slightly different semantics, however:
 Without special context, all combinations of enclosures and groupings are identical denotations for lists:
 ```
 a={1 2 3}
@@ -17,11 +18,15 @@ f={
  x=1
  y=2
  z=3
-}// functions as lists of statements/expressions separated by '\n' are still a kind of list
+}// functions as lists of statements/expression separated by '\n' are still a kind of list
 ```
 
-As such, cvs and tsv files are valid data in [[wasp]].
-Lists with different enclosures and groupings can be nested to form higher order [[array]]s, [[map]]s, [matrices](matrix), [[tensor]]s etc:
+* square braces can have special semantics as [[pattern]]s 
+* curly braces can have special semantics as [[closure]]s / [[code]]
+
+As such, cvs and tsv files are valid [[data]] in [[wasp]].
+Lists with different enclosures and groupings can be nested to form 
+higher order [[array]]s, [[map]]s, [matrices](matrix), [[tensor]]s etc:
 `m=(1 2; 3 4)`
 
 within curly braces `{}` all groupings act as column forming!
@@ -67,3 +72,6 @@ In context however their semantics vary (as seen above in case of the tensor, or
 
 All functions can be fed with lists because of auto broadcasting: If a method does not have a signature which takes explicit lists, each parameter will get applied individually:
 square(1,2,3)==1 4 9
+
+Todo: maybe add compiler warning for [] lists:  
+"patterns [] have special semantics in wasp and should be avoided as lists. Use () for lists instead"

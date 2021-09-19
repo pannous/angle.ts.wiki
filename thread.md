@@ -1,4 +1,6 @@
-[[async]] threading follows the go/zig path to be invoked on the caller side. the callee side, functions, are agnostic whether they are called in a synchronous or asynchronous way. This way function coloring and the huge syntactic and semantic async/await overhead mess is avoided:
+[[async]] threading follows the go/zig path to be invoked on the caller side.  
+On the callee side, functions are agnostic whether they are called in a synchronous or asynchronous way.  
+This way function coloring and the huge syntactic and semantic async/await overhead mess is avoided:
 
 ```
 go { sleep 1s and print "second"; done = true }
@@ -10,3 +12,5 @@ print await last or "no third"
 ```
 
 The `after` keyword creates an (aspect oriented) implicit [[signal]] listener on the variable `done`
+
+Concurrent or asynchronous [[task]]s can be paused, stopped, etc
