@@ -3,7 +3,8 @@ Unlike in scripting languages there is however a hidden type automatically assig
 
 ```
 x=9
-print type of x    //  number
+print type of x     
+"number"
 ```
 
 Because type inference comes at a burden for compile times it should be used consciously or mostly for scripting.
