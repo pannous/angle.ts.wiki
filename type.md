@@ -1,4 +1,4 @@
-[[data]] in angle is a tree of [[nodes]]
+[[data]] in angle is a tree of [[node]]s in [[wasp]] syntax
 
 A node has a [[type]], which is itself a node.
 A node has these different internal primitive types(kinds), all aligning to 64 bits in the form of [[smart pointers]]:
