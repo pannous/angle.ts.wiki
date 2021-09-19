@@ -1,4 +1,6 @@
 Since emotional rants can be unprofessional, each such rant is diverted to critiques in individual pages:
+
+[[async]] [[js]]
 [[java]] worst offender of [[beauty]], before there was
 [[rust]]  
 [[json]]
