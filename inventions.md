@@ -45,17 +45,16 @@ Number {
 [[Todo]] it ambiguity in nested scopes
 
 ### Typed iteration 
-```
 
-In contemporary dynamic programming languages there is often uncertainty what exactly a for loop iterates over:
-`for(x in y)` or `for(x of y)` can mean:
+In contemporary dynamic programming languages there is often uncertainty what exactly a for loop iterates over:  
+`for(x in y)` or `for(x of y)` can mean:  
 ```
 for key in map: print it
 for key, value in map: print key 
 for pair in map: print pair.key 
 ```
-
-
+Thus in angle loop iteration takes type hints:
+```
 for each byte in "Hello" : print byte
 for each char in "你好" : print char
 for codepoint in "你好" : print it
