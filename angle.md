@@ -4,8 +4,10 @@ As of 2020 there is an alpha implementation in ruby and [python](https://github.
 
 Check out the pages on the left, especially [[philosophy]], [[features]] and [[inventions]]!
 
-The guiding philosophy in angle is to have forgiving interfaces yet strict implementations, and to make sigil** completely optional via english [[keyword]]s and indentation based [[block]]s.
+The guiding philosophy in angle is to have forgiving interfaces yet strict implementations, and to make sigils** completely optional via english [[keyword]]s and indentation based [[block]]s.
 
 Wiki [[Home]]
+
+
 
 ** sigils are those ugly often unspeakable special chars (!@#$%^&*[}...) of other languages
