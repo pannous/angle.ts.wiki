@@ -1,7 +1,10 @@
 [Mark](https://github.com/henry-luo/mark) is a data format which gave some [[inspiration]] to [[wasp]]
 
 
-## Differences to original Mark:
+## Differences between Wasp and Mark:
+
+Both are tree formats with very similar internal representation and similar syntax with this little exception:  
+
 Mark  has the object/node type _behind_ the braces:
 `{html {body}}` in Mark is 
 `html{body}` in Wasp / Angle.
