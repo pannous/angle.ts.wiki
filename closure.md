@@ -80,3 +80,8 @@ let sum = [1, 4, 2, 3].iter().cloned()
     .fold(0, |sum, i| sum + i);
 ```
 has it's own charm because it is easier to type than => and |x| is reminiscent of (x) as parameter.
+
+Difference between assigned lambdas and functions?
+ `f=(x)=>x*x` lambdas are only visible in the current context
+ `f(x)=x*x` functions are visible in the current class, file or everywhere 
+But for inner functions ( function declarations within other functions) these concepts could be unified (?)
