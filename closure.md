@@ -40,13 +40,17 @@ map [1 2 3] x >> x*x   # c++ gonna hate this, as are bit shifts
 map [1 2 3] x :> x*x   # functor fun ;) 
 map [1 2 3] (x){x*x}   # conflicts with if, while; (x)=x would require:
 map [1 2 3] x{x*x}     # conflicts with setter?
-map [1 2 3] {it*it}    # works out of the box, but what about x,y? {$0+•1}
+map [1 2 3] {it*it}    # works out of the box, but what about x,y? {it*it2} ??
 map [1 2 3] it*it      # no! `it` evaluated in place!
 map [1 2 3] {|x| x*x}  # meh ruby 
 map [1 2 3] {x in x*x} # swift but in is reserved
 map [1 2 3] x into x*x # nice! speakable but as argument (put x into y := ...)
 
 ```
+
+To understand the difference between
+`map [1 2 3] {it*it}` and `map [1 2 3] it*it # no!` see un[[charged]] [[block]] [[evaluation]]
+
  # [[beauty]]ful [[swift]]
 
 The :: syntax is nice because it matches the 'block' semantic and is easy to type 
