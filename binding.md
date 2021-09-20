@@ -1,6 +1,6 @@
 ## symbol binding
 
-[[block]]s are data ready for [[evaluation]]:
+[[block]]s are data ready for [[evaluation]], or delayed [[code]]
 ```
 fun={x*y}
 fun(x:2 y:3) == 6
