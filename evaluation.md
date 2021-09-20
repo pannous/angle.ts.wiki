@@ -31,12 +31,13 @@ To see the final value of directly, objects are evaluated with `o()` `o?` or `o!
 
 The shell also has a _direct_ mode in which the intermediate steps are omitted and just the final value is printed. Which way is default can be configured.
 
-Objects being **charged** means that data is treated as code, and that their symbol gets evaluated.
+Objects being **[[charged]]** means that data is treated as code, and that their symbol gets evaluated.
 
 ```
-help={info:"there is no help "}
+help={print:"there is no help "}
 > help # nothing happens, help is **uncharged data**
-to help={print "there is no help "}
+> help! # turns data into code and executes it
+to help={print:"there is help "}
 > help # prints the message, help was code
 help={info:{get help}}
 help # in root contexts like the shell help gets evaluated and ``get help`` is called
