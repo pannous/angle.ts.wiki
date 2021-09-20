@@ -1,1 +1,17 @@
-mark is a data format which gave some [[inspiration]] to wasp
+[Mark](https://github.com/henry-luo/mark) is a data format which gave some [[inspiration]] to [[wasp]]
+
+
+## Differences to original Mark:
+Mark  has the object/node type _behind_ the braces:
+`{html {body}}` in Mark is 
+`html{body}` in Wasp / Angle.
+
+Difference between Wasp and [Mark Notation](https://github.com/henry-luo/mark) :
+Wasp  has the object/node type on the left side of braces:
+Wasp: `html{ div{'hello world'}}` vs
+Mark: `{html {div 'hello world'}}`
+
+The later 'polish-notation' (or sexp/lisp-notation with braces) can be used via compile flag (#pragma?).
+
+div{ class:"form-group" } vs div(class="form-group") vs div{ class:{"form-group"}} ?
+Should be [identical](identities) under most circumstances
