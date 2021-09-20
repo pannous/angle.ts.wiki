@@ -4,6 +4,11 @@
 * every [[block]] with concrete binding is [[code]]
 * every [[code]] with a local-only binding is a [[closure]]
 
+lambdas are closures are blocks with parameters/arguments:
+```
+(x,y)=>{x+y}
+```
+
 closures are anonymous functions and [[function]]s are just names closures.
 Todo: is a closure bound to a [[variable]] identical to a function?
 
@@ -18,30 +23,53 @@ Is it possible to write closure as `x : x*x`? so
 `map [1 2 3] {x:x*x}  == [1 4 9]` or even  
 `map [1 2 3] x:x*x  == [1 4 9]` ?
 `map [1 2 3] {it*it}`
-`map [1 2 3] square`
+`map [1 2 3] square` # fine but no closure
 [[todo]]
 
-Alternative potential syntax for closures:
+potential alternative syntax for closures:
 ```
 map [1 2 3] x:x*x
 map [1 2 3] x::x*x
 map [1 2 3] x=>x*x
 map [1 2 3] x->x*x
-map [1 2 3] x >> x*x   # c++ are gonna hate this, as are bit shifts
+map [1 2 3] \x x*x     # lambda nice!
+map [1 2 3] |x| x*x    # dangerous pipe
+map [1 2 3] [x] x*x    # significant white space
+map [1 2 3] «x» x*x    # hard to type, but ok
+map [1 2 3] x >> x*x   # c++ gonna hate this, as are bit shifts
 map [1 2 3] x :> x*x   # functor fun ;) 
-map [1 2 3] (x){x*x}  
-map [1 2 3] «x» x*x
-map [1 2 3] {it*it}
-map [1 2 3] it*it # no! it could be already evaluated!!
-map [1 2 3] {|x| x*x} #meh
-map [1 2 3] {x in x*x} 
+map [1 2 3] (x){x*x}   # conflicts with if, while; (x)=x would require:
+map [1 2 3] x{x*x}     # conflicts with setter?
+map [1 2 3] {it*it}    # works out of the box, but what about x,y? {$0+•1}
+map [1 2 3] it*it      # no! `it` evaluated in place!
+map [1 2 3] {|x| x*x}  # meh ruby 
+map [1 2 3] {x in x*x} # swift but in is reserved
+
 ```
  # [[beauty]]ful [[swift]]
 
 The :: syntax is nice because it matches the 'block' semantic and is easy to type 
 Special superfluous symbols 𐬺 𐬻 𐬼 𐬽 𝄈 ⣤⠶⠛⠭⣉⣒
 
-Rust and ruby style:
+What about two parameter?
+```
+\x \y x+y
+(x y)->x+y  
+«x y» x+y
+|x y| x+y  # unstable white space with pipe
+:x :y x+y  # radical! unstable white space
+(x,y){x+y} conflicts with if, while
+{$0 + $1}  no! conflicts with outer locals
+{#1 + #2}  special locals?
+```
+note how the first forms are shorter _and_ cleaner than the later ones.
+
+Conclusion:
+(x y)->x+y  works with all kinds of lists (x,y) [x y] {x;y} and is robust!
+The operator -> and => shall be the default way to denote lambdas, backslash and pipe may be additional syntactic sugar.
+«x y» x+y  remains hard to type, otherwise nice addition. planned for template [[string]]s though?
+
+[[Rust]] and [[ruby]] style:
 ```
 let sum = [1, 4, 2, 3].iter().cloned()
     .filter(|x| x % 2 == 0)
