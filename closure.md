@@ -69,7 +69,7 @@ note how the first forms are shorter _and_ cleaner than the later ones.
 Conclusion:
 (x y)->x+y  works with all kinds of lists (x,y) [x y] {x;y} and is robust!
 The operator -> and => shall be the default way to denote lambdas
-\x \y backslash and pipe may be additional syntactic sugar.
+\x \y backslash and [[pipe]] may be additional syntactic sugar.
 `into` and `::` could easily be added as synonym for -> but might be saved for other user cases. solvable?
 «x y» x+y  remains hard to type, otherwise nice addition. planned for template [[string]]s though?
 
