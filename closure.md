@@ -44,6 +44,7 @@ map [1 2 3] {it*it}    # works out of the box, but what about x,y? {$0+•1}
 map [1 2 3] it*it      # no! `it` evaluated in place!
 map [1 2 3] {|x| x*x}  # meh ruby 
 map [1 2 3] {x in x*x} # swift but in is reserved
+map [1 2 3] x into x*x # nice! speakable but as argument (put x into y := ...)
 
 ```
  # [[beauty]]ful [[swift]]
@@ -58,7 +59,8 @@ What about two parameter?
 «x y» x+y
 |x y| x+y  # unstable white space with pipe
 :x :y x+y  # radical! unstable white space
-(x,y){x+y} conflicts with if, while
+(x y):{x+y} # potential headache
+(x,y){x+y} no! conflicts with if, while ...
 {$0 + $1}  no! conflicts with outer locals
 {#1 + #2}  special locals?
 ```
@@ -66,7 +68,9 @@ note how the first forms are shorter _and_ cleaner than the later ones.
 
 Conclusion:
 (x y)->x+y  works with all kinds of lists (x,y) [x y] {x;y} and is robust!
-The operator -> and => shall be the default way to denote lambdas, backslash and pipe may be additional syntactic sugar.
+The operator -> and => shall be the default way to denote lambdas
+\x \y backslash and pipe may be additional syntactic sugar.
+`into` and `::` could easily be added as synonym for -> but might be saved for other user cases. solvable?
 «x y» x+y  remains hard to type, otherwise nice addition. planned for template [[string]]s though?
 
 [[Rust]] and [[ruby]] style:
