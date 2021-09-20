@@ -1,7 +1,7 @@
 
 [[block]], [[code]] and [[closure]] are very similar concepts:  
 * every [[data]] with the intention of being [evaluated](evaluation) is a [[block]]
-* every [[block]] with concrete binding is [[code]]
+* every [[block]] with concrete [[binding]] is [[code]]
 * every [[code]] with a local-only binding is a [[closure]]
 
 lambdas are closures are blocks with parameters/arguments:
