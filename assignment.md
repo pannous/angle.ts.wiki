@@ -1,4 +1,6 @@
-In the [[shell]], [[assignment]]s are treated [[symbolic]]ally! `z=y*y` would be erroneous in a normal block, if y was not defined! 
+In the [[shell]], [[assignment]]s are treated [[symbolic]]ally!  
+
+`z=y*y` would be erroneous in a normal block, if y was not defined! 
 
 `z=y*y` with the same [[evaluation]] semantics is written `z:=y*y` in a normal block.
 
@@ -43,6 +45,13 @@ Contrast the last behavior of
 `square x = x*x`
 `square = x : x*x`
 
+
+Assignment and [[object]] [[creation]]
+```
+foo{bar:3}  #object creation
+foo:{bar:3} #property assignment (nested objects)
+foo={bar:3} #variable assignment (of calling context)
+```
 
 ## variables vs functions 
 [[todo]] [[ambiguous]] assignment concepts:
