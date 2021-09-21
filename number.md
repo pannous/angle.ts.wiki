@@ -19,3 +19,11 @@ If developers interact with different types, the integration (casting) should be
 Upcasting always works and downcasting may emit a warning.
 
 int28 supports automatic upgrading to int60 in case of overflows.
+
+JavaScript Numbers are doubles, that is, 64-bit floating-point values. Such a value can contain any 32-bit integer with
+full precision, but not all 64-bit ones. WebAssembly, on the other hand, has full support for 64-bit integers, the i64
+type.
+https://v8.dev/features/wasm-bigint
+For connecting the two we now have the wasm BigInt [supported](wasm) in mayor browsers:
+JavaScript BigInts can be read or written from WebAssembly memory using the BigInt proposal's BigInt64Array or
+BigUint64Array In this way javascript BigInts are supported by all common desktop [[wasm]] browsers.
