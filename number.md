@@ -2,9 +2,13 @@ Number is an abstract type in Angle.
 
 It encapsulates [[integer]] [[float]] ([[real]]) [[bignum]] [[natural]] [[rational]] and [[complex]] numbers
 
-as well as primitive/internal types [[bool]], [[byte]] (unsigned int8), unsigned int16 (previously known as ‘word’), int32, int64 (always signed), [[leb128]] and [[smart pointers]] : [[int28]] and [[int60]]
+as well as primitive/internal types [[bool]], [[byte]] (unsigned int8), int32, int64 (always signed), [[leb128]]
+and [[smart pointers]] : [[int28]] and [[int60]]
 
-The internal number types are mostly isolated from the user facing `number` [[type]], which handles automatic casting, up and downgrading between all different kinds of numbers: integers, reals, rational and complex numbers. Developers can unknowingly accept an int8 and return a bignum pointer if their calculation grows out of hand. Unless they really want all they need is number as parameter or variable type. Or no type at all if they rely on [[type inference]]
+The internal number types are mostly isolated from the user facing `number` [[type]], which handles automatic casting,
+up and downgrading between all different kinds of numbers: integers, reals, rational and complex numbers. Developers can
+unknowingly accept an int8 and return a bignum pointer if their calculation grows out of hand. Unless they really want
+all they need is number as parameter or variable type. Or no type at all if they rely on [[type inference]]
 
 Number is usually the only type users should care about:
 `fibonacci number = if number<2 : 0 else fibonacci(number - 1) + fibonacci it - 2`
@@ -27,3 +31,5 @@ https://v8.dev/features/wasm-bigint
 For connecting the two we now have the wasm BigInt [supported](wasm) in mayor browsers:
 JavaScript BigInts can be read or written from WebAssembly memory using the BigInt proposal's BigInt64Array or
 BigUint64Array In this way javascript BigInts are supported by all common desktop [[wasm]] browsers.
+
+(unsigned) int16 (previously known as ‘word’) might be added for DOS legacy later.

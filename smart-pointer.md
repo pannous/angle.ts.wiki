@@ -1,15 +1,29 @@
 # [[multi-value]] allows riddence of [[smart-pointers]]
 
-[[multi-value]] makes many of the following ideas obsolete!
+[[multi-value]] makes many of the following ideas **obsolete**!
 
-Multi-value shifts the focus of smart-pointers to include a bit (flag) for [[optional]]ity. 
-This might even become a compiler only feature, making (type,value) pairs completely straight-forward.
+Multi-value shifts the focus of smart-pointers to include a bit (flag) for [[optional]]ity. This might even become a
+compiler only feature, making (type,value) pairs completely straight-forward.
 
-Because web assembly is currently only a 32 bit machine, but offers 64 bit long values usable as pointers we can use those extra bits to store type information.
+We might still sprinkle some magic on the type section of the (type,value) pair:
+Type 0 should mean `undefined or long`
+Type 0x00…01 etc wasp types: ValueType strings etc Type 0x01…7F etc wasm types: Valtype i32u etc Type 0xDADA… pointers
+to Nodes representing Data [[schema]]s Type 0xC0DE… pointers to Nodes representing Code Type 0xF1… pointers to Nodes
+representing Types Type 0xF8… pointers to Functions calculating types(!)
 
-These rich pointers / valued pointers / [tagged pointers](https://en.wikipedia.org/wiki/Tagged_pointer) would allow distinctions between different typed [[null]]s, and different [[missing]] / [[unknown]] / [[undefined]] [[null]] [[values]], all with the same return type.
+But we are getting ahead of the old story:
+
+# Smart Pointers
+
+Because web assembly is currently only a 32 bit machine, but offers 64 bit long values usable as pointers we can use
+those extra bits to store type information.
+
+These rich pointers / valued pointers / [tagged pointers](https://en.wikipedia.org/wiki/Tagged_pointer) would allow
+distinctions between different typed [[null]]s, and different [[missing]] / [[unknown]]
+/ [[undefined]] [[null]] [[values]], all with the same return type.
 
 We can distinguish between
+
 ```
 [0, 1].find(el => el == 0) == 0
 [0, 1].find(el => el == 2) == undefined

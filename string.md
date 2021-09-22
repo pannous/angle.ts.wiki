@@ -34,13 +34,19 @@ for word in text: print it
 for line in text: print it
 ```
 
-custom iterators such as:
+custom iterators could be implemented such as:
+
 ```
 for paragraph in text: print it 
 for Page in text: print it
+for letter in text: print it
+for syllable in word: print it
+for letter in text: print it
+for icon in text: print it
 ```
-could be implemented with the following [[dispatch]]
+
+with the following [[dispatch]]
 `paragraphs of text:= split text by "<p>"  // heuristics;)`
 
 that's it because `for` loops over any list
- (here returned by [[plural]] aware [[property]] [[selection]] 'in')
+(here returned by [[plural]] aware [[property]] [[selection]] 'in')
