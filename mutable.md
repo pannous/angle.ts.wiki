@@ -11,6 +11,8 @@ x="bye" # ok, variable was mutable
 * immutable variables point to the same object during their lifetime.
 * immutable objects stay completely unchanged during their lifetime.
 
+TODO: REWORK THIS SECTION
+
 The first variant is called 'let' variable:
 
 ```
@@ -29,14 +31,24 @@ x+="ok" # error: immutable value
 x="hi" # error: constant variable
 ```
 
+See keyword '[[constant]]' on how to finetune semantics.
+
 This is near identical to JavaScript's:  
 `Uncaught SyntaxError: Identifier 'x' has already been declared`
 `Uncaught TypeError: Assignment to constant variable.`
 
-With the only difference being:
-If the value is identical then it is OK to re-declare a variable.
-In JavaScript it is allowed to re-declare variables without let:
+The differences being:
+* In Angle it is allowed to re-declare a variable IF the value is identical.
+* In JavaScript it is allowed to modify the values of constant variables
+* In JavaScript it is allowed to re-declare variables without let:
 ```
+const x=7
+x=7 # ok in Angle, error in JS
+
+const y=[1,2,3]
+y.remove(1) # ok in JavaScript, error in Angle
+[ 2, 3 ]
+
 let x=1
 x=2 # ok in JavaScript
 let x=2 # error

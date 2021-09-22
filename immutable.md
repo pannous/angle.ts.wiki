@@ -1,1 +1,1 @@
-see [[mutable]]
+see[[constant]] and [[mutable]]
