@@ -18,6 +18,23 @@ Note how the unique [[argument]] `number` can be accessed via `it` keyword and b
 fib := if it<2 : 0 else fib(it-1) + fib it - 2
 ```
 
+A typical [[class]] [[record]] with [[optional]] fields can be expressed like this
+
+```
+class contact {
+ name 
+ email?
+ phone?
+ address {
+  street
+  city
+  zip?
+ }
+}
+```
+Again we have the concept of [[matching]] by type name: The field email is inferred to have type Email.
+
+
 [[map]]s
 
 [[null]] [[optional]] [[typing]]
