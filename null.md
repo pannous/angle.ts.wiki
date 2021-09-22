@@ -3,7 +3,27 @@
 null, nil, ø is a [[falsey]] keyword / constant, which can be avoided with [[optional]] [[typing]]
 
 ## Nullable Types
-All types have an internal flag `nullable`. It makes the code behave like [[swift]], [[kotlin]] and [dart](https://medium.com/dartlang/why-nullable-types-7dd93c28c87a); avoiding the overly verbose Optional<>, Some<> Maybe … syntax of [[rust]] and haskell.
+All types can be expressed to be [[optional]], that is their values are allowed to be [[missing]] [[empty]] or in old terms: [[null]]. 
+
+```
+class contact {
+ name required
+ maybe email
+ phone optional
+}
+```
+The optionally is really part of the variables (and parameters), but for internal propagation all types have an internal flag `nullable`.  
+
+Since this is an ubiquitously used paradigm, it deserves its own [[sigil]]:
+```
+class contact {
+ name 
+ email?
+ phone?
+}
+```
+
+It makes the code more readable and behave like [[swift]], [[kotlin]] and [dart](https://medium.com/dartlang/why-nullable-types-7dd93c28c87a); avoiding the overly verbose Optional<>, Some<> Maybe … syntax of [[rust]] and haskell.
 
 ## Typed Null
 It is important that (except in unsafe code) null is a keyword, not an object.
@@ -15,8 +35,8 @@ In English we say John is a missing person, not John is a missing.
 Instead of the [[swift]]y `if let x_found=maybe_x {}` syntax, Angle uses `if truthy {}` control flow analysis:
 
 ```
-String? may_be_missing=some_func()
-if may_be_missing {
+String? possibly_email=some_func()
+if possibly_email {
    print(may_be_missing.size) // surely not missing
 }
 ```
