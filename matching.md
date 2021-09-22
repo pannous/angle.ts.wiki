@@ -12,6 +12,40 @@ contact.image = photo
 ```
 Here both photo and contact act as matching types and as variable identifiers. What sounds pretty complicated is very obvious in code (see above). 
 
+
+
+Fibonacci in Angle is
+```
+fibonacci number = if number<2 : 0 else fibonacci(number - 1) + fibonacci it - 2
+```
+
+Note how [[number]] simulataneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by type name.
+Note how the unique [[argument]] `number` can be accessed via `it` keyword and brackets are optional
+
+[Auto typed](type-inference) fibonacci in Angle is
+```
+fib := if it<2 : 0 else fib(it-1) + fib it - 2
+```
+
+A typical [[class]] [[record]] with [[optional]] fields can be expressed like this
+
+```
+class contact {
+ name 
+ email?
+ phone?
+ address {
+  street
+  city
+  zip?
+ }
+}
+```
+Again we have the concept of [[matching]] by type name: The field email is inferred to have type Email
+
+
+## switch matching
+
 To match a [[list]] of items against criteria, we could adopt the beautiful [[Rust]] syntax:
 
 [[https://doc.rust-lang.org/std/keyword.match.html]]
