@@ -12,7 +12,7 @@ Supported wasm features as of 2021:
 |✔️     |✔️         |❌      |✔️     |bulkMemory
 |❌  |❌      |❌      |❌  |exceptions
 |❌  |❌      |❌      |❌  |memory64
-|✔️     |✔️         |✔️         |✔️     |multiValue
+|✔️     |✔️         |✔️         |✔️     |[multiValue](multi-value)
 |✔️     |✔️         |✔️         |✔️     |mutableGlobals
 |✔️     |✔️         |❌      |✔️     |referenceTypes
 |✔️     |✔️         |❌      |✔️     |saturatedFloatToInt

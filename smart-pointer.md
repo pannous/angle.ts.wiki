@@ -1,6 +1,15 @@
-Because web assembly is only a 32 bit machine right now but offers 64 bit long values usable as pointers we can use those extra bits to store type information.
+# [[multi-value]] allows riddence of [[smart-pointers]]
 
-These rich pointers / valued pointers / [tagged pointers](https://en.wikipedia.org/wiki/Tagged_pointer) would allow distinctions between different typed nulls, and different [[missing]] / [[unknown]] / [[undefined]] [[null]] [[values]], all with the same return type.
+[[multi-value]] makes many of the following ideas obsolete!
+
+Multi-value shifts the focus of smart-pointers to include a bit (flag) for [[optional]]ity. 
+This might even become a compiler only feature, making (type,value) pairs completely straight-forward.
+
+Because web assembly is currently only a 32 bit machine, but offers 64 bit long values usable as pointers we can use those extra bits to store type information.
+
+These rich pointers / valued pointers / [tagged pointers](https://en.wikipedia.org/wiki/Tagged_pointer) would allow distinctions between different typed [[null]]s, and different [[missing]] / [[unknown]] / [[undefined]] [[null]] [[values]], all with the same return type.
+
+We can distinguish between
 ```
 [0, 1].find(el => el == 0) == 0
 [0, 1].find(el => el == 2) == undefined

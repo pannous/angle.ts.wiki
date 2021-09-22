@@ -59,3 +59,11 @@ foo={bar:3} #variable assignment (of calling context)
 name, age, source = "Crystal, 123, GitHub".split(", ")
 name age, source := "Crystal, 123, GitHub".split(", ")
 ```
+
+# [[=]]
+
+The [[operator]] `=` and its equivalent keyboard `is` can act as 
+* [[variable]] [[assignment]] 
+* [[function]] [[declaration]]
+* [[equality]] [[comparison]]
+

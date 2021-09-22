@@ -21,3 +21,4 @@ Can anyone really enjoy all those dots and braces and semicolons .();?
 How could anyone argue that the first code is more beautiful than the second code?
 * In the first example it is immediately clear that the receiving object is ctx/`context`
 
+[[multi-value]]
