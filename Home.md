@@ -7,7 +7,7 @@ The deep formal reason why this is a valid program is that the last object in a 
 
 Fibonacci in Angle is
 ```
-fibonacci number = if number<2 : 0 else fibonacci(number - 1) + fibonacci it - 2
+fibonacci number = if number<2 : 1 else fibonacci(number - 1) + fibonacci it - 2
 ```
 
 Note how [[number]] simulataneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by type name.
@@ -15,7 +15,7 @@ Note how the unique [[argument]] `number` can be accessed via `it` keyword and b
 
 [Auto typed](type-inference) fibonacci in Angle is
 ```
-fib := if it<2 : 0 else fib(it-1) + fib it - 2
+fib := if it<2 : 1 else fib(it-1) + fib it - 2
 ```
 
 A typical [[class]] [[record]] with [[optional]] fields can be expressed like this
