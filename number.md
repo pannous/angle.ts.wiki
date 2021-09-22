@@ -33,6 +33,11 @@ as defined by commaless [[list]] semantics
 
 this should be a typical case of [[ambiguity]] handled by the compiler by asking the user to specify the intent
 
+since the first case is unambivalent it works out of the box and is especially useful for [[unit]]s:
+```
+3km+10m = 3010 meters
+```
+
 ### plate numbers
 
 Special user types such as `phone number` and `License plate number` should be of no conflict to the built-in abstract type.
