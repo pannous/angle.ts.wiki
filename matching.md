@@ -63,4 +63,4 @@ fn value_in_cents(coin: Coin) -> u8 {
 Other pattern matching implementations:
 [C#](https://www.thomasclaudiushuber.com/2021/02/25/c-9-0-pattern-matching-in-switch-expressions/)
 [ugly java](https://docs.oracle.com/en/java/javase/17/language/pattern-matching-switch-expressions-and-statements.html)
-[swift](https://www.journaldev.com/28894/swift-pattern-matching-if-case-for-case-switch-case)
+[swift](https://www.swiftbysundell.com/articles/pattern-matching-in-swift/)
