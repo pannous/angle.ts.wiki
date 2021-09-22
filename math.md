@@ -2,7 +2,7 @@ mathematical soundness is one of the guiding principles in the [[philosophy]] of
 
 this is especially important and useful in [[truthiness]]
 
-[[complex]] [[number]]s, [[unit]]s, points, lines and planes are available in the math [[library]] via
+complex [[number]]s, [[unit]]s, points, lines and planes are available in the math [[library]] via
 
 ## Projective Geometric Algebra
 points, lines and planes are internally represented via [Projective Geometric Algebra](http://projectivegeometricalgebra.org/). 
