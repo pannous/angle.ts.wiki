@@ -1,6 +1,29 @@
-Because web assembly is only a 32 bit machine right now but offers 64 bit long values usable as pointers we can use those extra bits to store type information.
+# [[multi-value]] allows riddence of [[smart-pointers]]
 
-These rich pointers / valued pointers / [tagged pointers](https://en.wikipedia.org/wiki/Tagged_pointer) would allow distinctions between different typed nulls, and different [[missing]] / [[unknown]] / [[undefined]] [[null]] [[values]], all with the same return type.
+[[multi-value]] makes many of the following ideas **obsolete**!
+
+Multi-value shifts the focus of smart-pointers to include a bit (flag) for [[optional]]ity. This might even become a
+compiler only feature, making (type,value) pairs completely straight-forward.
+
+We might still sprinkle some magic on the type section of the (type,value) pair:
+Type 0 should mean `undefined or long`
+Type 0x00…01 etc wasp types: ValueType strings etc Type 0x01…7F etc wasm types: Valtype i32u etc Type 0xDADA… pointers
+to Nodes representing Data [[schema]]s Type 0xC0DE… pointers to Nodes representing Code Type 0xF1… pointers to Nodes
+representing Types Type 0xF8… pointers to Functions calculating types(!)
+
+But we are getting ahead of the old story:
+
+# Smart Pointers
+
+Because web assembly is currently only a 32 bit machine, but offers 64 bit long values usable as pointers we can use
+those extra bits to store type information.
+
+These rich pointers / valued pointers / [tagged pointers](https://en.wikipedia.org/wiki/Tagged_pointer) would allow
+distinctions between different typed [[null]]s, and different [[missing]] / [[unknown]]
+/ [[undefined]] [[null]] [[values]], all with the same return type.
+
+We can distinguish between
+
 ```
 [0, 1].find(el => el == 0) == 0
 [0, 1].find(el => el == 2) == undefined
@@ -123,9 +146,15 @@ Problem: we now have
 * char[7] value pointers (0xB7…)
 * [[string]] classes
 * [[node]]s of type string with string field
-* angle-wasm instance structs of each above type. 'classed' data. 
+* angle-wasm instance structs of each above type. 'classed' data.
 * indirect type headers 0xE0000012 ... to string classes.
- 
-(MAYBE: change the second [[hex]] to 'E' for extended, so `0x1E000007` would denote a string of length 7, following immediately in linear memory. Problem: when passing this string, it would have to be transformed to a string pointer 0x1000DADA to that string.
-0x1E is a good choice for the header as it rarely occurs in usual UTF8: '\x1e': ASCII/Unicode U+001E (category Cc: Other, control)
 
+(MAYBE: change the second [[hex]] to 'E' for extended, so `0x1E000007` would denote a string of length 7, following
+immediately in linear memory. Problem: when passing this string, it would have to be transformed to a string pointer
+0x1000DADA to that string. 0x1E is a good choice for the header as it rarely occurs in usual UTF8: '\x1e': ASCII/Unicode
+U+001E (category Cc: Other, control)
+
+# Whole nodes?
+
+one could go full crazy an split all fn(Node) calls into fn(node_name,node_type,node_value) after moving children to
+value. Why though? nodes reside in memory anyways, so getting node.name ... on demand is FINE.

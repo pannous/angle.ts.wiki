@@ -11,7 +11,7 @@ x="bye" # ok, variable was mutable
 * immutable variables point to the same object during their lifetime.
 * immutable objects stay completely unchanged during their lifetime.
 
-TODO: REWORK THIS SECTION
+<!-- TODO: REWORK THIS SECTION -->
 
 The first variant is called 'let' variable:
 

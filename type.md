@@ -1,5 +1,31 @@
+The concepts [[class]] and type are synonymous and represent prototypic [[schema]]tics of data.
+
 [[data]] in [[angle]] is a tree of [[node]]s.
 A node has a [[type]], which is itself a node.
+
+# Types
+
+Types in angle can be added to [[variable]]s  with these [[syntax]]es:
+```
+integer i=7
+i:integer=7
+```
+[[argument]]s have an additional syntax in which the type and the variable name conincides 
+
+```
+fibonacci number = if number<2 : 0 else fibonacci(number - 1) + fibonacci it - 2
+```
+
+Types can have [[alias]]es and [[cast]] operators to keep the forest of types clean.
+
+Note how [[number]] simulataneously acts as [[type]] and [[variable]] name.  
+This is called [[matching]] by type name.
+
+When scripting or writing small projects, developers may chose to omit types thanks to [[type-inference]].
+Otherwise adding types is encouraged, though never obligatory:
+```
+fib int i = if i<2 : 0 else fib(i - 1) + fib i - 2
+```
 
 ## Optional types and optional values
 
@@ -70,10 +96,46 @@ x=4
 x.even=true // meta information
 
 This will internally be represented as (psydocode:)
+
 ```
 {node name="x" value=4 kind=long children=[{even=true}]}
 ```
 
-
 [[NodeTypes.h]] and [[NodeValues.h]]
 To avoid name clashing, all type names end with s:
+
+# Internal types
+
+There are three types of type in Angle:
+wasm types  (i32u etc)
+wasp types  ([[kind]] of [[node]]) number, strings etc primitives angle types (classes of [[node]] [[object]]s) Date,
+Time, etc
+
+# Classes
+
+When speaking of type in the context of Angle one usually refers to the last type of type, as they are the only ones
+that can be user defined:
+
+```
+class person{name, email?, address{street,city?}}
+```
+
+# Records and equality
+
+By default all [[data]] and all classes in Angle that dont define their own [[equality]] [[method]] are records:
+Records are distinct from classes in that record types use value-based equality. Two variables of a record type are
+equal if the record type definitions are identical, and if for every field, the values in both records are equal. For
+data the equality comparison descends into children with other children, but value focussed: a:{x=3.0} and b:{x=3} are
+equal, because the root name is considered the variable name and the fields x=3.0 and x=3 are [[compatible]].
+
+# Functions, methods, properties
+
+Record types in Angle are the same as other class types, as all methods live outside classes, just like in [[julia]],
+via multi-[[dispatch]]:
+
+```
+to kill a person{ tell him: "BYE!"}
+to kill a dog{ tell it: "WUF!"}
+```
+
+The register for functions including their [[properties]] exists separately in memory.

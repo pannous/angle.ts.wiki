@@ -38,3 +38,25 @@ Most Everything in computing is a [[trade-off]]. Identify yours!
 
 ### false trade-offs
 Not everything in computing is a [[trade-off]]. Identify your false trade-offs, and break through established falsehoods
+
+### assignment, declaration, comparison
+
+The [[operator]] `=` and its equivalent keyboard `is` can act as 
+* [[variable]] [[assignment]] 
+* [[function]] [[declaration]]
+* [[equality]] [[comparison]]
+
+```
+five=5
+fib int i = if i<2 : 1 else fib(i - 1) + fib i - 2
+if fib 3 = 5 : print "of cause"
+```
+
+Since one may quickly run into [[ambiguities]] and there is a high chance that all versions of the compiler do not catch it it's a strongly encourage to use other keywords for the function declaration and equality comparison:
+```
+fib := if it<2 : 1 else fib(it - 1) + fib it - 2
+if fib 3 == 5 : print "of cause"
+```
+
+In fact it may be a [[bad]] idea to ever allow “natural” usage of `=`
+This implementation may turn out to be so difficult that it is currently postponed.
