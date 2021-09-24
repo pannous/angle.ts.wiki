@@ -18,9 +18,5 @@
 
 [[examples]]
 
-[[ideas]]
-
-
-
-[[todo]] : [[bad]] ideas and open [[questions]]
+[[todo]] : [[bad]] [[ideas]] and open [[questions]]
 
