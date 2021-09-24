@@ -146,9 +146,15 @@ Problem: we now have
 * char[7] value pointers (0xB7…)
 * [[string]] classes
 * [[node]]s of type string with string field
-* angle-wasm instance structs of each above type. 'classed' data. 
+* angle-wasm instance structs of each above type. 'classed' data.
 * indirect type headers 0xE0000012 ... to string classes.
- 
-(MAYBE: change the second [[hex]] to 'E' for extended, so `0x1E000007` would denote a string of length 7, following immediately in linear memory. Problem: when passing this string, it would have to be transformed to a string pointer 0x1000DADA to that string.
-0x1E is a good choice for the header as it rarely occurs in usual UTF8: '\x1e': ASCII/Unicode U+001E (category Cc: Other, control)
 
+(MAYBE: change the second [[hex]] to 'E' for extended, so `0x1E000007` would denote a string of length 7, following
+immediately in linear memory. Problem: when passing this string, it would have to be transformed to a string pointer
+0x1000DADA to that string. 0x1E is a good choice for the header as it rarely occurs in usual UTF8: '\x1e': ASCII/Unicode
+U+001E (category Cc: Other, control)
+
+# Whole nodes?
+
+one could go full crazy an split all fn(Node) calls into fn(node_name,node_type,node_value) after moving children to
+value. Why though? nodes reside in memory anyways, so getting node.name ... on demand is FINE.

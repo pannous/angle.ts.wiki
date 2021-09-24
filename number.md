@@ -33,3 +33,5 @@ JavaScript BigInts can be read or written from WebAssembly memory using the BigI
 BigUint64Array In this way javascript BigInts are supported by all common desktop [[wasm]] browsers.
 
 (unsigned) int16 (previously known as ‘word’) might be added for DOS legacy later.
+
+Internally numbers are always assigned to the smallest type for efficiency: i32*i32=>i64 without overflow check.
