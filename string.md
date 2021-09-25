@@ -50,3 +50,8 @@ with the following [[dispatch]]
 
 that's it because `for` loops over any list
 (here returned by [[plural]] aware [[property]] [[selection]] 'in')
+
+# Full unicode support ... not
+Unicode data is ~1 MB. It's needed to implement all the unicode-aware string functions like strings.EqualFold()
+
+We may get away with some smart workarounds that cover 99.99 % of the use cases
