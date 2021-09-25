@@ -1,6 +1,59 @@
+Angle has different types of matching
+
+### type matching
+
+see [[type inference]]
+
+### Match by type name:
+
+Merge the concept of type and variable (name) in simple functions:
+
+```angle
+To assign a photo to a contact:
+contact.image = photo
+```
+
+Here both photo and contact act as matching types and as variable identifiers. What sounds pretty complicated is very
+obvious in code (see above).
+
+Fibonacci in Angle is
+
+```
+fibonacci number = if number<2 : 0 else fibonacci(number - 1) + fibonacci it - 2
+```
+
+Note how [[number]] simulataneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by
+type name. Note how the unique [[argument]] `number` can be accessed via `it` keyword and brackets are optional
+
+[Auto typed](type-inference) fibonacci in Angle is
+
+```
+fib := if it<2 : 0 else fib(it-1) + fib it - 2
+```
+
+A typical [[class]] [[record]] with [[optional]] fields can be expressed like this
+
+```
+class contact {
+ name 
+ email?
+ phone?
+ address {
+  street
+  city
+  zip?
+ }
+}
+```
+
+Again we have the concept of [[matching]] by type name: The field email is inferred to have type Email
+
+## switch pattern matching
+
 To match a [[list]] of items against criteria, we could adopt the beautiful [[Rust]] syntax:
 
 [[https://doc.rust-lang.org/std/keyword.match.html]]
+
 ```rust
 fn value_in_cents(coin: Coin) -> u8 {
     match coin {
@@ -11,3 +64,8 @@ fn value_in_cents(coin: Coin) -> u8 {
     }
 }
 ```
+
+Other pattern matching implementations:
+[C#](https://www.thomasclaudiushuber.com/2021/02/25/c-9-0-pattern-matching-in-switch-expressions/)
+[ugly java](https://docs.oracle.com/en/java/javase/17/language/pattern-matching-switch-expressions-and-statements.html)
+[swift](https://www.swiftbysundell.com/articles/pattern-matching-in-swift/)
