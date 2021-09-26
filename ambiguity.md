@@ -72,13 +72,33 @@ name age, source := "Crystal, 123, GitHub".split(", ") # function 'name' with ar
 The last case is especially problematic with 
 
 # Multi word variable names and typed variables
-name age := age+1
-The function 'name' with parameter age could also be read as name_age or age(type=name)
+name age := age+1 The function 'name' with parameter age could also be read as name_age or age(type=name)
 
 ### block evaluation
-Ideally we could reconcile `f={a:1 b:2}   f[a] == 1` with the current mechanism `f(a=3) == {a:3 b:2}` or `f(a=3) == b:2` or `f(a=3)==2`  because the last expression of the block is returned.
+
+Ideally we could reconcile `f={a:1 b:2} f[a] == 1` with the current mechanism `f(a=3) == {a:3 b:2}` or `f(a=3) == b:2`
+or `f(a=3)==2`  because the last expression of the block is returned.
 [[Map]] [[match]]ing versus [[block]] [[selection]] versus [[construction]].
 
 ### is not
+
 `a is not b // ambiguity: a == !b vs a != b`
 
+### Broadcasting
+
+Broadcasting applies to functions but not to basic operators:
+
+```
+[1,2,3]+4 == [1,2,3,4]
+[1,2,3]>>1 == [2, 3]
+[1,2,3]++ == [2, 3]
+
+### operators √ ^
+Because √ and ^ lack graphical [[grouping]] or closure in text, their usage is ambivalent:
+```
+
+√1+2 ≠ √(1+2)
+2^x+1 ≠ 2^(x+1)
+
+```
+The default is that they are strongly [[binding]] (high precedence), but a warning shall be emitted!

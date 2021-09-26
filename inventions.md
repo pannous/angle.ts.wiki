@@ -18,6 +18,7 @@ The precise semantics of the above function can be specified later, for example 
 As in other languages, class types are capitalized (not just by convention)
 
 (In cases of ambiguity) one can explicitly access types as such:
+
 ```angle
 image.kind = Photo
 image.kind = photo type
@@ -26,7 +27,14 @@ image.kind = type of photo
 
 `type of photo` resolves to Photo type regardless of whether a photo variable is in context or not.
 
+### Consistent [[grouping]]
+
+newline groups harder than semicolon, therefore one liners like
+`suffix operator ⁿ := c=it;while n-->0 : c*=it; c`
+don't need braces.
+
 ### Of keyword
+
 Inverse dot: `a.b is b of a`  
 Also works in assignments and definitions:  
 `square of number = it*it`  
