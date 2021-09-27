@@ -77,6 +77,11 @@ Introducing a new operator changes the lexical specification of the language, wh
 Functions group externally: square 1 + 2 == square(1 + 2) VS √4+5=√(4)+5
 Operators group tighter than functions 
 
+```
+prefix operator ⁻ := it*-1
+suffix operator ⁰ := 1
+suffix operator ³ := it*it*it
+```
 
 See k programming language
 https://estradajke.github.io/k9-simples/k9/index.html

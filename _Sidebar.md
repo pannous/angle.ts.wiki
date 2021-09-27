@@ -19,4 +19,3 @@
 [[examples]]
 
 [[todo]] : [[bad]] [[ideas]] and open [[questions]]
-
