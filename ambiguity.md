@@ -24,6 +24,14 @@ Is a block with one element identical to the element itself?
 {a} == a ?
 Is `{a} (b)` a list with elements {a} and b or is it b [applied](evaluation) to {a} `{a}(b)` ?
 
+### grouping
+while the precedence of ',' and '; is clear:
+`1,2;3,4 == ((1,2);(3,4))
+the precedence of ',' and ' ' less is clear:
+`1 2 3 , 4 5 6` and
+`1,2,3  4,5,6` 
+both sean like reasonably natural groupings.
+
 ### burden of calls withoug parens 
 `square 3` yields a certain [[beauty]]
 However when mixing function calls and operators, things can get ambiguous quickly:
