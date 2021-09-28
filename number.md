@@ -20,9 +20,12 @@ Only in specific situations, when accessing other APIs or system calls should sp
 
 If developers interact with different types, the integration (casting) should be made seamless by the compiler.
 
+# Upcasting
+
 Upcasting always works and downcasting may emit a warning.
 
 int28 supports automatic upgrading to int60 in case of overflows.
+
 
 JavaScript Numbers are doubles, that is, 64-bit floating-point values. Such a value can contain any 32-bit integer with
 full precision, but not all 64-bit ones. WebAssembly, on the other hand, has full support for 64-bit integers, the i64
@@ -35,3 +38,28 @@ BigUint64Array In this way javascript BigInts are supported by all common deskto
 (unsigned) int16 (previously known as ‘word’) might be added for DOS legacy later.
 
 Internally numbers are always assigned to the smallest type for efficiency: i32*i32=>i64 without overflow check.
+
+
+### implicit multiplication
+as in [[julia]] and [[math]], a number next to an object means multiplication:
+```
+3x == 3*x
+```
+we have a problem with [[significant whitespace]] though:
+```
+3 x == [3 x]
+```
+as defined by commaless [[list]] semantics
+
+this should be a typical case of [[ambiguity]] handled by the compiler by asking the user to specify the intent
+
+since the first case is unambivalent it works out of the box and is especially useful for [[unit]]s:
+```
+3km+10m = 3010 meters
+```
+
+### plate numbers
+
+Special user types such as `phone number` and `License plate number` should be of no conflict to the built-in abstract type.
+
+this would be hard to achieve and currently the easiest workaround is to drop the number word in those cases or hyphen it
