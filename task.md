@@ -21,3 +21,5 @@ It is however NOT delayed by the second download.
 
 [[Todo]]: what to do if the type contains functions or properties conflicting with the chimeric task object, such as `stop` `pause` etc. At the minimum a compiler warning: "please disambiguate..." 
 
+
+
