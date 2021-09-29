@@ -36,12 +36,9 @@ typeReflection ✖️ funcReferences ✖️
 shared memory:  (memory $mem 1 1 shared)
 ```
 
-      --enable-simd                            Enable SIMD support
-      --enable-threads                         Enable Threading support
-      --disable-multi-value                    Disable Multi-value
-      --enable-tail-call                       Enable Tail-call support
-      --enable-bulk-memory                     Enable Bulk-memory operations
-      --enable-reference-types                 Enable Reference types (externref)
-      
-      --enable-memory64                        Enable 64-bit memory
-      --enable-all                             Enable all features
+`
+
+Wasm structure types
+`
+(type $point (struct (field $x f64) (field $y f64) (field $z f64)))
+`
