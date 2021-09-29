@@ -30,7 +30,12 @@ while the precedence of ',' and '; is clear:
 the precedence of ',' and ' ' less is clear:
 `1 2 3 , 4 5 6` and
 `1,2,3  4,5,6` 
-both sean like reasonably natural groupings.
+both seam like reasonably natural groupings.
+
+For colons the situation is dire as well:
+`a b c:d` versus
+`to skin a cat: do something` 
+[[significant-white]] space to the rescue!
 
 ### burden of calls withoug parens 
 `square 3` yields a certain [[beauty]]
