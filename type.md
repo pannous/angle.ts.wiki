@@ -11,6 +11,8 @@ i is 7 as integer
 integer i=7
 i:integer=7
 ```
+The `as` keyword eventually adds a cast to the guaranteed type.
+
 [[argument]]s have an additional syntax in which the type and the variable name conincides 
 
 ```
