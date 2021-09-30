@@ -7,6 +7,7 @@ A node has a [[type]], which is itself a node.
 
 Types in angle can be added to [[variable]]s  with these [[syntax]]es:
 ```
+i is 7 as integer
 integer i=7
 i:integer=7
 ```
