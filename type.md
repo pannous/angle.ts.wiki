@@ -7,9 +7,16 @@ A node has a [[type]], which is itself a node.
 
 Types in angle can be added to [[variable]]s  with these [[syntax]]es:
 ```
+i is 7 as integer
+i as integer is 7 
 integer i=7
 i:integer=7
 ```
+The `as` keyword eventually adds a cast to the guaranteed type.
+
+The `as` keyword also denotes [[return]] types of functions, which is no coincidence:
+philosophically [[charged]] variables are just [[closure]]s without parameters.
+
 [[argument]]s have an additional syntax in which the type and the variable name conincides 
 
 ```
