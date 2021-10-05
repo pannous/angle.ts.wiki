@@ -62,6 +62,9 @@ if then else otherwise
 once when times
 try catch except
 while until unless
+ 
+## Infix operators
+Infix operators in Angle (as in Julia) are simply functions that can be used with an alternative syntax.
 
 ## Operator overloading
 
