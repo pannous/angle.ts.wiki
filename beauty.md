@@ -22,3 +22,7 @@ How could anyone argue that the first code is more beautiful than the second cod
 * In the first example it is immediately clear that the receiving object is ctx/`context`
 
 [[multi-value]]
+
+### Julia
+The Julia programming language is a prime example of an expression of good taste and beauty, also in writing and describing their features:  
+https://lwn.net/SubscriberLink/871486/e4ae97b79d72bb25/

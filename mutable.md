@@ -53,3 +53,12 @@ let x=1
 x=2 # ok in JavaScript
 let x=2 # error
 ```
+
+Immutable lists are equivalent to **tuples** in other languages and can be defined as such:
+
+```
+immutable a=(1,2,3)
+const b=(1,2,3)
+tuple c(1,2,3)
+a==b==c
+```
