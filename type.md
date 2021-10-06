@@ -7,8 +7,9 @@ A node has a [[type]], which is itself a node.
 
 Types in angle can be added to [[variable]]s  with these [[syntax]]es:
 ```
-integer i=7
-i:integer=7
+integer i=7 // c style
+i:integer=7 // Swift style
+i::integer=7 // Julia style
 ```
 [[argument]]s have an additional syntax in which the type and the variable name conincides 
 
