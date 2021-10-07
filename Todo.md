@@ -6,6 +6,8 @@
 
 in that: every question is a todo?
 
+# [[bugs]]
+
 ### Norm unicode
 
 We should follow Julia's splendid approach to norm unicode:
@@ -61,5 +63,3 @@ potence / logical and / logical not
 ø + 1 == +1 == 1
 /7 = 1/7
 ```
-
-# [[bugs]]
