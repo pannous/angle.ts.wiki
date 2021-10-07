@@ -2,7 +2,7 @@
 
 The keyword `for` denotes [[iteration]] over [[list]]s or [[iterator]]s
 
-One common example would be to iterate over number ranges:
+One common example would be to iterate over number [[range]]s:
 
 ```
 for 1..10 : print it // excluding 10
