@@ -1,7 +1,5 @@
-# operator alias are important for unicode :
-
+#operator alias are important for unicode :
 The following shall be mapped early to minus early in parsing:
-
 ```
 0x2010  8208    HYPHEN  ‐
 0x2011  8209    NON-BREAKING HYPHEN ‑
@@ -10,8 +8,9 @@ The following shall be mapped early to minus early in parsing:
 0x2014  8212    EM DASH —
 0x2015  8213    HORIZONTAL BAR  ―
 ```
-
 etc
+
+range
 
 # alias
 
