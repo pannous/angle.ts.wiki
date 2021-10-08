@@ -9,9 +9,9 @@ it can act as
 * sign-flip operation -i == i*-1
 * subtraction a-3
 
-Figuring out which is which needs special care! `1-‖-3‖-1`
+Figuring out which is which needs special care! `-1-2-‖-3‖-4`
 
-### abs norm 1-‖-3‖-1
+### abs norm
 
 abs via float is still better than function calls as emitted by gcc -O3 !!
 
