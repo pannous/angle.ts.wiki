@@ -2,7 +2,10 @@
 
 The opposite of **pure** [[function]]s are [[input]] [[output]] [[io]] and [[random]] functions.
 
+Operators are usually [[pure]] meaning that they are side effects free and do not use global information.
+
 Purity can be declared or **inferred**
+
 ```
 square x = x*x
 square.pure? true

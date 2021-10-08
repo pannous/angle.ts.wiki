@@ -15,18 +15,21 @@ The first cases can be handled via [[reference]]s
 UTF symbols and their english aliases are almost completely identical when parsing and evaluating 1 + 2 == 1 plus 2 == 1
 add 2
 
-List of operators and their aliases:
+List of operators and their variants (see aliases.wasp):
+
 ```
-* and && 
-* or ||
-* not !
-* times mul *
+* and && ⋀ ∧
+* or || ⋁ ∨ 
+* xor ^| ⊻
+* not ! ¬
+* times mul * × ⋅ multiply
 * div / ÷
 * mod modulo %
-* equal equals ==
-* more / bigger >
-* less / smaller <
-* exp / to the ^
+* equal equals ≟ == ≡ ﹦ 
+* similar circa ~ ⋍ ≈ ~~ approximately
+* more bigger >
+* less smaller <
+* exp / to the power ^
 * increase ++ 
 * increase … by  +=
 * reduce --
@@ -35,7 +38,7 @@ List of operators and their aliases:
 * to … / … be :=  
 * be :=
 * is := or == or instance
-* then / pipe |
+* then pipe |
 * of in @
 * 's with .
 * that / with / filter []
@@ -44,12 +47,20 @@ List of operators and their aliases:
 
 ```
 
+### Caution: ^ in [[Angle]] is potence, xor is ^| ⊻
+
+### Note: bitwise operators & | are also allowed for [[truthyness]] comparisons
+
+However the english variants or mathematical signs are usually prefered.
+
 Keywords that resolve to operators depending on context:
+
 ```
 is in of to from sub super
 ```
 
-The '=' operator is context sensitive: usually it acts as assignment like :=, in conditions it acts as comparison like ==
+The '=' operator is context sensitive: usually it acts as assignment like :=, in conditions it acts as comparison like
+==
 
 Operators are usually [[pure]] meaning that they are side effects free and do not use global information.
 
@@ -70,17 +81,37 @@ The behavior of operators can be documented or changed by declaring either the s
 `tree + image := paint tree on image`
 
 All Operators automatically receive a self modifying variant:
-`x ⊛= b` is always a shorthand for `x = x ⊛ b` for all custom operator.
+`x ⊛= b` is always a shorthand for `x = x ⊛ b` for all custom operators (⊛ here being a wildcard placeholder).
 
-Introducing a new operator changes the lexical specification of the language, which changes the lexical analysis. The arity and precedence of the operator is then part of the phrase syntax of the language, which changes the phrase-level analysis. For example, adding an operator @ requires lexing and tokenizing this character, and the phrase structure (syntax tree) depends on the arity and precedence of this operator.
+Introducing a new operator changes the lexical specification of the language, which changes the lexical analysis. The
+arity and precedence of the operator is then part of the phrase syntax of the language, which changes the phrase-level
+analysis. For example, adding an operator @ requires lexing and tokenizing this character, and the phrase structure (
+syntax tree) depends on the arity and precedence of this operator.
 
-Functions group externally: square 1 + 2 == square(1 + 2) VS √4+5=√(4)+5
-Operators group tighter than functions 
+Functions group externally: square 1 + 2 == square(1 + 2) VS √4+5=√(4)+5 Operators group tighter than functions
 
 ```
 prefix operator ⁻ := it*-1
 suffix operator ⁰ := 1
 suffix operator ³ := it*it*it
+```
+
+Note that suffix operators correspond to (prefix) functions:
+
+```
+x² = square x 
+```
+
+Note that suffix operators correspond to (suffix) language concious functions:
+x² = x squared
+
+```
+squared is recognized as grammatical form of the 'square' function.
+
+This simple pattern holds for all functions:
+```
+
+<name> x == x <name>d
 ```
 
 See k programming language
