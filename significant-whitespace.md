@@ -7,11 +7,12 @@ Angle shamelessly has many situations with significant white-space:
 * `f() ≠ f () == [f ø]`  // function invocation f() vs empty list () // sure?
 * friends=[bob tom]; 1.friend is bob // dot followed by symbol is index, otherwise number+dot is number 1.0 !
 * "abc"#3 = 'c' # yet with whitespace, '#' indicates comments
+* `a: b c == a:(b c)`
+* `a:b c == (a:b),c`
 
-* `a.b ≠ a. b` property versus statement separator
+* `a.b ≠ a. b` property versus fullstop statement separator
 
 Many [[border-case]]s might be ill defined:
-
 * `(a b):c == a b : c ≠ a b:c == a (b:c)`
 * `while a < b : c ≠ while a < b:c == while a < (b:c)`
 * `a{x} b{x} ≠ a{x}b{x}` (  meta field b belongs to [[property]] a, example: age{value}set{value=it} )

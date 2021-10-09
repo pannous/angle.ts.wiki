@@ -30,6 +30,7 @@ List of operators and their variants (see aliases.wasp):
 * more bigger >
 * less smaller <
 * exp / to the power ^
+* square_root √ sqrt
 * increase ++ 
 * increase … by  +=
 * reduce --
@@ -117,3 +118,5 @@ This simple pattern holds for all functions:
 See k programming language
 https://estradajke.github.io/k9-simples/k9/index.html
 https://news.ycombinator.com/item?id=28493283
+
+# superscript signs bind higher! `x²⁺³ == x⁵` 

@@ -1,6 +1,6 @@
-In the [[shell]], [[assignment]]s are treated [[symbolic]]ally!  
+In the [[shell]], [[assignment]]s [[declaration]]s are treated [[symbolic]]ally!
 
-`z=y*y` would be erroneous in a normal block, if y was not defined! 
+`z=y*y` would be erroneous in a normal block, if y was not defined!
 
 `z=y*y` with the same [[evaluation]] semantics is written `z:=y*y` in a normal block.
 
