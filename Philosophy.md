@@ -54,3 +54,5 @@ Instead we should aim for [[declarative]] pattern [[matching]]
 ### Principle_of_least_astonishment?
 We want to bring new idioms to development, that is surprise developers with new features. How can we at the sane time follow the [Principle_of_least_astonishment](
 https://en.wikipedia.org/wiki/Principle_of_least_astonishment?wprov=sfti1)?
+
+By having forgiving interactive (meaning all kinds of common input are accepted) yet strict fundamentals (meaning the system behaves sound logically and reasonable)
