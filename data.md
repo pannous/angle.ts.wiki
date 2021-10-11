@@ -11,8 +11,8 @@ Everything is a [[node]] internally. Nodes have internal primitive [[type]]s:
 * `()` [[group]]s  
 Denoted by different braces: `{} [] ()`
 
-In data, without [[evaluation]] these groupings are similar:
-`{1 2 3} [1 2 3] (1 2 3)` all denote a [[list]] with 3 elements.
+In data, without [[evaluation]] these groupings are similar:  
+`{1 2 3} [1 2 3] (1 2 3)` all denote a [[list]] with 3 elements.  
 `{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements.
 
 However upon [[evaluation]], [[compilation]] and [[interpretation]] they can have different semantics.
