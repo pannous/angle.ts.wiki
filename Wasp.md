@@ -2,4 +2,4 @@ In order to compile angle to webassembly we want to base angle on sound foundati
 https://github.com/pannous/wasp/ wasm lisp without parenthesis, or [wisp](https://dustycloud.org/blog/wisp-lisp-alternative/) for the web
 
 Wasp = webassembly P: protocol program(ming) pawn pecker peavey piston puppet peon patch powerhouse (tools)
-Wasp = webassembly P: pilot piece package purchase pickle pipe pike poke pliers plier pickax pedal power train
+Wasp = webassembly P: package piece pickle pipe pike poke pliers pickax pedal purchase pilot power train
