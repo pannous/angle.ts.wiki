@@ -56,3 +56,7 @@ We want to bring new idioms to development, that is surprise developers with new
 https://en.wikipedia.org/wiki/Principle_of_least_astonishment?wprov=sfti1)?
 
 By having forgiving interactive (meaning all kinds of common input are accepted) yet strict fundamentals (meaning the system behaves sound logically and reasonable)
+
+
+One example of breaking Pola would be to require specific syntax which makes no sense:
+"Note to C++ programmers: do not place a semicolon after the closing brace."

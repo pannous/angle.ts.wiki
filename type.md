@@ -34,6 +34,12 @@ Otherwise adding types is encouraged, though never obligatory:
 fib int i = if i<2 : 0 else fib(i - 1) + fib i - 2
 ```
 
+# Custom types
+    type Human = {
+      name: string;
+      age: number;
+    }
+
 ## Optional types and optional values
 
 ### Optional types
