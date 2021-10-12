@@ -3,4 +3,4 @@ https://github.com/pannous/wasp/ wasm lisp without parenthesis, or [wisp](https:
 
 Wasp = webassembly P: protocol program(ming) pawn pecker peavey peon patch powerhouse (tools)  
 Wasp = webassembly P: package piece pipe pike poke pliers pedal purchase pilot power train  
-Wasp = webassembly P: prannock pud piston pickle pickax puppet utilities
+Wasp = webassembly P: pud piston pickle pickax puppet utilities
