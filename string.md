@@ -55,3 +55,13 @@ that's it because `for` loops over any list
 Unicode data is ~1 MB. It's needed to implement all the unicode-aware string functions like strings.EqualFold()
 
 We may get away with some smart workarounds that cover 99.99 % of the use cases
+
+## templates
+template string are those which contain dynamic content which can be evaluated ad hoc or later:
+```
+"Hello $friend"
+"It took ${time - start}" milliseconds.
+$"{name} is {now as year - born} years old"
+```
+Whether a string is a template is checked at construction together with the length at no additional costs.
+Since unicode offers multiple quotation brackets some of them can be used for special templating behavior.

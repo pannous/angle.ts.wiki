@@ -50,3 +50,13 @@ Interestingly this is why many dislike lisp: because all functions are global an
 Instead we should aim for [[declarative]] pattern [[matching]]
 
 ### Statefulness should be discouraged
+
+### Principle_of_least_astonishment?
+We want to bring new idioms to development, that is surprise developers with new features. How can we at the sane time follow the [Principle_of_least_astonishment](
+https://en.wikipedia.org/wiki/Principle_of_least_astonishment?wprov=sfti1)?
+
+By having forgiving interactive (meaning all kinds of common input are accepted) yet strict fundamentals (meaning the system behaves sound logically and reasonable)
+
+
+One example of breaking Pola would be to require specific syntax which makes no sense:
+"Note to C++ programmers: do not place a semicolon after the closing brace."

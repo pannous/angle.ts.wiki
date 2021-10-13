@@ -24,14 +24,30 @@ Is a block with one element identical to the element itself?
 {a} == a ?
 Is `{a} (b)` a list with elements {a} and b or is it b [applied](evaluation) to {a} `{a}(b)` ?
 
+### grouping
+while the precedence of ',' and '; is clear:
+`1,2;3,4 == ((1,2);(3,4))
+the precedence of ',' and ' ' less is clear:
+`1 2 3 , 4 5 6` and
+`1,2,3  4,5,6` 
+both seam like reasonably natural groupings.
+
+For colons the situation is dire as well:
+`a b c:d` versus
+`to skin a cat: do something` 
+[[significant-white]] space to the rescue!
+
 ### burden of calls withoug parens 
 `square 3` yields a certain [[beauty]]
 However when mixing function calls and operators, things can get ambiguous quickly:
 `square 3 * 3 ` can be read as `square (3 * 3)` or `(square 3) * 3`   
 `square 3 + square 3` can be read as `square (3 + square 3)` or `(square 3) + square 3`
 
-### resolution: braces
-One way to resolve ambiguities us by inserting braces
+Operators [bind](precedence) more tightly than functions.
+Only the last case where functions are inter-mixed needs special attention:
+
+### resolution: braces via IDE
+One way to resolve ambiguities is by making the IDE suggest and insert braces
 ```
 square 3 + 4 times 3
 square(3 + (4 times 3))

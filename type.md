@@ -7,10 +7,16 @@ A node has a [[type]], which is itself a node.
 
 Types in angle can be added to [[variable]]s  with these [[syntax]]es:
 ```
-integer i=7 // c style
-i:integer=7 // Swift style
-i::integer=7 // Julia style
+i is 7 as integer
+i as integer is 7 
+integer i=7
+i:integer=7
 ```
+The `as` keyword eventually adds a cast to the guaranteed type.
+
+The `as` keyword also denotes [[return]] types of functions, which is no coincidence:
+philosophically [[charged]] variables are just [[closure]]s without parameters.
+
 [[argument]]s have an additional syntax in which the type and the variable name conincides 
 
 ```
@@ -27,6 +33,12 @@ Otherwise adding types is encouraged, though never obligatory:
 ```
 fib int i = if i<2 : 0 else fib(i - 1) + fib i - 2
 ```
+
+# Custom types
+    type Human = {
+      name: string;
+      age: number;
+    }
 
 ## Optional types and optional values
 
@@ -120,6 +132,30 @@ that can be user defined:
 ```
 class person{name, email?, address{street,city?}}
 ```
+
+# Algebraic datatypes
+
+While classes are product types, enums and unions are classical sum types. This concept is extended in languages like [[rust]]:
+
+type WebData
+        = NoRequest
+        | Loading
+        | Failure HttpError
+        | Success MyData
+        
+Which allows for great safe pattern matching     
+
+Advanced algebraic types would be
+* Finite limits: a generalisation of finite products (i.e. the ADT product type), where we additionally require intersection types.
+* Finite colimits: generalisation of finite sums (i.e. the ADT union type), where we additionally require quotient types 
+
+Functions are exponential types
+
+ (A^B)^C = A^(B*C):
+   (f) => (b, c) => f(c)(b)
+   (f) => c => b => f(b, c)
+
+Obviously not part of the MVP angle implementation
 
 # Records and equality
 

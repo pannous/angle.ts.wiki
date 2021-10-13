@@ -6,12 +6,9 @@ Angle shamelessly has many situations with significant white-space:
 * `a{x} ≠ a {x} == [a x]`  // sure?
 * `f() ≠ f () == [f ø]`  // function invocation f() vs empty list () // sure?
 * friends=[bob tom]; 1.friend is bob // dot followed by symbol is index, otherwise number+dot is number 1.0 !
-* # indicates comments IFF '#' is followed by space:
-* # items = items.count
-* "abc"#3 = 'c'
-* `a.b ≠ a. b` property versus fullstop statement separator
-* `a: b c == a:(b c)`
-* `a:b c == (a:b),c`
+* "abc"#3 = 'c' # yet with whitespace, '#' indicates comments
+* `a b c:d` versus `to skin a cat: do something` 
+* `a.b ≠ a. b` property versus statement separator
 
 Many [[border-case]]s might be ill defined:
 * `(a b):c == a b : c ≠ a b:c == a (b:c)`

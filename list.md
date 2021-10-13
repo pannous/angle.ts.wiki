@@ -2,12 +2,20 @@
 `{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements.
 
 The fundamental data type of lisp is a list,   
-The fundamental data type of wasp is a [[node]].
+The fundamental data type of wasp is a [[node]]:
+
 A node can express different forms of [[data]], it contains a list of other nodes, which might be [[key]]-[[value]]-[[pair]]s, naturally forming [[map]]s which can be evaluated as [[block]]s.
 
-lists can have different enclosures '()' '[]' '{}' and grouping symbols ',' ';' '\n' '\t' ' ' '|'.
-These different enclosures have slightly different semantics, however:
-Without special context, all combinations of enclosures and groupings are identical denotations for lists:
+lists can have different grouping symbols:  
+separators ',' ';' '\n' '\t' ' ' '|' and  
+enclosures '()' '[]' '{}'.
+
+These different enclosures have slightly different semantics:  
+* () [[group]]s are used for [[tuples]]
+* {} [[object]]s are used for [[blocks]]
+* [] [[pattern]]s are used for [[matching]] and [[indexing]]
+
+However, Without special context, all combinations of enclosures and groupings are identical denotations for lists:
 ```
 a={1 2 3}
 b=[x,y,z]
@@ -29,6 +37,22 @@ Lists with different enclosures and groupings can be nested to form
 higher order [[array]]s, [[map]]s, [matrices](matrix), [[tensor]]s etc:
 `m=(1 2; 3 4)`
 
+# custom enclosures
+Utf has a variety of enclosures, angle supports them out of the box. 
+```
+() ﴾ ﴿ ﹙﹚（ ） ⁽ ⁾  ⸨ ⸩
+{} ﹛﹜｛｝    ﹝﹞〔〕〘〙  
+[] 〚〛〖〗【】『』「」｢｣ ⁅⁆
+«» 《》〈〉〈〉
+︷ ︵ ﹁ ﹃ ︹ ︻ ︽
+︸ ︶ ﹂ ﹄ ︺ ︼ ︾
+```
+By default these act just like common [[group]]s however custom circumflex operator overloading is planned.
+
+also: ‖…‖ norm, floor and ceiling operators 
+
+# mathematical vectors
+
 within curly braces `{}` all groupings act as column forming!
 otherwise ' ' and ',' act as row forming, whilst ';' and '\n' act as column forming!
 
@@ -45,9 +69,10 @@ square 1 2 3 == 1 4 9
 
 lists have outer operators, inner operators and element wise operators:
 ```
-x=(1 2)
+x={1 2}
 x x = (1 2; 1 2) // outer concatenation
 x + x = (1 2 1 2)  // list concatenation
+x .+ x = (2 4)  // element wise addition
 x \+ x = (2 4)  // inner addition
 x /+ x = (2 3; 3 4) // outer addition
 ```
@@ -56,7 +81,7 @@ x /+ x = (2 3; 3 4) // outer addition
 
 The following is typical data with implicit lists in [[wasp]]:
 ```
-a=1,2,3
+v=1,2,3
 m=(1 2 3, 4 5 6)
 t=(1 2, 3 4; 5 6, 7 8)
 ```
@@ -75,3 +100,20 @@ square(1,2,3)==1 4 9
 
 Todo: maybe add compiler warning for [] lists:  
 "patterns [] have special semantics in wasp and should be avoided as lists. Use () for lists instead"
+
+# Tuples 
+A tuple is a [[list]] with fixed length and fixed size.
+A named tuple is a map with fixed keys, length and size.
+
+Because of these properties addition of tuples is element wise:
+( 1 2 3 ) + ( 4 5 6 ) == (5 7 9)
+
+This is an important distinction to object lists where 
+{1 2 3 } + { 4 5 6 } == {1 2 3 4 5 6 } 
+
+Unlike in some other languages, tuples in angle can be both mutable and immutable (constant final).
+
+To be safe angle has explicit element wise operations .+ etc
+
+Todo: can the ++ operator be overloaded for tuple concatenation ? Conflicts with element wise increase
+
