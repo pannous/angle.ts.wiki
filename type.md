@@ -146,8 +146,14 @@ type WebData
 Which allows for great safe pattern matching     
 
 Advanced algebraic types would be
-*Finite limits: a generalisation of finite products (i.e. the ADT product type), where we additionally require intersection types.
+* Finite limits: a generalisation of finite products (i.e. the ADT product type), where we additionally require intersection types.
 * Finite colimits: generalisation of finite sums (i.e. the ADT union type), where we additionally require quotient types 
+
+Functions are exponential types
+
+ (A^B)^C = A^(B*C):
+   (f) => (b, c) => f(c)(b)
+   (f) => c => b => f(b, c)
 
 Obviously not part of the MVP angle implementation
 
