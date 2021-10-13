@@ -75,3 +75,19 @@ square(1,2,3)==1 4 9
 
 Todo: maybe add compiler warning for [] lists:  
 "patterns [] have special semantics in wasp and should be avoided as lists. Use () for lists instead"
+
+# Tuples 
+A tuple is a [[list]] with fixed length and fixed size.
+A named tuple is a map with fixed keys, length and size.
+
+Because of these properties addition of tuples is element wise:
+( 1 2 3 ) + ( 4 5 6 ) == (5 7 9)
+
+This is an important distinction to object lists where 
+{1 2 3 } + { 4 5 6 } == {1 2 3 4 5 6 } 
+
+Unlike in some other languages, tuples in angle can be both mutable and immutable (constant final).
+
+To be safe angle has explicit element wise operations .+ etc
+
+
