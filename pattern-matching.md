@@ -25,3 +25,13 @@ The power of pattern matching grows clearer as more complex data and rules are i
       | [outer, [middle, [inner]]] => outer ++ middle ++ inner ++ "!"
       | _ => "never mind"
     }
+    
+    
+Scala example:
+
+   myList match {
+     case Nil => 0
+     case first :: Nil => first * 3
+     case first :: second :: Nil => first - second
+     case first :: second :: rest => first * second + sum(rest)
+   }
