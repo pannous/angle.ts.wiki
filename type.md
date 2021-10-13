@@ -133,6 +133,24 @@ that can be user defined:
 class person{name, email?, address{street,city?}}
 ```
 
+# Algebraic datatypes
+
+While classes are product types, enums and unions are classical sum types. This concept is extended in languages like [[rust]]:
+
+type WebData
+        = NoRequest
+        | Loading
+        | Failure HttpError
+        | Success MyData
+        
+Which allows for great safe pattern matching     
+
+Advanced algebraic types would be
+*Finite limits: a generalisation of finite products (i.e. the ADT product type), where we additionally require intersection types.
+* Finite colimits: generalisation of finite sums (i.e. the ADT union type), where we additionally require quotient types 
+
+Obviously not part of the MVP angle implementation
+
 # Records and equality
 
 By default all [[data]] and all classes in Angle that dont define their own [[equality]] [[method]] are records:
