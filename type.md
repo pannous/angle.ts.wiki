@@ -119,9 +119,10 @@ all aligning to 64 bits in the form of [[smart pointer]]s:
 Adding children to primitive types is allowed yet usually discouraged.
 Since mostly primitive are held by [[reference]]s (in [[variable]] [[pair]]s), this is a non-issue as
 properties can be added to references freely:
+```
 x=4
 x.even=true // meta information
-
+```  
 This will internally be represented as (psydocode:)
 
 ```
