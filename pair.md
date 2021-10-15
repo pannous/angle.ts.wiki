@@ -1,7 +1,15 @@
 [[key]]-[[value]] pairs are a fundamental building block of the angle language:
 `hello:world` is an [[object]] with name hello and value world (both unspecified symbols)
 
-builtin [[data]] and [[block]]s are maps of key pairs.
+builtin [[data]] and [[block]]s are [[map]]s of key pairs.
+
+In fact any map is just a [[list] of pairs and
+any list of pairs is a [[map]].
+
+Since it is the fundamental building block of wasp there is no special node [[type]] 'map'
+
+[[group]]s of pairs are named [[tuple]]s :
+`(a:1 b:2 c:3)`
 
 ⚠️ `a:b != (a b)`  
 There is a fundamental difference between key-pairs and true pairs = 2-[[tuple]]s!  
