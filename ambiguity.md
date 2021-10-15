@@ -1,5 +1,5 @@
 ### [[significant whitespace]]
-Not directly an ambiguity but something to be aware of;
+Not directly an ambiguity but something to be aware of:  
 ⚠️ Angle has a few situations where a white space changes the semantics
 
 ### resolution: interactive
