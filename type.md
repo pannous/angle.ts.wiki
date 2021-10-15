@@ -77,6 +77,8 @@ int boom (){ -1 } // declares test.Foo.boom
 
 IDE support to display the current context is desirable
 
+By the way an [[alias]] for class is type, and for namespace is [[context]]
+
 ## internal and user types
 
 Angle and wasp have internal types which should mostly be isolated from users,  
