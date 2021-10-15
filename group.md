@@ -5,5 +5,5 @@ a;b;c
 (1,2,3)
 ```
 
-Groups are [[immutable]] by default and identical to [[tuple]]s of other languages or named tuples if the nodes are pairs:
+Groups are [[immutable]] by default and identical to [[tuple]]s of other languages or named tuples if the nodes are [[pair]]s:
 `(a:1 b:2 c:3)`
