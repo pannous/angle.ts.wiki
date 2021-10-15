@@ -56,7 +56,7 @@ Unicode data is ~1 MB. It's needed to implement all the unicode-aware string fun
 
 We may get away with some smart workarounds that cover 99.99 % of the use cases
 
-## templates
+## templates interpolation
 template string are those which contain dynamic content which can be evaluated ad hoc or later:
 ```
 "Hello $friend"
