@@ -1,5 +1,9 @@
 # open [[questions]]
 
+Node::
+int capacity = 30;// TODO !!! lol lists>100 elements;)
+int maxNodes = 800;// TODO !!!
+
 # [[AMBIGUITY]]
 
 ## merge todo with questions?
