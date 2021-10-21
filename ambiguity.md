@@ -25,12 +25,28 @@ Is a block with one element identical to the element itself?
 Is `{a} (b)` a list with elements {a} and b or is it b [applied](evaluation) to {a} `{a}(b)` ?
 
 ### grouping
+
 while the precedence of ',' and '; is clear:
 `1,2;3,4 == ((1,2);(3,4))
 the precedence of ',' and ' ' less is clear:
 `1 2 3 , 4 5 6` and
-`1,2,3  4,5,6` 
+`1,2,3 4,5,6`
 both seam like reasonably natural groupings.
+
+Problematic is the [[ambiguity]] in mixing 'and', comma and other operators
+
+```
+x, y == a, b 
+x, (y == a) , b   
+```
+
+The last reading is sometimes the desired one, e.g. in argument lists
+
+x, y as point == x, (y as point) or x, y as point == (x, y) as point == point(x,y)
+
+```
+
+[[Todo]]! What to do?
 
 For colons the situation is dire as well:
 `a b c:d` versus

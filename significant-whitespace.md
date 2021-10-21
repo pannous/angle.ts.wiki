@@ -7,14 +7,28 @@ Angle shamelessly has many situations with significant white-space:
 * `f() ≠ f () == [f ø]`  // function invocation f() vs empty list () // sure?
 * friends=[bob tom]; 1.friend is bob // dot followed by symbol is index, otherwise number+dot is number 1.0 !
 * "abc"#3 = 'c' # yet with whitespace, '#' indicates comments
-* `a b c:d` versus `to skin a cat: do something` 
+* `a b c:d` versus `to skin a cat: do something`
 * `a.b ≠ a. b` property versus statement separator
 
 Many [[border-case]]s might be ill defined:
+
 * `(a b):c == a b : c ≠ a b:c == a (b:c)`
 * `while a < b : c ≠ while a < b:c == while a < (b:c)`
 * `a{x} b{x} ≠ a{x}b{x}` (  meta field b belongs to [[property]] a, example: age{value}set{value=it} )
   todo: what did I mean in the last example? getters and setters? age{get{} set{}}??
+
+Problematic is the [[ambiguity]] in mixing 'and', comma and other operators
+
+```
+x, y == a, b 
+x, (y == a) , b   
+```
+
+The last reading is sometimes the desired one, e.g. in argument lists
+
+x, y as point == x, (y as point) or x, y as point == (x, y) as point == point(x,y)
+
+```
 
 Since these are border cases there is a compiler pragma/directive/flag to switch to each desired behavior on demand  
 e.g. when parsing lisp, sexp, mark, csv or kdl [[data]]; each such mode is also activated by file extension.
