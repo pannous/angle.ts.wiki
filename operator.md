@@ -15,7 +15,7 @@ The first cases can be handled via [[reference]]s
 UTF symbols and their english aliases are almost completely identical when parsing and evaluating 1 + 2 == 1 plus 2 == 1
 add 2
 
-List of operators and their variants (see aliases.wasp):
+goals List of operators and their variants (see aliases.wasp):
 
 ```
 * and && ⋀ ∧
