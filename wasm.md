@@ -27,3 +27,5 @@ Node16|Chrome|Safari |WebKit|Firefox |Feature
 typeReflection ✖️ funcReferences ✖️
 
 Most importantly [[multi-value]] is supported on all platforms
+
+Apple is intentionally limiting the mobile web to force your hand to create an app.
