@@ -5,13 +5,23 @@ The main purpose of this language is to make programming accessible to many more
 As of 2020 there is an alpha implementation in ruby and python [•](https://github.com/pannous/angle),  
 as well as a clean-room implementation compiling angle to [[wasm]] via [Wasp](https://github.com/pannous/wasp/).
 
-The motivation for [[wasp]], the universal underlying data and code format, is that webassembly offers a unique point in time when all the mistakes and clutter of the past can be forgotten and all the best ideas of the last decades can be implemented in a clean way, plus new [innovative ideas](inventions) can be added.
+The motivation for [[wasp]], the universal underlying data and code format, is that webassembly offers a unique point in
+time when all the mistakes and clutter of the past can be forgotten and all the best ideas of the last decades can be
+implemented in a clean way, plus new [innovative ideas](inventions) can be added.
 
 Check out the pages on the left, especially [[syntax]], [[features]]!
 
-The guiding [[philosophy]] in angle is to have forgiving interfaces yet [strict](math) implementations, and to make [[sigil]]s** completely optional (via english [[keyword]]s and indentation based [[block]]s).
+The guiding [[philosophy]] in angle is to have forgiving interfaces yet [strict](math) implementations, and to
+make [[sigil]]s** completely optional (via english [[keyword]]s and indentation based [[block]]s).
 
 Wiki [[Home]]
 
-
 ** sigils are those ugly often unspeakable special chars (!@#$%^&*[}...) of other languages
+
+# Predecessors
+
+## [[Applescript]]
+
+Applescript was a great invention, maybe a bit too much ahead of its time.
+
+Angle aims towards programming via voice while staying mathematically sound.
