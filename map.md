@@ -1,5 +1,7 @@
-The fundamental data type in Angle is tree of nodes represented as nested map of maps.  
-Just like how in lisp everything is a list, in angle everything is a map.  
+# map = “[[data]]”
+
+The fundamental data type in [[Wasp]] is a tree of [[node]]s, represented as nested map of maps.  
+Just like how in lisp everything is a list, in [[angle]] everything is a map.  
 Or internally: a [[node]] with parent, children and values.
 
 `Peter{address="Home 1"}`
@@ -19,11 +21,15 @@ Node{
   }
 }
 ```
-null values are omitted 
+
+[[null]] values are omitted
+
+## map functor
 
 The map [[functor]] of other programing languages is not necessary because it is a first class citizen:
 
 All functions are automatically [[broadcasting]] on [[list]]s and [[pair]] values:
+
 ```
 square number=number*number
 square [1 2 3] == [1 4 9]
@@ -39,4 +45,7 @@ Even though the map functor is part of angle, in 99% situations it should be sup
 similarly, applying a map is one of the most fundamental operations.   
 The rust `match element map` functor will be supported but may still be too verbose if used very often.  
 There is possibly [[ambiguity]] with adopting math notation though `f={a:1 b:2}   f(a) == 1`. This MAY be resolved by reading f(a=2) and f(a) very differently, because in the current scheme `f(a=2) == {a:2 b:3}` or worse f(a=2)==3, because the last expression of the block is returned [[todo]].
- 
+
+# tree
+
+A tree in wasp is just a nested [[map]]. The [[node]]s may be [[key]]s or [[data]].

@@ -176,3 +176,25 @@ to kill a dog{ tell it: "WUF!"}
 ```
 
 The register for functions including their [[properties]] exists separately in memory.
+
+## Internal [[value]] kind
+
+The internal value [[type]] known as node “kind” corresponds losely with the node “type” which is a pointer to another
+node.  
+Example pseudocode:
+
+```
+node{
+    value.longy=1
+    kind=longs,
+    type=Bool
+}
+node{
+    value.longy=1
+    kind=longs,
+    type=Integer
+}
+```
+
+Hereby [[enum]]s and other complex data with the same primitive value can still be differentiated unless the emitted
+wasm is optimized.

@@ -8,7 +8,7 @@ enum Type {
 	objects, // {…} block data with children closures
 	groups, // (…) meta params parameter attributes lists
 	patterns, // […] selectors matches, annotations! [public export extern] function mul(x,y){x*y}
-	keyNode, // key with value
+	key, // key with value
 	reference, // variable identifier name x
 	symbol, // one / plus / Jesus
 	operators, // or just symbol?

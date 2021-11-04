@@ -65,6 +65,16 @@ fn value_in_cents(coin: Coin) -> u8 {
 }
 ```
 
+```angle
+to get value of coin in cents:
+    match coin {
+        Penny : 1
+        Nickel : 5
+        Dime : 10
+        Quarter : 25
+    }
+```
+
 Other pattern matching implementations:
 [C#](https://www.thomasclaudiushuber.com/2021/02/25/c-9-0-pattern-matching-in-switch-expressions/)
 [ugly java](https://docs.oracle.com/en/java/javase/17/language/pattern-matching-switch-expressions-and-statements.html)

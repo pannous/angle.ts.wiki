@@ -1,16 +1,24 @@
-# ❓ open questions? 
-## [[todo]]
-merge [[todo]] with questions?
-### matching by type name
-does matching by type name lead to undesired behavior?
-Ambiguity is ok unless it is detected early and resolvable.
+# ❓ open questions?
 
+## [[todo]]
+
+merge [[todo]] with questions?
+
+### matching by type name
+
+does matching by type name lead to undesired behavior? Ambiguity is ok unless it is detected early and resolvable.
+
+### representations
+
+a{x:1} == a:{x:1} solved: last one is key ++ a{x}{y} == a({x} {y})  vs a(x y)
 
 consider
+
 ```
 get first character in string
 get first 'a' in string 
 ```
+
 both have different signatures and semantics the first returns a character the second returns a position of a character
 
 is this conceptually fixable?
