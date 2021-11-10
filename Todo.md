@@ -67,3 +67,7 @@ potence / logical and / logical not
 ø + 1 == +1 == 1
 /7 = 1/7
 ```
+
+# danger
+
+Node& Node::fun(){return *this;} // danger can't turn a stack Node into heap Node reference!!
