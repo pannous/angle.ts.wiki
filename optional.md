@@ -60,3 +60,5 @@ Just like in swift [[optional]]s can be unwrapped with tailing `!` which throws 
 
 Note that `no result` is [[true]] both for missing and erroneous objects, which might be sufficient for most control flow, otherwise one can distinguish  with `result == 0` == `result null` `result missing` `result empty` and  `result failed`
 
+See [[monad]] for abstract extension and [[pipe]] for simple syntax.
+

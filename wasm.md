@@ -51,17 +51,6 @@ https://github.com/WebAssembly/interface-types/blob/main/proposals/interface-typ
 
 typeReflection ✖️ funcReferences ✖️
 
-`wat2wasm --enable-all` additionally has these futuristic features:
+Most importantly [[multi-value]] is supported on all platforms
 
-```
---enable-annotations                     Enable Custom annotation syntax (@js unsigned) not compiled
---enable-gc                              Enable Garbage collection
-shared memory:  (memory $mem 1 1 shared)
-```
-
-`
-
-Wasm structure types
-`
-(type $point (struct (field $x f64) (field $y f64) (field $z f64)))
-`
+Apple is intentionally limiting the mobile web to force your hand to create an app.

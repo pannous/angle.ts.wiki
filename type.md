@@ -65,6 +65,20 @@ Here email has inferred type Email but optional values:
 It can be [[absent]] or [[missing]] or [[empty]], which is internally expressed by different kinds of typed [[null]]:  
 A [[missing]] person can never be handed to a function which expects numbers.
 
+### type declarations
+Similar to c# 10 namespaces, per file classes can be declared as declarations to get rid of unnecessary indentation:
+```
+namespace test; //applies to the whole file
+class Foo; //applies to the whole file
+int bar (){ 42 }
+...
+int boom (){ -1 } // declares test.Foo.boom
+```
+
+IDE support to display the current context is desirable
+
+By the way an [[alias]] for class is type, and for namespace is [[context]]
+
 ## internal and user types
 
 Angle and wasp have internal types which should mostly be isolated from users,  
@@ -105,9 +119,10 @@ all aligning to 64 bits in the form of [[smart pointer]]s:
 Adding children to primitive types is allowed yet usually discouraged.
 Since mostly primitive are held by [[reference]]s (in [[variable]] [[pair]]s), this is a non-issue as
 properties can be added to references freely:
+```
 x=4
 x.even=true // meta information
-
+```  
 This will internally be represented as (psydocode:)
 
 ```
