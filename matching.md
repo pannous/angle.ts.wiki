@@ -74,6 +74,9 @@ to get value of coin in cents:
         Quarter : 25
     }
 ```
+For such simple pattern matching, [[switch]] is identical to match.
+Use match to evaluate and match more complex expressions:
+
 
 Other pattern matching implementations:
 [C#](https://www.thomasclaudiushuber.com/2021/02/25/c-9-0-pattern-matching-in-switch-expressions/)

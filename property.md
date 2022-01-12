@@ -1,4 +1,5 @@
-A property is a field with get and set methods.
+A property is a [[field]] with get and set methods.
+
 Because functions in angle can be invoked without parenthesis, 
 properties, fields and functions are opaque to the developer, allowing for refactoring and ABI changes without breaking compatibility. Getter functions do not need a special keyword:
 ```

@@ -198,3 +198,15 @@ node{
 
 Hereby [[enum]]s and other complex data with the same primitive value can still be differentiated unless the emitted
 wasm is optimized.
+
+### Typed [[list]]s / arrays
+Internal representation 
+Typed arrays have Node kind `Type::arrays` and any Node type.
+
+### Todo `in` and as operators for typing
+```
+person{
+    age in years
+    name as string
+}
+```

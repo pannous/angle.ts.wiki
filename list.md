@@ -49,7 +49,7 @@ Utf has a variety of enclosures, angle supports them out of the box.
 ```
 By default these act just like common [[group]]s however custom circumflex operator overloading is planned.
 
-also: ‖…‖ norm, floor and ceiling operators 
+also see ‖…‖ norm, floor and ceiling operators 
 
 # mathematical vectors
 
@@ -90,7 +90,9 @@ Because space, comma, semicolon and Newline have decreasing [[binding]], they ca
 The fundamental data type of lisp is a list,  
 The fundamental data type of wasp is a [[node]]  
 which contains a list of other nodes, a [[value]] and or a 'next' node which might form  [[key]]-[[value]]-[[pair]]s, naturally forming [[map]]s which can be evaluated as [[block]]s:
-```{a b:c d{e f g}}```
+```
+{a b:c d{e f g}}
+```
 
 When space, comma, semicolon or newline are used purely unmixed, their usage is equivalent, all forming the same list:`1 2 3 == 1,2,3 == 1;2;3`
 In context however their semantics vary (as seen above in case of the tensor, or ubiquitously in programming code blocks). Comma and space bind more closely than assignment so that a=1,2,3 can be written without braces.
@@ -117,3 +119,73 @@ To be safe angle has explicit element wise operations .+ etc
 
 Todo: can the ++ operator be overloaded for tuple concatenation ? Conflicts with element wise increase
 
+# Arrays and Vectors
+Arrays are lists of fixed type and possibly predefined length.
+Vectors are (numerical) lists of fixed length and fixed type.
+
+```
+x:int[10]
+y:char[20]
+z:person[]
+```
+
+Note that in angle, [[char]] is shorthand for utf-8 character ( [[codepoint]] )
+
+Internal note: Angle arrays are allocated in wasm linear memory, thus on 'heap' so to speak.
+
+Todo: python style array or hash initialization:
+a=[] b={}
+
+# Typed lists
+Lists of objects are denoted by semantic plural 's':
+```
+person{
+    numbers
+    addresses
+}
+```
+means class person has an array of type number and and array of type address as [[field]]
+
+equivalent syntax:
+```
+numbers x  // angle style
+number[] x  // c style
+x : [number]  // Swift style
+x = number[]
+x is list of number
+x is list of numbers
+```
+
+[[danger]] : 
+`numbers x,y,z` means x,y,z are each of type number (not each a list)!
+
+### Internal representation
+Typed arrays have Node kind `Type::arrays` and any Node [[type]].
+
+Untyped arrays and typed vectors are represented via Node kind:
+```
+enum Type {
+    // each class can be made into a typed list / vector int => int[] :
+    classe, // as Java class,  primitive int vs Node(kind==int) == boxed Int.
+    vectors, // any[] vs Node[]  list of type class!  e.g.  numbers xs => xs.type=number(type=vectors)
+    arrays, // Node[] vs any[]  untyped array of Nodes. Unlike vector the node is NOT a class!
+}
+```
+
+
+# List initialization
+As angle is both a high level and low level programming language, it allows abstract arrays and construction of memory bound arrays:
+```
+person{
+    numbers
+    addresses
+    id:int[8]
+}
+```
+
+Speakable syntax for list initialization:
+```
+    id of 8 numbers
+    id is 8 numbers
+    id as 8 numbers
+```

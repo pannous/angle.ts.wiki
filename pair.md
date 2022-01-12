@@ -1,4 +1,4 @@
-[[key]]-[[value]] pairs are a fundamental building block of the angle language:
+[[key]] -[[value]] pairs are a fundamental building block of the angle language:
 `hello:world` is an [[object]] with name hello and value world (both unspecified symbols)
 
 builtin [[data]] and [[block]]s are maps of key pairs.
@@ -7,15 +7,12 @@ builtin [[data]] and [[block]]s are maps of key pairs.
 There is a fundamental difference between key-pairs and true pairs = 2-[[tuple]]s!  
 In key-pairs the key is always a symbol, in true pairs it can be any object.
 
-In the [[node]] representation, the key is just the name string of the key node, unless the key also has children, in
-which case the the child is the key. This is useful for complex [[matching]] :
-
+In the [[node]] representation, the key is just the name string of the key node, unless the key also has children, in which case the the child is the key. This is useful for complex [[matching]] :
 ```
 switch x:
  x > 1 : 
 
 ```
-
 ⚠️ `a:{x:1} != a{x:1}` keyNodes are different to nodes with values
 
 Todo: we need a better name for 'key': holder vessel couple slot duo twain duplet construct piece record--
