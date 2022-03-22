@@ -1,3 +1,3 @@
 # length
 
-length, size and count are synonymous
+length, size and count are synonymous alias
