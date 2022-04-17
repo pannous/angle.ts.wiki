@@ -76,6 +76,20 @@ the following abbreviations only exist in the concrete formats:
 (expected <intertype>? (error <intertype>)?) ≡ (variant (case "ok" <intertype>?) (case "error" <intertype>?))
 ```
 
+
+# .wit file format
+
+The intention of the [wit format](https://github.com/bytecodealliance/wit-bindgen/blob/main/WIT.md) is that it maps down to interface types, so the goal of name resolution is to effectively create the type section of a wasm module using interface types. Definitions of named types such as record foo { ... } are intended to map roughly to declarations in the type section of new types.
+
+```
+record person {
+  name: string,
+  age: u32,
+}
+hello: function(who: person) -> string
+```
+
+
 # interface type adapter module with adapter functions
 
 ```
@@ -216,3 +230,4 @@ import {foo} from "./myModule.wasm";
 ```
 
 [wasm-check](https://awesomeopensource.com/project/MaxGraey/wasm-check) code
+
