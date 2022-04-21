@@ -48,6 +48,27 @@ class contact {
 
 Again we have the concept of [[matching]] by type name: The field email is inferred to have type Email
 
+Usually if fields of the same type occur more than once there are natural distinguishing aspects:
+
+```
+class full name{
+    first name
+    last name
+}
+```
+
+However in some situations one may chose to disconnect the variable name from its [[type]]:
+
+```
+class foo{
+    bar name
+    buz name
+    box name
+}
+```
+
+Todo: In case of future multi-word class names without hyphones: How to avoid undesired matching of class names from different contexts.
+
 ## switch pattern matching
 
 To match a [[list]] of items against criteria, we could adopt the beautiful [[Rust]] syntax:
