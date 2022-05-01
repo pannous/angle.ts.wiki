@@ -24,6 +24,8 @@ however this might lead to conflicts, eg in list extensions:
 `(x)+y=(x y) ≠ x+y`  
 resolvable by the parser?
 
+Different [[list]] separators have different bindings: While 1,2,3 binds as one expression, 1;2;3 yields the last element as return value.
+
 ### grouping vs application
 Consider `a b` `(a) (b)` `{a} (b)` and `{a}(b)`.  
 Are they the same? A group with one element is identical to the element itself:  
