@@ -17,6 +17,17 @@ Oddly this ugliness is often mixed with modern expressiveness;
 ```for i in 0 to 10 {}```
 
 
+```
+Product {
+               id: 1,
+               name: "Apple".to_string(),
+               price: 3.65,
+}
+```  
+
+The beauty is disrupted by the ugly "to_string()"
+
+
 Implicit return switch case without breaks:
 ```rust
 fn value_in_cents(coin: Coin) -> u8 {
