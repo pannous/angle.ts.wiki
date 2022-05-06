@@ -11,11 +11,11 @@ Most importantly [[multi-value]] is supported on all platforms
 
 Node16|Chrome|Safari |WebKit|Firefox |Feature
 ------|------|-------|------|--------|---------
+✔️     |✔️     |✔️         |✔️         |✔️     |[multiValue](multi-value)
 ✔️     |✔️     |✔️         |✔️         |✔️     |bigInt
 ✔️     |✔️     |✔️         |❌      |✔️     |bulkMemory
 ❌     |✔️  |❌      |❌      |❌  |exceptions
 ?     |❌  |❌      |❌      |❌  |memory64
-✔️     |✔️     |✔️         |✔️         |✔️     |[multiValue](multi-value)
 ✔️     |✔️     |✔️         |✔️         |✔️     |mutableGlobals
 ✔️[1]     |✔️     |✔️         |❌      |✔️     |referenceTypes (externref)
 ✔️     |✔️     |✔️         |❌      |✔️     |saturatedFloatToInt

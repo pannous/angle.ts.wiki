@@ -219,9 +219,14 @@ Internal representation
 Typed arrays have Node kind `Type::arrays` and any Node type.
 
 ### Todo `in` and as operators for typing
+
 ```
 person{
     age in years
     name as string
 }
 ```
+
+### Representation
+
+In object space types are just references to [[Node]] of internal Type (NodeTypes.h) classe.

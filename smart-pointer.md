@@ -1,6 +1,9 @@
-# [[multi-value]] allows riddence of [[smart-pointers]]
+# [[multi-value]] allows riddence of [[smart-pointer]]s
 
-[[multi-value]] makes many of the following ideas **obsolete**!
+[[multi-value]] is supported by modern [[wasm]] engines and makes many of the following ideas **obsolete**!
+
+We can still share the headers of [[type]]s :
+0x00000000 undefined / int 0x00000000 undefined
 
 Multi-value shifts the focus of smart-pointers to include a bit (flag) for [[optional]]ity. This might even become a
 compiler only feature, making (type,value) pairs completely straight-forward.
@@ -12,6 +15,12 @@ to Nodes representing Data [[schema]]s Type 0xC0DE… pointers to Nodes represen
 representing Types Type 0xF8… pointers to Functions calculating types(!)
 
 But we are getting ahead of the old story:
+
+# Smart Pointers at interface return
+
+Since wasm 1.0 only has one return type to js, int32, this return type is highly context sensitive: It can mean a
+number, an offset into wasm memory or something else. One might use the highest bit (excluding sign) to indicate whether
+the result is a number or a pointer. If it is a pointer we can use further bits to denote different types of pointers.
 
 # Smart Pointers
 

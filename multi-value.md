@@ -1,5 +1,12 @@
 # [multi-value](https://hacks.mozilla.org/2019/11/multi-value-all-the-wasm/)
 
+# multi-value allows riddence of [[smart-pointer]]s
+
+Multi-value is supported by modern [[wasm]] engines and makes many of the [[smart-pointer]] ideas **obsolete**!
+
+Multi-value shifts the focus of smart-pointers to include a bit (flag) for [[optional]]ity. This might even become a
+compiler only feature, making (type,value) pairs completely straight-forward.
+
 [[Wasm]] multivalue is big for Wasp: we use it for efficiency and simplicity with much benefit.
 
 Fortunately is pretty much universally deployed as part of [[wasm]] runtimes, even if it's only in phase 3 of
@@ -70,3 +77,8 @@ blocks’ optional result value type as a signed LEB128, we get:
 
 They’re all negative, leaving the positive numbers to be interpreted as indices into the “Type” section for multi-value
 blocks! A nice little encoding trick and bit of foresight from the WebAssembly standards folks.
+
+# multi-value from C
+
+If you pass -mmultivalue -Xclang -target-abi -Xclang experimental-mv to clang or emscripten, all by-value struct returns
+will become multivalue returns in WebAssembly, no matter how large the returned struct is.

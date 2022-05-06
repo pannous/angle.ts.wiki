@@ -76,12 +76,21 @@ The only thing I don't like in kdl are
 quotes at the beginning of nodes denote complex identifiers: person "home address":berlin
 This is fine, but the distinguishing syntax role should be: if a quoted node is empty it is a text node
 
-With that rule both formats are nearly compatible and the remaining difference can be put behind a parser directive or flag.
-It is really just a question of whether 'space binds stronger than =' as in wasp or not as in kdl.
+With that rule both formats are nearly compatible and the remaining difference can be put behind a parser directive or
+flag. It is really just a question of whether 'space binds stronger than =' as in wasp or not as in kdl.
 
 ### border cases and ambiguity
+
 See [[significant whitespace]] and [[ambiguity]]  
-Since these are [[border case]]s, there is a compiler pragma/directive/flag to switch to each desired behavior on demand  
+Since these are [[border case]]s, there is a compiler pragma/directive/flag to switch to each desired behavior on
+demand  
 e.g. when parsing lisp, sexp, mark, csv or kdl [[data]]; each such mode is also activated via file extension.
 
-These seemingly different [[data]] formats are really structurally quite similar an create minimal bearing on the parser.
+These seemingly different [[data]] formats are really structurally quite similar an create minimal bearing on the
+parser.
+
+### Similar Data Formats
+
+[[mark]]
+[kdl](https://github.com/kdl-org/kdl) ~ https://sdlang.org/
+[ekon](https://github.com/ekon-org/ekon)
