@@ -2,10 +2,12 @@
 
 null, nil, ø is a [[falsey]] keyword / constant, which can be avoided with [[optional]] [[typing]]
 
+Vulgarly, [[unknown]] is a well defined null,
+whereas [[undefined]] is an ill defined null.
+
 ## Nullable Types
 
-All types can be expressed to be [[optional]], that is their values are allowed to be [[missing]] [[empty]] or in old
-terms: [[null]].
+All types can be expressed to be [[optional]], that is their values are allowed to be [[missing]] [[empty]] or in old terms: [[null]].
 
 ```
 class contact {
@@ -15,8 +17,7 @@ class contact {
 }
 ```
 
-The optionally is really part of the variables (and parameters), but for internal propagation all types have an internal
-flag `nullable`.
+The optionally is really part of the variables (and parameters), but for internal propagation all types have an internal flag `nullable`.
 
 Since this is an ubiquitously used paradigm, it deserves its own [[sigil]]:
 
@@ -29,8 +30,7 @@ class contact {
 ```
 
 It makes the code more readable and behave like [[swift]], [[kotlin]]
-and [dart](https://medium.com/dartlang/why-nullable-types-7dd93c28c87a); avoiding the overly verbose Optional<>, Some<>
-Maybe … syntax of [[rust]] and haskell.
+and [dart](https://medium.com/dartlang/why-nullable-types-7dd93c28c87a); avoiding the overly verbose Optional<>, Some<>, Maybe … syntax of [[rust]] and haskell.
 
 ## Typed Null
 
@@ -54,8 +54,16 @@ Conversely to test if an [[optional]] value `may_be_missing` is empty, check wit
 if may_be_missing empty {}
 if may_be_missing absent {}
 if may_be_missing missing {}
+if may_be_missing unknown {}
+if may_be_missing undefined {}
 if not may_be_missing {} 
 ```
+
+
+!!! there is never any need to check for combinations of these keywords:
+if may_be_missing unknown or may_be_missing undefined {}
+
+Instead, they are either synonymous or strict sub concepts, in any case one keyword always captures all destitute cases.
 
 The [[empty]] keyword really checks missing or empty.
 Todo: It is redundant to the [[truthiness]] check `if not may_be_missing {}`

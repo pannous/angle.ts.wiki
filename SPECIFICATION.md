@@ -1,5 +1,7 @@
 #Angle specification
 
+Many details of the specification are to be found in separate articles like [[data]], [[list]] ...
+
 ## data=code format
 ```angle
 cat{
