@@ -55,17 +55,14 @@ In core Wasm, the optional value type result of a block, loop, or if is encoded 
     etc…
 
 With multi-value Wasm, there are not only zero or one resulting value types, there are also parameter types. Blocks can
-have the same set of types that functions can have. Functions already de-duplicate their types in the “Type” section of
-a Wasm binary and reference them via index. With multi-value, blocks do that now as well. But how does this co-exist
-with non-multi-value block types?
+have the same set of types that functions can have. Functions already de-duplicate their types in the “Type” section of a Wasm binary and reference them via index. With multi-value, blocks do that now as well. But how does this co-exist with non-multi-value block types?
 
 The index is encoded as a signed variable-length integer, using the LEB128 encoding. If we interpret non-multi-value
 blocks’ optional result value type as a signed LEB128, we get:
 
-    -64 (the smallest number that can be encoded as a single byte with signed LEB128) means there is no result
+    -64 means there is no result (the smallest number that can be encoded as a single byte with signed LEB128)
     -1 means there is a single i32 result
     -2 means there is a single i64 result
     etc..
 
-They’re all negative, leaving the positive numbers to be interpreted as indices into the “Type” section for multi-value
-blocks! A nice little encoding trick and bit of foresight from the WebAssembly standards folks.
+They’re all negative, leaving the positive numbers to be interpreted as indices into the “Type” section for multi-value blocks! A nice little encoding trick and bit of foresight from the WebAssembly standards folks.
