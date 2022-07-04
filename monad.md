@@ -11,7 +11,7 @@ In all cases, the '[[pure]]' monad is boring:
 readFileMock := "haha, no real IO"
 ```
 
-In all cases, asking for the value of non-pure monads directly makes little sense:
+In all cases, asking for a _value_ of non-pure monads directly makes little sense:
 ```
 x := anyPromise(); x.value(); // async task may not have finished yet!
 x := [1, 2, 3]; x.value(); // which one??
