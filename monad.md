@@ -2,7 +2,7 @@ Monads are basically **wrappers** with some [algebraic properties](https://en.wi
 
 Examples of monads familiar to most programmers should be Promises, Lists, Optionals and IO.
 
-In all cases, the 'pure' monad is boring:
+In all cases, the '[[pure]]' monad is boring:
 ```
 1 => Promise(1)
 1 => [1]
