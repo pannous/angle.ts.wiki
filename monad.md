@@ -1,20 +1,22 @@
 Monads are basically **wrappers** with some [algebraic properties](https://en.wikipedia.org/wiki/Monad_(functional_programming))
 
-Examples of monads familiar to most programmers should be Promises, Lists, Optionals and IO.
+Examples of monads familiar to most programmers should be Promises, Lists, Optionals, Closures and IO.
 
 In all cases, the '[[pure]]' monad is boring:
 ```
 1 => Promise(1)
 1 => [1]
 1 => Some(1)
+1 => (x => 1)  // whatever you give me, I return 1
 readFileMock := "haha, no real IO"
 ```
 
 In all cases, asking for the value of non-pure monads directly makes little sense:
 ```
-x=anyPromise(); x.value(); // async task may not have finished yet!
-x=[1, 2, 3]; x.value(); // which one??
-x=maybeAnswer(); x.value(); // might be null or error, check first!
+x := anyPromise(); x.value(); // async task may not have finished yet!
+x := [1, 2, 3]; x.value(); // which one??
+x := maybeAnswer(); x.value(); // might be null or error, check first!
+x := y=>z(); x.value() // you need to apply x to something!
 readFile.value; // first give me the file to read then wait for hard drive
 ```
 
