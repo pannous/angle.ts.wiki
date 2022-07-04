@@ -15,7 +15,7 @@ In all cases, asking for the value of non-pure monads directly makes little sens
 x=anyPromise(); x.value(); // async task may not have finished yet!
 x=[1, 2, 3]; x.value(); // which one??
 x=maybeAnswer(); x.value(); // might be null or error, check first!
-readFile.value; // first give me the file to read 
+readFile.value; // first give me the file to read then wait for hard drive
 ```
 
 https://adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html
