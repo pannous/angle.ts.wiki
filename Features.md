@@ -24,8 +24,7 @@ Julia made the beginning with allowing \alpha in the console (repl), now this ap
 The map of unicode names to code points is extensive (adding custom names available) but can be omitted in compiled
 backends: It is mostly sufficient to handle those in the fronend.
 
-The pure ascii representations such as `4\{beta}+1` shall be called **UTF-code**. Our strings contain a bit to denote
-this data type.
+The pure ascii representations such as `4\{beta}+1` shall be called **Unicode-Entity-Format** UEF. Our strings contain a bit to denote this data type.
 
 For (variable) identifiers and operators we even go one step further:
 Special unicode/ascii signs are universally equivalent in almost every respect:
