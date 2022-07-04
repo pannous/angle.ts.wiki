@@ -2,11 +2,7 @@
 
 ## Adaptions
 
-Adaptions and [[guiding principles]] are not new [[inventions]], but cherry-picking the most beautiful, powerful and sane [[features]] of other modern programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java. Those adoptions include 
-### online packages
-`use units` looks up package units in default packages, local packages and online resources like
-http://github.com/angle/units and other sources. Downloading, compilation, installation and caching will happen in the background and usually should not need user intervention.
-The mapping of package names to versions and sources can of course be configured in [[package files]].
+Adaptions and [[guiding principles]] are not new [[inventions]], but cherry-picking the most beautiful, powerful and sane [[features]] of other modern programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java. 
 
 ### Speakablity
 Angle most important [[guiding principles]] are Speakablity and mathematical soundness. Kotlin and ruby are cute languages, but fail at basic mathematical principles such as logical operator precedence/associativity.
@@ -140,3 +136,11 @@ This Megabyte object a' is the same as a except for property x which is y instea
 Difficult to implement and mention, but could bring performance boost in version 3.0
 ### self hosting 
 (secondary goal to not bias language design)
+
+### online packages
+`use units` looks up package units in default packages, local packages and online resources like
+http://github.com/angle/units and other sources. Downloading, compilation, installation and caching will happen in the background and usually should not need user intervention.
+The mapping of package names to versions and sources can of course be configured in [[package files]].
+
+
+
