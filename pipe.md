@@ -14,14 +14,13 @@ It is essentially the same as the dot notation in object oriented languages
 The last notation is slightly ambiguous because of ambiguity between `(2.square).root` and `2.(square.root)` and the difference between dangling [[active]] objects and immediate [[evaluation]] `2.square.root()`.
 
 The big difference to the classical dot '.' operation is that piping is an algebraic operation on the function space. Similar to Sum Types, chained functions are assignable objects
-``
+```
 printSum := sum|print
 printSum 1 2 3  
 # "6"
-``
+```
 
 If the result is a [[multi-value]] or list, naturally it will be passed as list to the next function when applicable or otherwise via [[broadcast]].
-
 
 # Forward and backward “inverse” function chaining:
 
@@ -53,4 +52,6 @@ It doesn't help that there is some ambiguity confusion about natural language an
 
 See [[monad]] for abstract handling of optional types and extensions.
 
-With [[significant whitespace]] one could also use the pipe operator to denote [[lambda]] functions but that is doubtful.
+Todo: Conceptually clarify potential identity, similarities and differences between `dot et pipe . & |` vs and/or/then/after/before function composition.
+
+With [[significant-whitespace]] one could also use the pipe operator to denote [[lambda]] functions but that is doubtful.
