@@ -15,13 +15,21 @@ The first cases can be handled via [[reference]]s
 UTF symbols and their english aliases are almost completely identical when parsing and evaluating 1 + 2 == 1 plus 2 == 1
 add 2
 
-goals List of operators and their variants (see aliases.wasp):
+goals 
+
+Operators follow an alias hierarchy, so a & b will try to invoke `et, and, add` and may even fallback to `plus combine concat`, or let the compiler suggest such fallbacks if the functions are not implemented on the object.
+
+List of operators and their variants (see aliases.wasp):
 
 ```
+* et &
 * and && ⋀ ∧
 * or || ⋁ ∨ 
 * xor ^| ⊻
 * not ! ¬
+* add +
+* plus +
+* minus subtract sub -
 * times mul * × ⋅ multiply
 * div / ÷
 * mod modulo %
@@ -37,18 +45,19 @@ goals List of operators and their variants (see aliases.wasp):
 * reduce … by  -=
 * divide … by  /=
 * to … / … be :=  
+* to-the ^
 * be :=
 * is := or == or instance
 * then pipe |
 * of in @
 * 's with .
-* that / with / filter []
+* that / with / which / filter []
 * index nr 1st 2nd 3rd 4th nth _th #
-* xor nand (NO symbol!) 
-
+* xor ⊻ ^|
+* nand ¬&
 ```
 
-### Caution: ^ in [[Angle]] is potence, xor is ^| ⊻
+### Caution: ^ in [[Angle]] is power “to the”, xor is ^| ⊻
 
 ### Note: bitwise operators & | are also allowed for [[truthyness]] comparisons
 
