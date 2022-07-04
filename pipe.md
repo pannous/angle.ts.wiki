@@ -1,7 +1,8 @@
-The pipe operator chains function calls by passing the last result as argument to the next call:
+The pipe operator chains function calls by passing the last result as argument to the next call, similar to bash:
 
 ```
 2|square|root = root(square(2))
+square 2|root = root(square(2))
 ```
 
 It is essentially the same as the dot notation in object oriented languages
