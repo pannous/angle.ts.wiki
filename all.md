@@ -7,7 +7,7 @@ The `all` keyword is a destructor, splicing a list into its items.
 
 It is usually not needed: 
 
-All functions are automatically broadcasting on lists and pair values:
+All functions are automatically [[broadcasting]] on lists and pair values:
 ```
 square number=number*number
 square [1 2 3] == [1 4 9]

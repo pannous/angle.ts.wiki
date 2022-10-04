@@ -9,8 +9,7 @@ compiler only feature, making (type,value) pairs completely straight-forward.
 
 [[Wasm]] multivalue is big for Wasp: we use it for efficiency and simplicity with much benefit.
 
-Fortunately is pretty much universally deployed as part of [[wasm]] runtimes, even if it's only in phase 3 of
-standardization.
+Fortunately it is pretty much universally deployed as part of [[wasm]] runtimes, even if it's only in phase 3 of standardization.
 
 The following snippets are only valid under the new rules introduced in the multi-value [[Wasm]] proposal:
 
@@ -28,18 +27,18 @@ The following snippets are only valid under the new rules introduced in the mult
 
 Functions can just leave n elements on the stack for n-tuples returns.
 
-# multi-value for typed returns and error propagation
+# multi-value for typed returns and status / error propagation
 
 Functions can and do leave an extra value besides the return value:
-The return type [[smart-pointer]], containing the type of the return value if all goes right, or some indication of
-overflow, missing value or error if things don't go as planned (or if the return type was [[optional]]).
+The return type [[smart-pointer]], containing the type of the return value if all goes right, or some indication of overflow, missing value or error if things don't go as planned (or if the return type was [[optional]]).
 
 # multi-value return [[polymorphism]]
 
 Multi-value is different to return [[polymorphism]], but it can enable it by returning a value and it's type!
-so square(int) returns the tuple (type-int,return-value) and square(float) returns (type-float,return-value). We may
-still add external polymorphism, that is compiling square_int_as_int and square_float_as_float as two separate wasm
+so square(int) returns the tuple (return-value, type-int) and square(float) returns (return-value, type-float). We may still add external polymorphism, that is compiling square__int_as_int and square__float_as_float as two separate wasm
 functions. Having the option to combine them is helpful.
+
+While the compiler could keep track of the matching types and erase them on emission, the type return is necessary in functions surfacing other components, especially 'main'. It could also be added as a custom meta section in wasm, or as part of function naming conventions like in c￼++. However since we already have a status channel for optionals and errors we can use the 32 bits of this return status to include the type at all times.
 
 # multi-value for riddence of [[smart-pointer]]s
 

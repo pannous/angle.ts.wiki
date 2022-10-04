@@ -37,18 +37,4 @@ class contact {
 
 Again we have the concept of [[matching]] by type name: The field email is inferred to have type Email.
 
-[[map]]s
-
-[[null]] [[optional]] [[typing]]
-
-[[polymorphism]]
-
-[[inventions]]
-
-[[features]]
-
-[[choices]]
-
-[[questions]]
-
-for further reading scroll up and search or expand the **pages** section on the right
+For further reading scroll up and search or expand the **pages** section on the right

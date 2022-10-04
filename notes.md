@@ -8,6 +8,7 @@ it can act as
 * sign -3
 * sign-flip operation -i == i*-1
 * subtraction a-3
+* range age 12-15, 7000-6000 BC usually for unsigned 
 
 Figuring out which is which needs special care! `-1-2-‖-3‖-4`
 

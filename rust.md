@@ -7,7 +7,7 @@ Rust made verbose ugliness a first class citizen.
 
 ```pub fn horror()->Result{Ok(Result(mut &self))}```
 
-Contrary to mainstream opinion and current hype, IMHO rust has an abhorrently verbose syntax. Look at [[swift]] to see how optional types can be expressed
+Contrary to mainstream opinion and current hype, rust has an abhorrently verbose syntax. Look at [[swift]] to see how optional types can be expressed
 beautifully without wrapping everything with ```->Result{Ok(Result(mut &self))}```
 
 It's this mixture of abbreviations on the one hand and excessive [[sigil]]s and verbosity on the other that really does not resonate well.
@@ -18,6 +18,17 @@ Functions return results, which may be ok. This should be an invisible assumptio
 
 Oddly this ugliness is often mixed with modern beautiful expressiveness;
 ```for i in 0 to 10 {}```
+
+
+```
+Product {
+               id: 1,
+               name: "Apple".to_string(),
+               price: 3.65,
+}
+```  
+
+The beauty is disrupted by the ugly "to_string()"
 
 
 Implicit return switch case without breaks:
@@ -48,3 +59,4 @@ Explicitly can be good in systems languages, however
 is just [[ugly]] and braindead.
 
 If you want rust without the cancer, switch to [[swift]]
+

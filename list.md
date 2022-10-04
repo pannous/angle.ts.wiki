@@ -21,7 +21,7 @@ a={1 2 3}
 b=[x,y,z]
 c=("u";"v";"w")
 d=1,2,3
-e=1;2;3
+e=(1;2;3)
 f={
  x=1
  y=2
@@ -31,6 +31,8 @@ f={
 
 * square braces can have special semantics as [[pattern]]s 
 * curly braces can have special semantics as [[closure]]s / [[code]]
+
+[[Todo]]: Different separators have different bindings: While 1,2,3 binds as one expression, 1;2;3 yields the last element as return value.
 
 As such, cvs and tsv files are valid [[data]] in [[wasp]].
 Lists with different enclosures and groupings can be nested to form 

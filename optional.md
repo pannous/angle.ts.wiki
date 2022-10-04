@@ -4,10 +4,15 @@ To avoid null errors Angle offers the swift way
 ```
 class car{
  name:string // default
- name:string! // required
+ name:string! // required 
  year:date? //optional
+ year?:date //optional flow syntax
+ ?year:date //ternary syntax conflict 
+ brand? //optional with type name matching
 }
 ```
+
+Semantically optional types (should) always belong to variables or parameters: It makes sense that someone is maybe a person, but less so to say that someone is a "maybe-person".
 
 Fields can be made required in function declarations via `with` [[keyword]] or nested [[schemas]]:
 ```
@@ -44,7 +49,7 @@ movie-time(peter) // compiler warning/error: movie time requires peter to have a
 
 Related: Nullable Types and Typed [[Null]].
 
-[[Error]]s and exceptions in angle are tightly linked with the concept of optionally in variables:
+[[Error]]s and exceptions in angle are tightly linked with the concept of optionality in variables:
 
 The function `parse string as int?` either returns an int or a type "missing int" / typed error `!int`.
 All missing / error types/value have an associated (?todo) type format error or number to large etc

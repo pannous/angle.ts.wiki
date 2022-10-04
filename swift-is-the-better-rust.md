@@ -10,7 +10,7 @@ This is the easy part. Even [[rust]] lovers will probably readily agree that the
 Todo replace all emotional rant with purely objective observations.
 
 
-There might be a specific situations in which the guarantees of rust are essential and not easily replicable in swift.
+There might be specific situations in which the guarantees of rust are essential and not easily replicable in swift.
 However for the majority of use cases we argue that Rust is overkill in a not flattering way: It's excessive verbosity and syntactic WTF's are certainly detrimental to the developer experience but also in a way adverse to code quality: "Beauty is the ultimate defence against complexity." David Gelernter 
 
 Corollary: Syntax matters.
