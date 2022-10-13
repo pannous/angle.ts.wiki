@@ -29,3 +29,42 @@ Interesting path: add wasm-unknown-unknown-[[angle]] as target for rust etc
 # C interops
 
 ⚠️ depending on optimization techniques and so on, there is no generic relyable interface to compiled c functions
+
+<!-- # Memory layout
+
+https://www.assemblyscript.org/runtime.html#memory-layout
+
+Overall, AssemblyScript partitions liner memory as follows:
+Region 	Start offset 	End offset 	Description
+Static data 	0 	__data_end 	Contents of static strings, arrays, etc.
+Managed stack 	__data_end 	__heap_base 	Present only if the incremental runtime is used.
+Heap 	__heap_base 	memory.size() << 16 	Remaining space is used for dynamic allocations. Can grow.
+ -->
+
+<!-- 
+# Header layout
+
+Any kind of managed object in AssemblyScript utilizes a managed header for the runtime to operate on:
+Name 	Offset 	Type 	Description
+mmInfo 	-20 	usize 	Memory manager info
+gcInfo 	-16 	usize 	Garbage collector info
+gcInfo2 	-12 	usize 	Garbage collector info
+rtId 	-8 	u32 	Unique id of the concrete class
+rtSize 	-4 	u32 	Size of the data following the header			
+	0 		Payload starts here
+
+
+python already uses 3 different string encodings hidden from the user:
+https://rushter.com/blog/python-strings-and-memory/
+    1 byte per char (Latin-1 encoding)
+    2 bytes per char (UCS-2 encoding)
+    4 bytes per char (UCS-4 encoding)
+we add "undecoded UTF-8" which may need costly transformations to UTF-32 for some algorithms!
+
+ UTF-8 is a storage efficient encoding, but it has one significant disadvantage. Since each character can vary in length of bytes, there is no way to randomly access an individual character by index without scanning the string. So, to perform a simple operation such as string[5] with UTF-8 Python would need to scan a string until it finds a required character.
+
+ Rust's approach (UTF-8 + iterator of grapheme clusters) is ideal.
+
+Languages like Java and Python which have a fat runtime that they don't include with every program and can afford anything. In addition, Java / C # also has JIT compilation that allow them to speed up the whole thing by eliminating most of extra runtime checks. We cannot afford to complicate the runtime this way.
+
+ -->

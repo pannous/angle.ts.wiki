@@ -9,29 +9,71 @@ Supported wasm features as of 2021:
 
 Most importantly [[multi-value]] is supported on all platforms
 
-Node16|Chrome|Safari |WebKit|Firefox |Feature
-------|------|-------|------|--------|---------
-✔️     |✔️     |✔️         |✔️         |✔️     |[multiValue](multi-value)
-✔️     |✔️     |✔️         |✔️         |✔️     |bigInt
-✔️     |✔️     |✔️         |❌      |✔️     |bulkMemory
-❌     |✔️  |❌      |❌      |❌  |exceptions
-?     |❌  |❌      |❌      |❌  |memory64
-✔️     |✔️     |✔️         |✔️         |✔️     |mutableGlobals
-✔️[1]     |✔️     |✔️         |❌      |✔️     |referenceTypes (externref)
-✔️     |✔️     |✔️         |❌      |✔️     |saturatedFloatToInt
-✔️     |✔️     |✔️         |✔️         |✔️     |signExtensions
-✔️     |❌/✔️  |❌      |❌      |✔️     |SIMD
-✖️     |✔️/❌     |❌      |❌      |❌  |tailCall
-✔️     |✔️/❌     |❌      |❌      |❌  |threads
-?     |?       |?      | ?    |  ?   |typeReflection
-?     |?       |?      | ?    |  ?   |[funcReferences](https://github.com/WebAssembly/function-references)
-?     |?       |?      | ?    |  ?   |interface types!
-?     |?       |?      | ?    |  ?   |[type imports](https://github.com/WebAssembly/proposal-type-imports)
-?     |?       |?      | ?    |  ?   |[import/script type=module](https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration)
+https://webassembly.org/roadmap/ !
+
+Node16  |Chrome |Safari |WebKit |Firefox|Feature
+--------|-------|-------|-------|-------|---------
+✔️	|✔️	|✔️	| ✔️	| ✔️	|[multiValue](multi-value)
+✔️	|✔️	|✔️	| ✔️	| ✔️	|bigInt
+✔️	|✔️	|✔️	| ❌	| ✔️	|bulkMemory
+❌	|✔️	|✔️	| ❌	| ✔️ 	|exceptions
+❌	|❌	|❌	| ❌	| ❌ 	|extendedConst
+?	|❌	|❌	| ❌	| ❌ 	|memory64
+✔️	|✔️	|✔️	| ✔️	| ✔️	|mutableGlobals
+✔️[1] 	|✔️	|✔️	| ❌	| ✔️	|referenceTypes (externref)
+✔️	|✔️	|✔️	| ❌	| ✔️	|saturatedFloatToInt
+✔️	|✔️	|✔️	| ✔️	| ✔️	|signExtensions
+✔️	|✔️	|❌	| ❌	| ✔️	|SIMD
+❌	|✔️	|❌	| ❌	| ❌ 	|tailCall
+✔️	|✔️/❌  |❌	| ❌	| ❌ 	|threads
+?	|?	|?	|  ?	|  ?	| typeReflection
+?	|?	|?	|  ?	|  ?	| [funcReferences](https://github.com/WebAssembly/function-references)
+?	|?	|?	|  ?	|  ?	| interface types!
+?	|?	|?	|  ?	|  ?	| [type imports](https://github.com/WebAssembly/proposal-type-imports)
+?	|?	|?	|  ?	|  ?	| [import/script type=module](https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration)
+?	|?	|?	|  ?	|  ?	| [multi-memory](https://github.com/WebAssembly/multi-memory) error: only one memory block allowed
+
+[Flexible Vectors](https://github.com/WebAssembly/flexible-vectors/blob/main/proposals/flexible-vectors/FlexibleVectors.md) great proposal!
+
+Wasmtime supports Memory64, Multiple memories, Module Linking
+
+https://github.com/WebAssembly/module-linking/ see
+https://github.com/WebAssembly/component-model
+[https://github.com/WebAssembly/annotations](https://github.com/WebAssembly/annotations/blob/main/proposals/annotations/Overview.md)
+https://github.com/WebAssembly/relaxed-simd/issues/ CANCER proposal, please stop it and add
+abstract vector ops `i32.vector_add(a,b,out,length)`
+
+assemblyscript :
+https://www.assemblyscript.org/status.html
 
 Most importantly [[multi-value]] is supported on all platforms
 
 Apple is intentionally limiting the mobile web to force your hand to create an app.
+
+# annotations
+
+[https://github.com/WebAssembly/annotations](https://github.com/WebAssembly/annotations/blob/main/proposals/annotations/Overview.md)
+
+(module (@name "Gümüsü")
+(@custom "my-fancy-section" (after func) "contents-bytes")
+(func $lambda (@name "λ") (param $x (@name "α") i32) (result i32) (get_local $x))
+)
+
+# shared memory
+
+Shared memory works in many environments even with 'threads' proposal not fully implemented.
+
+```
+(import "env" "memory" (memory (;0;) 1 1 shared))
+…
+const memory = new WebAssembly.Memory({ initial: 1, maximum: 1, shared:true });
+```
+
+# atomics
+
+https://webassembly.github.io/threads/core/syntax/instructions.html#atomic-memory-instructions
+
+# struct and array
 
 The [GC proposal](https://github.com/WebAssembly/gc) has types like struct and array, which are a subset of interface
 types.
@@ -53,10 +95,10 @@ the JIT-optimized glue code.
 
 ```
 intertype ::= u8 | s8 | s16 | u16 | s32 | u32 | s64 | u64 | f32 | f64
-            | char
-            | (list <intertype>)
-            | (record (field <name> <id>? <intertype>)*)
-            | (variant (case <name> <id>? <intertype>?)*)
+			|  char
+			|  (list <intertype>)
+			|  (record (field <name> <id>? <intertype>)*)
+			|  (variant (case <name> <id>? <intertype>?)*)
 ```
 
 While core wasm's valtype contains reference values which refer to mutable state, intertype compound values are
@@ -66,13 +108,13 @@ https://github.com/WebAssembly/interface-types/blob/main/proposals/interface-typ
 
 ```
 the following abbreviations only exist in the concrete formats:
-                                      string ≡ (list char)
-                        (tuple <intertype>*) ≡ (record ("𝒊" <intertype>)*) for 𝒊=0,1,...
-                             (flags <name>*) ≡ (record (field <name> bool)*)
-                                        bool ≡ (variant (case "false") (case "true"))
-                              (enum <name>*) ≡ (variant (case <name>)*)
-                        (option <intertype>) ≡ (variant (case "none") (case "some" <intertype>))
-                        (union <intertype>*) ≡ (variant (case "𝒊" <intertype>)*) for 𝒊=0,1,...
+bool ≡ (variant (case "false") (case "true"))
+string ≡ (list char)
+( tuple <intertype>*) ≡ (record ("𝒊" <intertype>)*) for 𝒊=0,1,...
+(flags <name>*) ≡ (record (field <name> bool)*)
+( enum <name>*) ≡ (variant (case <name>)*)
+( option <intertype>) ≡ (variant (case "none") (case "some" <intertype>))
+( union <intertype>*) ≡ (variant (case "𝒊" <intertype>)*) for 𝒊=0,1,...
 (expected <intertype>? (error <intertype>)?) ≡ (variant (case "ok" <intertype>?) (case "error" <intertype>?))
 ```
 
@@ -95,21 +137,21 @@ hello: function(who: person) -> string
 ```
 (adapter_module
   (module $CORE
-    ;; …
+	;; …
   )
   (instance $core (instantiate $CORE))
   (import "duplicate" (adapter_func $dup (param string) (result string string)))
   (import "print" (adapter_func $print (param string)))
   (adapter_func (export "print_twice") (param string)
-    call_adapter $dup
-    call_adapter $print
-    call_adapter $print
+	call_adapter $dup
+	call_adapter $print
+	call_adapter $print
   )
   (adapter_func $return_one_of (param string string i32) (result string)
-    i32.eqz
-    (if (param string string) (result string)
-      (then return)
-      (else drop return))
+	i32.eqz
+	(if (param string string) (result string)
+		( then return)
+		( else drop return))
   )
 )
 ```
@@ -140,17 +182,17 @@ variant.lower $Variant $lowerCase* : [ T:<valtype>*, $Variant ] -> [ U:<valtype>
   (func $foo (param i32 f32))
 
   (@interface func $adapter_foo (export "foo") (param s32) (param f32)
-    arg.get 0
-    s32-to-i32
-    arg.get 1
-    call-core $foo)
+	arg.get 0
+	s32-to-i32
+	arg.get 1
+	call-core $foo)
   (@interface func (export "bar") (param s32) (param f32)
-    arg.get 0
-    arg.get 1
-    call-adapter $adapter_foo)
+	arg.get 0
+	arg.get 1
+	call-adapter $adapter_foo)
   (type $tf (func (result funcref)))
   (type $tg (func (result (ref $proc))))
-    )
+	)
 ```
 
 # Typed Function References
@@ -212,9 +254,9 @@ private.get <typeidx> <fieldidx> reads a field from a private value
 
 ### wasm binary format
 
-    deftype is a new category of defined types that generalises the contents of the type section
-        deftype ::= <functype> | <privatetype>
-        module ::= {..., types vec(<deftype>)}
+	deftype is a new category of defined types that generalises the contents of the type section
+	 	eftype ::= <functype> | <privatetype>
+	 	odule ::= {..., types vec(<deftype>)}
 
 # module-linking
 
@@ -227,7 +269,74 @@ https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integrati
 ```
 import {foo} from "./myModule.wasm";
 <script type=wasm src="myModule.wasm"> 
+
+`import {foo} from "./myModule.wasm";`
+` (import "./counter.js" "getCount" (func $getCount (func (result i32)))) `
+` (import "./counter.wasm" "count" (global i32))`
+
 ```
 
 [wasm-check](https://awesomeopensource.com/project/MaxGraey/wasm-check) code
 
+wasm-ld --shared-memory if compiled with 'atomics' or 'bulk-memory'
+
+# bulk-memory
+
+```
+table.init: copy a region from an element segment
+
+memory.init: copy a region from a data segment
+top-2: destination address
+top-1: offset into the source segment
+top-0: size of memory region in bytes
+
+memory.copy
+top-2: destination address
+top-1: source address
+top-0: size of memory region in bytes
+
+memory.fill
+top-2: destination address
+top-1: byte value to set
+top-0: size of memory region in bytes
+
+table.copy
+data.drop: discard the data in an data segment
+elem.drop: discard the data in an element segment
+```
+
+# memcpy => memory.copy
+
+replace any exported function called memcpy or memmove with a new function with the following contents:
+`
+(func (param $dst i32) (param $src i32) (param $size i32) (result i32)
+local.get $dst
+local.get $src
+local.get $size
+memory.copy
+local.get $dst)
+`
+Alternatively connect directly to v8's MemMove function
+
+# example data to memory
+
+```
+(import "a" "global" (global i32))  ;; global 0
+(memory 1)
+(data (i32.const 0) "hello")   ;; data segment 0, is active so always copied
+(data "goodbye")               ;; data segment 1, is passive
+
+(func $start
+  (if (global.get 0)
+
+    ;; copy data segment 1 into memory 0 (the 0 is implicit)
+    (memory.init 1
+      (i32.const 16)    ;; target offset
+      (i32.const 0)     ;; source offset
+      (i32.const 7))    ;; length
+
+    ;; The memory used by this segment is no longer needed, so this segment can
+    ;; be dropped.
+    (data.drop 1))
+)
+```
