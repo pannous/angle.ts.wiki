@@ -26,7 +26,8 @@ ergonomic, and performant
 
 Cleverness in code starts working against you as a code base and organizations scale
 
-The more powerful a language, the greater the burden on software tools, which either are need to be more complicated in order to work, or are forced to do less than they could. This includes:
+The more powerful a language, the greater the burden on software tools, which either are needed to be more complicated in order to work, or are forced to do
+less than they could. This includes:
 
     compilers — with big implications for performance
     automated refactoring and VCS tools — with big implications for maintenance.
@@ -34,17 +35,30 @@ The more powerful a language, the greater the burden on software tools, which ei
 Similarly, the burden also increases for humans — for anyone attempting to understand the code or modify it.
 Extreme: APL
 
-However we think the perfect language gives users the power to write APL like code yet discourage them through other means, or at least give a way to resolve those symbols into readable segments:
+However we think the perfect language gives users the power to write APL like code yet discourage them through other means, or at least give a way to resolve
+those symbols into readable segments:
 
 Reasoning tools that help tame the power of expressive language features.
+
+# there should be exactly one «standard» way to do things
+
+Angles embracing of [[alias]]es seems to violate the good old python paradigm:
+
+"there should be exactly one way to do things"
+
+but is salvageable with the angle paradigm:
+
+let the compiler inform the developer which is the correct way;
+that is: **capture and normalize all aliases**
 
 It is now established wisdom that
 
 ### Globals should be discouraged
-when you use a construct that affects your whole program, then you have to reason globally about the changes it makes. 
 
-Interestingly this is why many dislike lisp: because all functions are global and not bound to objects, resulting in an incredible cluttering and ugly names (to counteract name clashing).
+when you use a construct that affects your whole program, then you have to reason globally about the changes it makes.
 
+Interestingly this is why many dislike lisp: because all functions are global and not bound to objects, resulting in an incredible cluttering and ugly names (to
+counteract name clashing).
 
 ### If statements should be discouraged
 Instead we should aim for [[declarative]] pattern [[matching]]

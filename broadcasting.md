@@ -1,13 +1,16 @@
 All functions are automatically broadcasting on lists and [[pair]] values:
 ```
-square number=number*number
+square number = number*number
 square [1 2 3] == [1 4 9]
 
 square [a:1 b:2 c:3] == [a:1 b:4 c:9]
 
+square.([1 2 3]) // julia style
+
 delete file = run `rm $file.name`
 delete all files in ls /   # 🧐
 ```
+
 
 Even though the [[map]] [[functor]] is part of angle, in 99% situations it should be superfluous via all/iteration as
 seen above.
@@ -29,11 +32,18 @@ Interesting or [[bad]] [[idea]] ?
 
 # [[ambivalence]]
 
+how to apply broadcasting on maps?
+
+```
+square [1:a 2:b 3:c] == ?
+square [1:1 2:2 3:3] == ?
+```
+
 Broadcasting applies to functions but not to basic operators:
 
 ```
 [1,2,3]+4 == [1,2,3,4]
-[1,2,3]>>1 == [2, 3]
+[1,2,3]>>1 == [2, 3] (maybe)
 [1,2,3]++ == [2, 3]
 ```
 

@@ -2,14 +2,33 @@
 
 ## Adaptions
 
-Adaptions and [[guiding principles]] are not new [[inventions]], but cherry-picking the most beautiful, powerful and sane [[features]] of other modern programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java. 
+Adaptions and [[guiding principles]] are not new [[inventions]], but cherry-picking the most beautiful, powerful and sane [[features]] of other modern
+programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java.
 
 ### Speakablity
-Angle most important [[guiding principles]] are Speakablity and mathematical soundness. Kotlin and ruby are cute languages, but fail at basic mathematical principles such as logical operator precedence/associativity.
+
+Angle most important [[guiding principles]] are Speakablity and mathematical soundness. Kotlin and ruby are cute languages, but fail at basic mathematical
+principles such as logical operator precedence/associativity.
 While pronounciability of the code and mathematical brevity seem to be conflicting interests, beauty appears where both principles can be united:
 
+### Opinionated Standards
+
+Angle has an excessive [[alias]] mechanisms, allowing multiple variants to be normed into a [[standard]] form.
+The compiler informs developers about the preferred way to do things, picking up newcomers who expect `puts` to output a string even if the standard form is
+called `print`. A linter might automatically transform between the angle standard form and the user preferred form (before and after git interactions).
+
+Exampes:
+
+* tabs vs spaces
+* snake_case, kebab-case, CamelCase, context case
+* use, using, import, include, require
+* print, puts, writeln, println, log
+
 ### Extended unicode
-Julia made the beginning with allowing \alpha in the console (repl), now this approach shall become universally available in language identifiers and template strings:
+
+Julia made the beginning with allowing \alpha in the console (repl), now this approach shall become universally available in language identifiers and template
+strings:
+
 ```
 \alpha = `4\beta+1`
 α=="4β+1"  #true
@@ -134,7 +153,8 @@ The following are equivalent:
 for large structures ideally "**diff modification**"
 This Megabyte object a' is the same as a except for property x which is y instead of z.
 Difficult to implement and mention, but could bring performance boost in version 3.0
-### self hosting 
+
+### self hosting
 (secondary goal to not bias language design)
 
 ### online packages
