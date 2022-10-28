@@ -33,6 +33,8 @@ Node16  |Chrome |Safari |WebKit |Firefox|Feature
 ?	|?	|?	|  ?	|  ?	| [import/script type=module](https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration)
 ?	|?	|?	|  ?	|  ?	| [multi-memory](https://github.com/WebAssembly/multi-memory) error: only one memory block allowed
 
+threads & tailCall are supported by [wasmedge](https://wasmedge.org), together with interruptible aot instruction-count gas and time metering.
+
 [Flexible Vectors](https://github.com/WebAssembly/flexible-vectors/blob/main/proposals/flexible-vectors/FlexibleVectors.md) great proposal!
 
 Wasmtime supports Memory64, Multiple memories, Module Linking
