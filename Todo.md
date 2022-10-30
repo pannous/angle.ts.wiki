@@ -14,6 +14,12 @@ in that: every question is a todo?
 
 # [[bugs]]
 
+# update wasmtime for speed gain:
+
+https://github.com/bytecodealliance/wasmtime/pull/4431
+unload modules:
+https://github.com/bytecodealliance/wasmtime/issues/2210
+
 ### Norm unicode
 
 We should follow Julia's splendid approach to norm unicode:

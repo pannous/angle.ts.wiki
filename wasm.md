@@ -23,18 +23,45 @@ Node16  |Chrome |Safari |WebKit |Firefox|Feature
 ✔️[1] 	|✔️	|✔️	| ❌	| ✔️	|referenceTypes (externref)
 ✔️	|✔️	|✔️	| ❌	| ✔️	|saturatedFloatToInt
 ✔️	|✔️	|✔️	| ✔️	| ✔️	|signExtensions
-✔️	|✔️	|❌	| ❌	| ✔️	|SIMD
+✔️⚠️	|✔️⚠️	|❌	| ❌	| ✔️⚠️	|SIMD ⚠️ ⇨ [Flexible Vectors](https://github.com/WebAssembly/flexible-vectors/blob/main/proposals/flexible-vectors/FlexibleVectors.md) 
 ❌	|✔️	|❌	| ❌	| ❌ 	|tailCall
 ✔️	|✔️/❌  |❌	| ❌	| ❌ 	|threads
 ?	|?	|?	|  ?	|  ?	| typeReflection
 ?	|?	|?	|  ?	|  ?	| [funcReferences](https://github.com/WebAssembly/function-references)
-?	|?	|?	|  ?	|  ?	| interface types!
+?	|?	|?	|  ?	|  ?	| interface types <= webidl
 ?	|?	|?	|  ?	|  ?	| [type imports](https://github.com/WebAssembly/proposal-type-imports)
 ?	|?	|?	|  ?	|  ?	| [import/script type=module](https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration)
 ?	|?	|?	|  ?	|  ?	| [multi-memory](https://github.com/WebAssembly/multi-memory) error: only one memory block allowed
 
+wasm component model ( wit / world )
+
+Wasmer  |Wasmtime|Wasm3 |Wasmedge |Firefox|Feature
+--------|--------|------|-------|-------|---------
+✔️	|✔️	 |✔️	| ✔️	| ✔️	|[multiValue](multi-value)
+✔️	|✔️	 |✔️	| ✔️	| ✔️	|bigInt
+✔️	|✔️	 |✔️	| ✔️	| ✔️	|bulkMemory
+❌	|✔️	 |✔️	| ✔️	| ✔️ 	|exceptions
+❌	|❌	 |❌	| ✔️	| ❌ 	|extendedConst
+?	|❌	 |❌	| ✔️	| ❌ 	|memory64
+✔️	|✔️	 |✔️	| ✔️	| ✔️	|mutableGlobals
+✔️[1] 	|✔️	 |✔️	| ✔️	| ✔️	|referenceTypes (externref)
+✔️	|✔️	 |✔️	| ✔️	| ✔️	|saturatedFloatToInt
+✔️	|✔️	 |✔️	| ✔️	| ✔️	|signExtensions
+✔️⚠️	|✔️⚠️	 |❌	| ✔️⚠️	| ✔️⚠️	|SIMD ⚠️ ⇨ [Flexible Vectors](https://github.com/WebAssembly/flexible-vectors/blob/main/proposals/flexible-vectors/FlexibleVectors.md) 
+❌	|✔️	 |❌	| ✔️	| ❌ 	|tailCall
+✔️	|✔️/❌   |❌	| ✔️	| ❌ 	|threads
+?	|?	 |?	|  ?	|  ?	| typeReflection
+?	|?	 |?	|  ?	|  ?	| [funcReferences](https://github.com/WebAssembly/function-references)
+✔️[1]	|?	 |?	|  ?	|  ?	| interface types <= webidl
+?	|?	 |?	|  ?	|  ?	| [type imports](https://github.com/WebAssembly/proposal-type-imports)
+?	|?	 |?	|  ?	|  ?	| [import/script type=module](https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration)
+?	|?	 |?	|  ?	|  ?	| [multi-memory](https://github.com/WebAssembly/multi-memory) error: only one memory block allowed
+
+[1] : https://github.com/wasmerio/interface-types
+
 threads & tailCall are supported by [wasmedge](https://wasmedge.org), together with interruptible aot instruction-count gas and time metering.
 
+⚠️ SIMD harmful proposal should be avoided in favour of much cleaner extension:  
 [Flexible Vectors](https://github.com/WebAssembly/flexible-vectors/blob/main/proposals/flexible-vectors/FlexibleVectors.md) great proposal!
 
 Wasmtime supports Memory64, Multiple memories, Module Linking
