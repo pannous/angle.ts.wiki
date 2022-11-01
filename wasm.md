@@ -52,12 +52,13 @@ Wasmer  |Wasmtime|Wasm3 |Wasmedge |Firefox|Feature
 ✔️	|✔️/❌   |❌	| ✔️	| ❌ 	|threads
 ?	|?	 |?	|  ?	|  ?	| typeReflection
 ?	|?	 |?	|  ?	|  ?	| [funcReferences](https://github.com/WebAssembly/function-references)
-✔️[1]	|?	 |?	|  ?	|  ?	| interface types <= webidl
+✔️[1]	|✔️[2]	 |?	|  ?	|  ?	| interface types / component model <= webidl
 ?	|?	 |?	|  ?	|  ?	| [type imports](https://github.com/WebAssembly/proposal-type-imports)
 ?	|?	 |?	|  ?	|  ?	| [import/script type=module](https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration)
 ?	|?	 |?	|  ?	|  ?	| [multi-memory](https://github.com/WebAssembly/multi-memory) error: only one memory block allowed
 
 [1] : https://github.com/wasmerio/interface-types
+[2] :
 
 threads & tailCall are supported by [wasmedge](https://wasmedge.org), together with interruptible aot instruction-count gas and time metering.
 
@@ -369,3 +370,11 @@ Alternatively connect directly to v8's MemMove function
     (data.drop 1))
 )
 ```
+
+# Combining two wasm files
+
+Combining two wasm files is still absurdly hard, tools regularily get removed and renamed
+https://github.com/bytecodealliance/wit-bindgen/issues/298
+Also they never work on basic standard wasm but need custom sections (wasm-ld) or non-standard binaries (wasm-tools compose). Wasp tries to fill this gap by
+allowing arbitrary arguments:
+`wasp main.wasm lib.wasm` generates out.wasm without preconditions.
