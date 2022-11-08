@@ -1,6 +1,6 @@
 # Features of the Angle programming language
 
-## Adaptions
+## Adaptations / Adoptions
 
 Adaptions and [[guiding principles]] are not new [[inventions]], but cherry-picking the most beautiful, powerful and sane [[features]] of other modern
 programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java.
@@ -91,10 +91,19 @@ when does code get executed or data get evaluated to final objects?
 
 This warrants a chapter of its own: see [[evaluation]]
 
+### Automatic imports
+
+Like Swift all code in files in the same folder is accessible without specific `require` `include` `import` … keywords.
+To include high level bundles like Graphics, or to add external / online dependencies see the [[use]] keyword.
+
 ### Automatic number type
-The internal [[number]] types are mostly isolated from the user facing number type, which handles automatic casting, up and downgrading between all different kinds of numbers: integers, reals, rational and complex numbers. Developers can unknowingly accept an int8 and return a bignum pointer if their calculation grows out of hand. Unless they really want all they need is `number` as parameter or variable type. Or no type at all if they rely on automatic typing.
+
+The internal [[number]] types are mostly isolated from the user facing number type, which handles automatic casting, up and downgrading between all different
+kinds of numbers: integers, reals, rational and complex numbers. Developers can unknowingly accept an int8 and return a bignum pointer if their calculation
+grows out of hand. Unless they really want all they need is `number` as parameter or variable type. Or no type at all if they rely on automatic typing.
 
 ### _As_ keyword for typing
+
 Following the above equivalence of certain symbols with [[keywords]], 'as' is the equivalent of '::' in julia.
 
 ```x as number = 9```

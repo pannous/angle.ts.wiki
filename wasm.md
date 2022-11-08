@@ -33,7 +33,7 @@ Node16  |Chrome |Safari |WebKit |Firefox|Feature
 ?	|?	|?	|  ?	|  ?	| [import/script type=module](https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration)
 ?	|?	|?	|  ?	|  ?	| [multi-memory](https://github.com/WebAssembly/multi-memory) error: only one memory block allowed
 
-wasm component model ( wit / world )
+wit / world [wasm component model](https://github.com/WebAssembly/component-model/tree/main/design/mvp)
 
 Wasmer  |Wasmtime|Wasm3 |Wasmedge |Firefox|Feature
 --------|--------|------|-------|-------|---------
@@ -378,3 +378,16 @@ https://github.com/bytecodealliance/wit-bindgen/issues/298
 Also they never work on basic standard wasm but need custom sections (wasm-ld) or non-standard binaries (wasm-tools compose). Wasp tries to fill this gap by
 allowing arbitrary arguments:
 `wasp main.wasm lib.wasm` generates out.wasm without preconditions.
+
+# Administrative Instructions
+
+https://webassembly.github.io/spec/core/exec/runtime.html#syntax-instr-admin
+
+```
+trap
+ref funcaddr
+ref.extern funcaddr
+invoke funcaddr
+label … end
+frame … end
+```
