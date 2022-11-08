@@ -103,3 +103,9 @@ Other pattern matching implementations:
 [C#](https://www.thomasclaudiushuber.com/2021/02/25/c-9-0-pattern-matching-in-switch-expressions/)
 [ugly java](https://docs.oracle.com/en/java/javase/17/language/pattern-matching-switch-expressions-and-statements.html)
 [swift](https://www.swiftbysundell.com/articles/pattern-matching-in-swift/)
+[grain](https://grain-lang.org/docs/guide/pattern_matching)
+[rust](https://doc.rust-lang.org/book/ch18-00-patterns.html)
+
+
+# variant matching
+[[enum]]s aka [[variant]]s are aliases which are only needed for interop, otherwise all nodes are prone to [[matching]]
