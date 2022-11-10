@@ -65,3 +65,4 @@ $"{name} is {now as year - born} years old"
 ```
 Whether a string is a template is checked at construction together with the length at no additional costs.
 Since unicode offers multiple quotation brackets some of them can be used for special templating behavior.
+

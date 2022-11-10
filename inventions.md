@@ -1,4 +1,4 @@
-### Adoptions 
+### Adoptions
 Not new inventions, but cherry-picking the most beautiful, powerful and sane features of other modern programming languages, especially Julia, Swift, Crystal and Kotlin but definitely not Java.
 Those [adoptions](features) include **it** keyword in closures, multiple dispatch, optional typing, self hosting (secondary goal to not bias language design)
 
@@ -52,7 +52,7 @@ Number {
 
 [[Todo]] it ambiguity in nested scopes
 
-### Typed iteration 
+### Typed iteration
 
 In contemporary dynamic programming languages there is often uncertainty what exactly a for loop iterates over:  
 `for(x in y)` or `for(x of y)` can mean:  
@@ -160,7 +160,7 @@ f(x):=x*x
 x=7;f() # 7
 ```
 
-### Gap Feeding 
+### Gap Feeding
 Gap Feeding of missing arguments with locals in [[function]] [[call]]s
 ```
 to integrate a function from a to b ...
