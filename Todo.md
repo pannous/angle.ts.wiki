@@ -1,0 +1,81 @@
+# open [[questions]]
+
+Node::
+int capacity = 30;// TODO !!! lol lists>100 elements;)
+int maxNodes = 800;// TODO !!!
+
+# [[AMBIGUITY]]
+
+Different list separators have different bindings: While 1,2,3 binds as one expression, 1;2;3 yields the last element as return value.
+
+## merge todo with questions?
+
+in that: every question is a todo?
+
+# [[bugs]]
+
+# update wasmtime for speed gain:
+
+https://github.com/bytecodealliance/wasmtime/pull/4431
+unload modules:
+https://github.com/bytecodealliance/wasmtime/issues/2210
+
+### Norm unicode
+
+We should follow Julia's splendid approach to norm unicode:
+Exemplary the following should be treated identical early on:
+0x0041 65 LATIN CAPITAL LETTER A A 0x0410 1040 CYRILLIC CAPITAL LETTER A А 0x0391 913 GREEK CAPITAL LETTER ALPHA Α
+0xFF21 65313 FULLWIDTH LATIN CAPITAL LETTER A Ａ
+
+0x0061 97 LATIN SMALL LETTER A a 0x0430 1072 CYRILLIC SMALL LETTER A а 0xFF41 65345 FULLWIDTH LATIN SMALL LETTER A ａ
+0x0251 593 LATIN SMALL LETTER ALPHA ɑ
+
+As for signs which are _near identical_, but still distinguishable, one could also argue to unify them:
+U+1EFE Ỿ Latin Capital Letter Y with loop U+1EFF ỿ Latin Small Letter Y with loop
+
+However diacritic marks should distinguish symbols: Ḁ ≠ A ≠ Ⓐ
+
+omicron 'ο' is needs special care (later!)
+
+BUT 0x04D2 1234 CYRILLIC CAPITAL LETTER A WITH DIAERESIS Ӓ == German Ä
+
+To avoid confusion, one may decide to *disallow* some historic or obscure alphabets:   
+𐊆 66182 𐊆 10286 LYCIAN LETTER I 𐊇 66183 𐊇 10287 LYCIAN LETTER W 𐊈 66184 𐊈 10288 LYCIAN LETTER Z 𐊊 66186 𐊊 1028A
+LYCIAN LETTER J 𐊍 66189 𐊍 1028D LYCIAN LETTER L 𐊎 66190 𐊎 1028E LYCIAN LETTER M 𐊏 66191 𐊏 1028F LYCIAN LETTER N 𐊐
+66192 𐊐 10290 LYCIAN LETTER MM 𐊒 66194 𐊒 10292 LYCIAN LETTER U 𐊕 66197 𐊕 10295 LYCIAN LETTER R 0x0280 640 LATIN
+LETTER SMALL CAPITAL R ʀ
+
+### References as keys
+
+`a=Mike(); my_map={a:b}; other_map={a:c}`
+The reference problem is orthogonal to the Question:
+
+### can children & value be merged?
+
+[[it]] [[ambiguity]] in nested scopes fix [[bad]] language design and [[ambiguity]]
+Refine the concepts of [[mutable]] values and variables
+
+### Cleanup
+
+## put special operators / functions into wasp library:
+
+suffix operator ⁿ := c=it;while n-->0 : c*=it; c
+
+isSetter ?
+
+### operator ⋁ for bitwise or!?
+
+### "^=" ≠ "!="
+
+potence / logical and / logical not
+
+# allow binary ops as unary
+
+```
+ø + 1 == +1 == 1
+/7 = 1/7
+```
+
+# danger
+
+Node& Node::fun(){return *this;} // danger can't turn a stack Node into heap Node reference!!

@@ -1,0 +1,70 @@
+An [ABI](https://en.wikipedia.org/wiki/Application_binary_interface) Application binary interface is the low level convention with which machine code interacts with each other.
+
+Since WASM is pretty primitive and language agnostic, there is a unique opportunity to define a new ABI! One which at least contains a minimal concept of classes.
+
+That is: the data representation of types and the calling convention how these [[types]] are passed.
+
+designing and ABI is no simple feat. if only all the smart hats that design the wonderful swift could get together and create a slightly different new ABI from all the mistakes & things that they've learned:  
+https://gankra.github.io/blah/swift-abi/
+
+Thanks to [[multi-value]] being already a defactor standard in [[wasm]], the [[Angle]] ABI fully makes use of it:
+
+All functions are [[polymorphic]] in parameter and return types: 
+each value is a pair of TypedValue(int32,int64)
+In fact the pair (int32 int64) is always easy to read as in the Angle [[ABI]]
+int32 is always the type 
+int64 is always the value, now matter what.
+
+Since our ValueType is different from the wasm-internal Valtype (int32 = 0x7f …), we can still use a sprinkle of magic on them and treat them
+as [[smart-pointer]]s. Another rationale for using i32 as pointers and i64 as numbers/values is that 99.9% percent of functions handle types other than int32.
+
+The value can still be a pointer (if the type indicates so), but it shouldn't be a 64bit smart-pointer as there is simply no need for them.
+
+Internally, within functions i32 can still be used for counters, loops etc. So the trick would be to use long whenever the keyword int appears in angle
+variables, but use int whenever the variables are not exposed. Since users expect int only to represent i32 values, there is no loss in precision if long is
+cast to int when calling external imports...
+
+Interesting path: add wasm-unknown-unknown-[[angle]] as target for rust etc
+
+# C interops
+
+⚠️ depending on optimization techniques and so on, there is no generic relyable interface to compiled c functions
+
+<!-- # Memory layout
+
+https://www.assemblyscript.org/runtime.html#memory-layout
+
+Overall, AssemblyScript partitions liner memory as follows:
+Region 	Start offset 	End offset 	Description
+Static data 	0 	__data_end 	Contents of static strings, arrays, etc.
+Managed stack 	__data_end 	__heap_base 	Present only if the incremental runtime is used.
+Heap 	__heap_base 	memory.size() << 16 	Remaining space is used for dynamic allocations. Can grow.
+ -->
+
+<!-- 
+# Header layout
+
+Any kind of managed object in AssemblyScript utilizes a managed header for the runtime to operate on:
+Name 	Offset 	Type 	Description
+mmInfo 	-20 	usize 	Memory manager info
+gcInfo 	-16 	usize 	Garbage collector info
+gcInfo2 	-12 	usize 	Garbage collector info
+rtId 	-8 	u32 	Unique id of the concrete class
+rtSize 	-4 	u32 	Size of the data following the header			
+	0 		Payload starts here
+
+
+python already uses 3 different string encodings hidden from the user:
+https://rushter.com/blog/python-strings-and-memory/
+    1 byte per char (Latin-1 encoding)
+    2 bytes per char (UCS-2 encoding)
+    4 bytes per char (UCS-4 encoding)
+we add "undecoded UTF-8" which may need costly transformations to UTF-32 for some algorithms!
+
+ UTF-8 is a storage efficient encoding, but it has one significant disadvantage. Since each character can vary in length of bytes, there is no way to randomly access an individual character by index without scanning the string. So, to perform a simple operation such as string[5] with UTF-8 Python would need to scan a string until it finds a required character.
+
+ Rust's approach (UTF-8 + iterator of grapheme clusters) is ideal.
+
+Languages like Java and Python which have a fat runtime that they don't include with every program and can afford anything. In addition, Java / C # also has JIT compilation that allow them to speed up the whole thing by eliminating most of extra runtime checks. We cannot afford to complicate the runtime this way.
+
+ -->
