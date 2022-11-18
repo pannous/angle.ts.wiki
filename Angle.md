@@ -1,13 +1,14 @@
-[Angle](https://github.com/pannous/angle) is new a programming language. 
+∢ [Angle](https://github.com/pannous/angle) is new a programming language.
 
-The main purpose of this language is to make programming accessible to many more people and to facilitate programming computers via voice.
+The main purpose of this language is to make programming accessible to many more people and to facilitate programming
+computers via voice.
 
 As of 2020 there is an alpha implementation in ruby and python [•](https://github.com/pannous/angle),  
 as well as a clean-room implementation compiling angle to [[wasm]] via [Wasp](https://github.com/pannous/wasp/).
 
-The motivation for [[wasp]], the universal underlying data and code format, is that webassembly offers a unique point in
-time when all the mistakes and clutter of the past can be forgotten and all the best ideas of the last decades can be
-implemented in a clean way, plus new [innovative ideas](inventions) can be added.
+Angle uses [[wasp]] as universal underlying data and code format. The motivation for [[wasp]] is that webassembly offers
+a unique point in time when all the mistakes and clutter of the past can be forgotten and all the best ideas of the last
+decades can be implemented in a clean way, plus new [innovative ideas](inventions) can be added.
 
 Check out the pages on the left, especially [[syntax]], [[features]]!
 
@@ -17,6 +18,11 @@ make [[sigil]]s** completely optional (via english [[keyword]]s and indentation 
 Wiki [[Home]]
 
 ** sigils are those ugly often unspeakable special chars (!@#$%^&*[}...) of other languages
+
+## Wangle
+
+The Wasm/Wasp implementation of angle may be referred to as wangle (“trick, achieve”) similar to how the c
+implementation of python is technically referred to as cpython.
 
 # Predecessors
 
