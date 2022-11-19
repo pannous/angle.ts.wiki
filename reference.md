@@ -1,5 +1,38 @@
 # reference
 
+A reference is an abstract handle to an object.
+
+# references in [[angle]]
+
+see [[Variable]]s for now
+
+# reference in wasp
+
+Wasp as data language can represent cyclic graphs through references independent of the consuming programming language (
+like [[Angle]]).
+
+[[TODO]]
+Previous nodes can be referenced either via semantically meaningful `id` [[field]] or by name using a special reference
+prefix `$`.
+
+This concept is WIP and subject to changing.
+
+Ephemeral examples of a cyclic graph:
+
+```
+a {
+	b
+	c { parent=$a }
+}
+```
+
+```
+a[id=1]{
+	b
+	c { parent=$1 }
+}
+```
+
 [[TODO]]
 Variables are referenceIndices to values.
 peter=person#2
