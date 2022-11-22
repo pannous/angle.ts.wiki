@@ -62,15 +62,22 @@ Wasmer  |Wasmtime|Wasm3 |Wasmedge |Firefox|Feature
 [1] : https://github.com/wasmerio/interface-types
 [2] :
 
-threads & tailCall are supported by [wasmedge](https://wasmedge.org), together with interruptible aot instruction-count gas and time metering.
+threads & tailCall are supported by [wasmedge](https://wasmedge.org), together with interruptible aot instruction-count
+gas and time metering.
 
 ⚠️ SIMD harmful proposal should be avoided in favour of much cleaner extension:  
-[Flexible Vectors](https://github.com/WebAssembly/flexible-vectors/blob/main/proposals/flexible-vectors/FlexibleVectors.md) great proposal!
+[Flexible Vectors](https://github.com/WebAssembly/flexible-vectors/blob/main/proposals/flexible-vectors/FlexibleVectors.md)
+great proposal!
 
 Wasmtime supports Memory64, Multiple memories, Module Linking
 
 https://github.com/WebAssembly/module-linking/ see
+
 https://github.com/WebAssembly/component-model
+https://github.com/WebAssembly/component-model/blob/main/design/mvp/WIT.md
+https://github.com/WebAssembly/component-model/blob/main/design/mvp/CanonicalABI.md
+https://github.com/WebAssembly/component-model/blob/main/design/mvp/canonical-abi/definitions.py
+
 [https://github.com/WebAssembly/annotations](https://github.com/WebAssembly/annotations/blob/main/proposals/annotations/Overview.md)
 https://github.com/WebAssembly/relaxed-simd/issues/ CANCER proposal, please stop it and add
 abstract vector ops `i32.vector_add(a,b,out,length)`
