@@ -4,24 +4,31 @@ In wasp, [[data]] and [[code]] have the same [[syntax]].
 
 The main difference is that in data everything is a symbol and nearly nothing is [[evaluated]].
 
+# explicit symbols
+
+As in other languages :symbols can be made explicit with a preceding colon. [[significant-whitespace]] differentiates
+this syntax from [[map]] notation a:b !
+
+The colon symbol syntax is useful to uncharge operators without separating them via comma:
+` a :plus b == a, plus, b `
+
 There is an interesting intermediary in un[[charged]] code, where symbols can be [[dangling]]:
 
-# difference between assignment and declaration ( = / := )
+# difference between [[assignment]] and [[declaration]] ( = / := )
 
 # assignment
 
 All words on the left hand side of [[assignment]]s are treated as [[symbol]]s:
 `x y z = y*y+u`
 
-Here
-
+* x is a function declaration symbol
 * y is a bound argument symbol
 * z is an unused argument symbol (compiler error or warning)
 * u is an external symbol, evaluated immediately on construction, or [[deferred]] in the [[shell]]
 
 ⚠️ on assignment the compiler immediately emits an error if a symbol was not defined before
 
-# declaration
+# explicit declaration
 
 `x y z := y*y+u`
 
