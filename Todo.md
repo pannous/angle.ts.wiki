@@ -2,7 +2,7 @@
 
 Node::
 int capacity = 30;// TODO !!! lol lists>100 elements;)
-int maxNodes = 800;// TODO !!!
+int MAX_NODE_CAPACITY = 800;// TODO !!!
 
 # [[AMBIGUITY]]
 
