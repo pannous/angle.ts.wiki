@@ -79,3 +79,12 @@ potence / logical and / logical not
 # danger
 
 Node& Node::fun(){return *this;} // danger can't turn a stack Node into heap Node reference!!
+
+# out of control
+
+### default args don't work in wasm! (how could they?)
+
+float okf5(float f=0) {
+return 41.5 + f;
+}
+assert_run("okf5", 41.5); /// … expected f32 but nothing on stack
