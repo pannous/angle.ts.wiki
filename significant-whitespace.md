@@ -7,7 +7,7 @@ Angle shamelessly has many situations with significant white-space:
 * `f() ≠ f () == [f ø]`  // function invocation f() vs empty list () // sure?
 * friends=[bob tom]; 1.friend is bob // dot followed by symbol is index, otherwise number+dot is number 1.0 !
 * "abc"#3 = 'c' # yet with whitespace, '#' indicates comments
-* `a b c:d` versus `to skin a cat : do something`
+* `a b c:d` versus `to skin a cat : do something` vs `a :symbol`
 * `a.b ≠ a. b` property versus statement separator
 
 Many [[border-case]]s might be ill defined:
@@ -37,3 +37,6 @@ Done: compiler warning: a {x} => DYM a{x} or a,{x}
 Done: make +1 compiler warning: who writes unnecessary plus signs?  
 Todo: general warning or error as in swift "inconsistent white space on both sides of operator"
 
+# significant colon?
+one day we MAY want to make type declaration keywords such as `struct point` a structural feature
+`point:{x:int y:int} point{1 2}`

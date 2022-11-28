@@ -53,7 +53,7 @@ foo:{bar:3} #property assignment (nested objects)
 foo={bar:3} #variable assignment (of calling context)
 ```
 
-## variables vs functions 
+## variables vs functions
 [[todo]] [[ambiguous]] assignment concepts:
 ```
 name, age, source = "Crystal, 123, GitHub".split(", ")
