@@ -6,8 +6,8 @@ Hello World in Angle is
 The deep formal reason why this is a valid program is that the last object in a [[block]] is its [[return]] value and the last [[result]] in the root block of the main file is printed.
 
 ## data
-«Data is Code and Code is Data»
-Everything in Wasp is a Node, when it has children it is a [[list]], when the children are of type [[key]] it's a [[map]]:
+«Data is Code and Code is Data»  
+Everything in Wasp is a [[node]], when it has children it is a [[list]], when the children are of type [[key]] it's a [[map]]:
 1 == [1] ≈ [a:1]
 
 ## data selectors
