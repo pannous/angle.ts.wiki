@@ -1,3 +1,4 @@
+
 # open [[questions]]
 
 Node::
@@ -88,3 +89,10 @@ float okf5(float f=0) {
 return 41.5 + f;
 }
 assert_run("okf5", 41.5); /// … expected f32 but nothing on stack
+
+# quality control
+https://tmewett.com/c-tips/
+
+# wit compliance
+  // Identifiers with the same name as keywords are quoted.
+  %bool: func()
