@@ -7,13 +7,13 @@ The deep formal reason why this is a valid program is that the last object in a 
 
 ## data
 «Data is Code and Code is Data»  
-Everything in Wasp is a [[node]], when it has children it is a [[list]], when the children are of type [[key]] it's a [[map]]:
-1 == [1] ≈ [a:1]
+Everything in Wasp is a [[node]], when it has children it is a [[list]], when the children are of type [[key]] it's a [[map]]:  
+`1 == [1] ≈ [a:1]`
 
 ## data selectors
 `{a:1 b:2}.b == 2`
 
-tree data as first class citizen
+tree data as first class citizen  
 `{a:1 b:2 c:{d:3 e:4}}.c.d == 3`
 
 ## types
