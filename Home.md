@@ -1,4 +1,11 @@
-Welcome to the [[Angle]] programming language, expressed in [Wasp](https://github.com/pannous/wasp/) syntax.
+🐝 Wasp : Wasm Programming Language
+
+𓆤 [Wasp](https://github.com/pannous/wasp/wiki) is a new unified notation for both markup/object data and code.
+Wasp is the foundation layer of the higher order programming language [angle](https://github.com/pannous/angle).
+
+«Data is Code and Code is Data»
+
+# Examples
 
 Hello World in Angle is  
 `"Hello World"`  
