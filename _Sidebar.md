@@ -20,4 +20,4 @@
 
 [[todo]] : [[bad]] [[ideas]] and open [[questions]]
 
-⚠️ specification and implementation are out of sync
+⚠️ specification and progress are out of sync
