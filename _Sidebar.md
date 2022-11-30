@@ -19,3 +19,5 @@
 [[examples]]
 
 [[todo]] : [[bad]] [[ideas]] and open [[questions]]
+
+⚠️ specification and implementation are out of sync
