@@ -12,20 +12,23 @@
 ☑ compile simple programs to minimal wasm 
 ☑ produce runtime-free wasm for simple programs
 ☑ small (<200kb) runtime for complex programs
-☑ small (<200kb) wasp compiler running in wasm, dependency free
-☑ easy import of other code and modules (builtin wasm linker)  
 ✔️ batteries included 
 
 ### partially achieved
+☑ easy import of other code and modules (builtin wasm linker)  
+☑ small (<200kb) wasp compiler running in wasm, dependency free ( reintroduced linker adds 2MB std::… )
 ☐ universal [[serialization]]
 ☐ REPL console (todo: [[serialize]] state between re-compilations)
+☐ use the [[wit]] component model as native first class citizen
 
 ### open goals
+
 ☐ many [[todo]]s
-☐ adhere to wasm smart contract standards
-☐ many concepts written out here still need implementation
+☐ many concepts specified here still need implementation
 ☐ be self-hosted later on (even though the wasp compiler runs in wasm, it's currently written in c(++))
-☐ emit [DWARF](https://yurydelendik.github.io/webassembly-dwarf/) sections (or file) for [debugging](https://web.dev/ps-on-the-web/)
+☐ emit [DWARF](https://yurydelendik.github.io/webassembly-dwarf/) sections (or file)
+for [debugging](https://web.dev/ps-on-the-web/)
+☐ adhere to wasm smart contract standards
 
 
 ### non-goals

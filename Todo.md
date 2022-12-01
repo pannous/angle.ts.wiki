@@ -91,8 +91,16 @@ return 41.5 + f;
 assert_run("okf5", 41.5); /// … expected f32 but nothing on stack
 
 # quality control
+
 https://tmewett.com/c-tips/
 
 # wit compliance
-  // Identifiers with the same name as keywords are quoted.
-  %bool: func()
+
+// Identifiers with the same name as keywords are quoted.
+%bool: func()
+
+# scratch
+
+kids today grow up with scratch, the logo of this generation
+todo: add scratch library to replicate scratch functions
+https://scratch.mit.edu/projects/751647322
