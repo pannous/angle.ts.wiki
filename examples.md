@@ -10,11 +10,12 @@ The deep formal reason why this is a valid program is that the last object in a 
 Everything in Wasp is a [[node]], when it has children it is a [[list]], when the children are of type [[key]] it's a [[map]]:  
 `1 == [1] ≈ [a:1]`
 
-## data selectors
-`{a:1 b:2}.b == 2`
+## lists
+`[ 1 2 3 ] == ( 1 2 3 ) ==  { 1 2 3 } == 〔 1 2 3 〕== 1 2 3` …
 
-tree data as first class citizen  
-`{a:1 b:2 c:{d:3 e:4}}.c.d == 3`
+All unicode brackets are parsed as [[list]]s〚…〛〖…〗『…』「…」 …
+
+[ 1 2 3 ] + ( 4 5 ) = 1 2 3 4 5
 
 ## types
 data can be [[type]]d as classes or [[wit]] [[schema]].
@@ -23,12 +24,11 @@ flags virtues={fast, safe}
 virtues angle_goal = fast+safe
 ```
 
-## [[list]]s
-[ 1 2 3 ] == ( 1 2 3 ) ==  { 1 2 3 } == 〔 1 2 3 〕== 1 2 3 …
+## data selectors
+`{a:1 b:2}.b == 2`
 
-All unicode brackets are parsed as lists〚…〛〖…〗『…』「…」 …
-
-[ 1 2 3 ] + ( 4 5 ) = 1 2 3 4 5
+tree data as first class citizen  
+`{a:1 b:2 c:{d:3 e:4}}.c.d == 3`
 
 ### item selection
 
@@ -49,6 +49,9 @@ sum 1 2 3 == 6
 ## similarity operator
 `⅓ ≈ .33333`
 
+## modules
+use math
+sin π/2 == 1
 
 Fibonacci in Angle is
 

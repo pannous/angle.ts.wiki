@@ -33,7 +33,7 @@ Node16  |Chrome |Safari |WebKit |Firefox|Feature
 ?	|?	|?	|  ?	|  ?	| [import/script type=module](https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration)
 ?	|?	|?	|  ?	|  ?	| [multi-memory](https://github.com/WebAssembly/multi-memory) error: only one memory block allowed
 
-wit / wasm world [Component Model](https://github.com/WebAssembly/component-model/tree/main/design/mvp) MVP
+[[wit]] / wasm world [Component Model](https://github.com/WebAssembly/component-model/tree/main/design/mvp) MVP
 [Canonical ABI](https://github.com/WebAssembly/component-model/blob/main/design/mvp/CanonicalABI.md)
 
 
