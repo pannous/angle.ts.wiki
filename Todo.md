@@ -1,5 +1,6 @@
-
 # open [[questions]]
+
+# extern "c" all imports
 
 Node::
 int capacity = 30;// TODO !!! lol lists>100 elements;)
@@ -7,7 +8,8 @@ int MAX_NODE_CAPACITY = 800;// TODO !!!
 
 # [[AMBIGUITY]]
 
-Different list separators have different bindings: While 1,2,3 binds as one expression, 1;2;3 yields the last element as return value.
+Different list separators have different bindings: While 1,2,3 binds as one expression, 1;2;3 yields the last element as
+return value.
 
 ## merge todo with questions?
 
