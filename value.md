@@ -4,7 +4,7 @@ Internally [[node]]s have a field `value`.
 
 It is used to hold primitive raw data and the value node of [[key]]-value [[pair]]s.
 
-## Implementation details:  
+## Implementation details:
 
 ```
 union Value {

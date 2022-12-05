@@ -15,7 +15,7 @@
 ✔️ batteries included 
 
 ### partially achieved
-☑ easy import of other code and modules (builtin wasm linker)  
+☑ easy import of other code and modules (builtin wit reader and wasm linker)  
 ☑ small (<200kb) wasp compiler running in wasm, dependency free ( reintroduced linker adds 2MB std::… )
 ☐ universal [[serialization]]
 ☐ REPL console (todo: [[serialize]] state between re-compilations)
@@ -23,6 +23,8 @@
 
 ### open goals
 
+☐ reuse ALL rust crates for native libraries, as default lookup path (needs semi-stable rust abi).
+☐ minimal rust parser to read .rs files as headers (ignore all implementation).
 ☐ many [[todo]]s
 ☐ many concepts specified here still need implementation
 ☐ be self-hosted later on (even though the wasp compiler runs in wasm, it's currently written in c(++))
@@ -32,7 +34,9 @@ for [debugging](https://web.dev/ps-on-the-web/)
 
 
 ### non-goals
+
 𐄂 be a systems language
 𐄂 be 100% safe (relying on wasm safety instead of letting developers jump through hoops like [[rust]])
 𐄂 produce optimal wasm (while wasp programs are small, they can still be optimized via wasm-opt and wasm-gc!)
 𐄂 being self-hosted early on (even though the wasp compiler runs in wasm, it's currently written in c(++))
+𐄂 builtin stable c/cpp FFI outside of [[wit]]. stable c abi is … non-existent. Use rust / wit / custom ffi package.

@@ -106,3 +106,19 @@ https://tmewett.com/c-tips/
 kids today grow up with scratch, the logo of this generation
 todo: add scratch library to replicate scratch functions
 https://scratch.mit.edu/projects/751647322
+
+## multi dispatch
+
+<>
+
+### dynamic calls
+
+[[Todo]]
+Currently [[Angle]] is a compiled language. The (optional!) runtime does contain an interpreter (lacking in
+implementation) sharing the same parse -> analyze pipeline. All dynamic calls should probably be passed through that
+eval mechanism.
+
+```
+getstatic java/lang/System/out Ljava/io/PrintStream;
+invokevirtual java/io/PrintStream/println(F)V
+```

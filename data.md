@@ -18,17 +18,31 @@ In data, without [[evaluation]] these groupings are similar:
 However upon [[evaluation]], [[compilation]] and [[interpretation]] they can have different semantics.
 `{}` is the most ambitious of those three groupings:
 
-[[block]], [[code]] and [[closure]] denoted by `{}` are very similar concepts:  
+[[block]], [[code]] and [[closure]] denoted by `{}` are very similar concepts:
+
 * every [[data]] with the intention of being [evaluated](evaluation) is a [[block]]
 * every [[block]] with concrete binding is [[code]]
 * every [[code]] with a local-only binding is a [[closure]]
 
+## active data
+
+Active data means that elements will or can be [[evaluated]] at compile or runtime:
+`print(now)` in an active context evaluates `now` to the current time
+
+Whether data acts as active evaluated or evaluatable [[code]] depends on the context.
+
+## passive data
+
+To force data being read / passed verbatim, without semantic analysis, use the `data` `quote` keyword.
+
 ## Significant colon
+
 There is a subtle difference between  
 `person{name:"Joe" address{street:"no way 123"}}`  
-`person:{name="Joe" address:{street="no way 123"}}`  
+`person:{name="Joe" address:{street="no way 123"}}`
 
-While both construct an object `person`, the variant with colon constructs pure data while the variant without colon constructs the person **via a [[constructor]]**, if available.
+While both construct an object `person`, the variant with colon constructs pure data while the variant without colon
+constructs the person **via a [[constructor]]**, if available.
 
 So if previously [[type]] person is defined like
 ``` a person has a random id ```
@@ -41,7 +55,7 @@ Apart from the above canonical format, Angle can also consume [[lisp]]/[mark](ht
 
 Since these formats have different semantics, the lisp style needs a special keyword to activate the slightly modified parser.
 
-### Kat description language 
+### Kat description language
 Another slightly different format called [kdl](https://github.com/kdl-org/kdl) treats each line as a node instead of list:
 ```katy data format
 html lang="en" {

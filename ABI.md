@@ -10,6 +10,33 @@ designing and ABI is no simple feat. if only all the smart hats that design the 
 create a slightly different new ABI from all the mistakes & things that they've learned:  
 https://gankra.github.io/blah/swift-abi/
 
+# Angle abi
+
+⚠️ preliminary, subject to changing!
+
+Angle [[data]] in the wasm linear memory (and in host memory) is stored in a canonical univeral format:
+
+```
+struct Any_Header {
+    Type header;// type / kind OF the object / container, e.g. Array, String, [[Node]]
+    Type type;  // type WITHIN the container, e.g. generics or Node{.type=
+    int length; // count of elements WITHIN the container, not sizeof()
+    void *data; // ⚠️ continuation in memory OR pointer to data!
+    // void *extra_fields… in objects without data continuation
+};
+```
+
+The internal abi makes use of the memory layout of wasp [[node]]s.
+
+# Calling convention
+
+All non-primitive functions which take or return the univeral [[type]] [[node]], that is any class, object or data, uses
+the following calling convention:
+
+When multi-value is available, everything gets passed as a pair of ( [[Value]], [[Type]] )
+When multi-value is not available, everything gets passed as a [[smart-pointer]].
+See source code for details.
+
 # Canonical ABI
 
 The Wasm consortium grasped the unique opportunity by defining
