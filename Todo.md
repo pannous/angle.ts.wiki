@@ -2,6 +2,16 @@
 
 # extern "c" all imports
 
+# USE OWN POW:
+
+ƒ19 _
+Z3powIilENSt3__29enable_ifIXaasr3std13is_arithmeticIT_EE5valuesr3std13is_arithmeticIT0_EE5valueENS0_9__promoteIS2_S3_vEEE4type4typeES2_S3_
+≈
+ƒ19 std::__2::enable_if<(std::is_arithmetic<int>::value,)
+ƒ19 std::__2::enable_if<(std::is_arithmetic<int>::value) && (std::is_arithmetic<long>::value), std::__2::__promote<int,
+long, void> >::type::type pow<int, long>(int, long) ≈
+ƒ19 std::__2::enable_if<( «todo» ?) ⇨ number
+
 Node::
 int capacity = 30;// TODO !!! lol lists>100 elements;)
 int MAX_NODE_CAPACITY = 800;// TODO !!!
