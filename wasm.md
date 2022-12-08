@@ -140,7 +140,7 @@ intertype ::= u8 | s8 | s16 | u16 | s32 | u32 | s64 | u64 | f32 | f64
 			|  (variant (case <name> <id>? <intertype>?)*)
 ```
 
-While core wasm's valtype contains reference values which refer to mutable state, intertype compound values are
+While core wasm's typo contains reference values which refer to mutable state, intertype compound values are
 transitively immutable.
 
 https://github.com/WebAssembly/interface-types/blob/main/proposals/interface-types/Explainer.md
@@ -204,16 +204,16 @@ call_adapter $f : [ P* ] -> [ R* ]
 <ct>.lower_<it> : [ it ] -> [ ct ]
 char.lift : [ i32 ] -> [ char ]
 char.lower : [ char ] -> [ i32 ]
-list.lift $List $done $liftElem $destructor? : [ T:<valtype>* ] -> [ $List ]
+list.lift $List $done $liftElem $destructor? : [ T:<typo>* ] -> [ $List ]
 list.lift_count $List $liftElem $destructor? : [ T*, count:i32 ] -> [ $List ]
 list.has_count : [ (list T) ] -> [ (list T), maybe_count:i32, condition:i32 ]
 list.is_canon : [ (list E) ] -> [ (list E), maybe_byte_length:i32, condition:i32 ]
 list.lift_canon $List <memidx>? $destructor? : [ T*, offset:i32, byte_length:i32 ] -> [ $List ]
 list.lower_canon <memidx>? : [ offset:i32, (list E) ] -> []
-record.lift $Record $liftFields $destructor? : [ T:<valtype>* ] -> [ $Record ]
-record.lower $Record $lowerFields : [ T:<valtype>*, $Record ] -> [ U:<valtype>* ]
-variant.lift $Variant $case $liftCase? $destructor? : [ T:<valtype>* ] -> [ $Variant ]
-variant.lower $Variant $lowerCase* : [ T:<valtype>*, $Variant ] -> [ U:<valtype>* ]
+record.lift $Record $liftFields $destructor? : [ T:<typo>* ] -> [ $Record ]
+record.lower $Record $lowerFields : [ T:<typo>*, $Record ] -> [ U:<typo>* ]
+variant.lift $Variant $case $liftCase? $destructor? : [ T:<typo>* ] -> [ $Variant ]
+variant.lower $Variant $lowerCase* : [ T:<typo>*, $Variant ] -> [ U:<typo>* ]
 ```
 
 ```
@@ -268,7 +268,7 @@ https://github.com/WebAssembly/proposal-type-imports/blob/master/proposals/type-
 ```
 (import "..." "..." (type $t))
 (export "..." (type <heaptype>))
-(type $t (private <valtype>*))
+(type $t (private <typo>*))
 ```
 
 E.g. a file API might look like
@@ -288,7 +288,7 @@ with private implementation
 Instructions type <typetype> is an import description with a type constraint sub <heaptype> describes the type of a type
 import, with an upper bound
 
-private <valtype>* is a new form of type definition private.new <typeidx> creates a value of private type
+private <typo>* is a new form of type definition private.new <typeidx> creates a value of private type
 private.get <typeidx> <fieldidx> reads a field from a private value
 
 ### wasm binary format
