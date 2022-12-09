@@ -47,7 +47,7 @@ so 'find' would return (for example) :
 0x7F000000.FFFFFFFF == signed int32,2^32-1   OR
 0x7FFFFFFF.FFFFFFFF == signed int60,2^32-1   NOTE: 0x7F==-1 in LEB128
 0x7F00F000.FFFFFFFF == pointer to int32
-0x7E00F000.DEADBEAF == pointer to int64
+0x7E00F000.DEADBEAF == pointer to i64
 0x7D000000.FFFFFFFF == float32
 0x7C00F000.DEADBEAF == pointer to float64
 0xC0000000.00000048 == char 'A' 
@@ -111,7 +111,7 @@ Whenever interacting with other (c-compiled) code, any ABI breaks anyways. It is
 In this 32 bit smart pointer scheme only a very limited number of primitive types could be declared:
 * 0x0 [[int28]]
 * 0x1 or 0xF [[signed int28]]
-* 0x10 long pointer (i64*/int64*)
+* 0x10 long pointer (i64*/i64*)
 * 0x1E little endian something vs 0xBE
 * 0x2 float28 (really?)
 * 0x3 byte[3]/char[3] ABC (why lol) see 0x4, 0x7

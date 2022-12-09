@@ -46,14 +46,15 @@ a [Canonical ABI](https://github.com/WebAssembly/component-model/blob/main/desig
 Thanks to [[multi-value]] being already a defactor standard in [[wasm]], the [[Angle]] ABI fully makes use of it:
 
 All functions are [[polymorphic]] in parameter and return types:
-each value is a pair of TypedValue(int32,int64)
-In fact the pair (int32 int64) is always easy to read as in the Angle [[ABI]]
+each value is a pair of TypedValue(int32,i64)
+In fact the pair (int32 i64) is always easy to read as in the Angle [[ABI]]
 int32 is always the type
-int64 is always the value, now matter what.
+i64 is always the value, now matter what.
 
 Since our ValueType is different from the wasm-internal Valtype (int32 = 0x7f …), we can still use a sprinkle of magic
 on them and treat them
-as [[smart-pointer]]s. Another rationale for using i32 as pointers and i64 as numbers/values is that 99.9% percent of functions handle types other than int32.
+as [[smart-pointer]]s. Another rationale for using i32 as pointers and i64 as numbers/values is that 99.9% percent of
+functions handle types other than int32.
 
 The value can still be a pointer (if the type indicates so), but it shouldn't be a 64bit smart-pointer as there is simply no need for them.
 
@@ -105,3 +106,22 @@ we add "undecoded UTF-8" which may need costly transformations to UTF-32 for som
 Languages like Java and Python which have a fat runtime that they don't include with every program and can afford anything. In addition, Java / C # also has JIT compilation that allow them to speed up the whole thing by eliminating most of extra runtime checks. We cannot afford to complicate the runtime this way.
 
  -->
+
+# WASI
+
+https://github.com/WebAssembly/WASI/blob/main/legacy/application-abi.md
+
+A command exports a function named _start, with no arguments and no return values.
+
+_start is the default export which is called when the user doesn't select a specific function to call. Commands may also
+export additional functions, (similar to "multi-call" executables), which may be explicitly selected by the user to run
+instead.
+
+Except as noted below, commands shall not export any mutable globals, tables, or linear memories.
+
+Command instances may assume that they will be called from the environment at most once. Command instances may assume
+that none of their exports are accessed outside the duration of that call.
+
+All other modules are reactors. A reactor may export a function named _initialize, with no arguments and no return
+values.
+

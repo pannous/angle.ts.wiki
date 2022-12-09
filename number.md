@@ -2,7 +2,7 @@ Number is an abstract type in Angle.
 
 It encapsulates [[integer]] [[float]] ([[real]]) [[bignum]] [[natural]] [[rational]] and [[complex]] numbers
 
-as well as primitive/internal types [[bool]], [[byte]] (unsigned int8), int32, int64 (always signed), [[leb128]]
+as well as primitive/internal types [[bool]], [[byte]] (unsigned int8), int32, i64 (always signed), [[leb128]]
 and [[smart pointers]] : [[int28]] and [[int60]]
 
 The internal number types are mostly isolated from the user facing `number` [[type]], which handles automatic casting,
