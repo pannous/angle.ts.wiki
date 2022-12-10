@@ -11,8 +11,15 @@ Angle offers
 * a in {a:1 b:2} == 1
 * a of {a:1 b:2} == 1
 
-The bracket version allows complex expressions, whereas `'#' 'in' and 'of'` [bind](precedence) tightly, so 
- 
+# Direct access
+
+Bracket indexing is as a general rule close to metal:
+"abc"[1]='B' manipultates the byte sequence blindly,
+whereas
+"abc"#2="β" sets the [[character]] unicode safely.
+
+The bracket version allows complex expressions, whereas `'#' 'in' and 'of'` [bind](precedence) tightly, so
+
 `1 + 1 in {1:2} == 1 + {1:2}['1'] == 1+2`  
 TODO: REALLY ?  
 `1 + 1 in {1:3} == (1+1) in {1:3} == false`  
