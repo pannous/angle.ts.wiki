@@ -7,9 +7,9 @@ https://wasm-feature-detect.surma.technology/
 
 Supported wasm features as of 2021:
 
-Most importantly [[multi-value]] is supported on all platforms
-
 https://webassembly.org/roadmap/ !
+
+https://github.com/WebAssembly/proposals
 
 Node16  |Chrome |Safari |WebKit |Firefox|Feature
 --------|-------|-------|-------|-------|---------
@@ -59,8 +59,10 @@ Wasmer  |Wasmtime|Wasm3 |Wasmedge |Firefox|Feature
 ?	|?	 |?	|  ?	|  ?	| [import/script type=module](https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration)
 ?	|?	 |?	|  ?	|  ?	| [multi-memory](https://github.com/WebAssembly/multi-memory) error: only one memory block allowed
 
+Most importantly [[multi-value]] is supported on all platforms
+
 [1] : https://github.com/wasmerio/interface-types
-[2] :
+[2] : 
 
 threads & tailCall are supported by [wasmedge](https://wasmedge.org), together with interruptible aot instruction-count
 gas and time metering.
