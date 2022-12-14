@@ -91,6 +91,11 @@ Most importantly [[multi-value]] is supported on all platforms
 
 Apple is intentionally limiting the mobile web to force your hand to create an app.
 
+# wasix and witx
+
+To try out cutting edge or extended functionality try this:
+https://docs.rs/wasix/latest/wasix/index.html
+
 # annotations
 
 [https://github.com/WebAssembly/annotations](https://github.com/WebAssembly/annotations/blob/main/proposals/annotations/Overview.md)
