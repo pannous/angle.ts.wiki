@@ -12,8 +12,8 @@ The browsers Angle runtime expects the same interface. If not used these two imp
 custom environments:
 
 ```
-let nop = x=>x
-imports={env:{init_graphics:nop,paint:nop}}
+let nop_ = x=>x
+imports={env:{init_graphics:nop_,paint:nop_}}
 ```
 
 https://schellingb.github.io/ClangWasm/WebGL/loader.html

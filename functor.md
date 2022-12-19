@@ -14,4 +14,4 @@ end
 
 ```
 
-redefining if. calling [[optional]] blocks results in nop if empty
+redefining if. calling [[optional]] blocks results in nop_ if empty
