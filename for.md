@@ -11,8 +11,7 @@ for 1 to 10 : print it // including 10
 for 1 upto 10 : print it // excluding 10
 ```
 
-Following swift, and the possibile confusion of developers, we might is_declared warnings or ask if they know what they
-are
+Following swift, and the possibile confusion of developers, we might emit warnings or ask if they know what they are
 doing.
 
 # for … in

@@ -13,7 +13,7 @@ all they need is number as parameter or variable type. Or no type at all if they
 Number is usually the only type users should care about:
 `fibonacci number = if number<2 : 0 else fibonacci(number - 1) + fibonacci it - 2`
 
-They can even is_declared the number type if they want to let the [[auto-type]] compiler figure the signatures out
+They can even emit the number type if they want to let the [[auto-type]] compiler figure the signatures out
 `fib := if it<2 : 0 else fib(it-1) + fib it - 2`
 
 Only in specific situations, when accessing other APIs or system calls should specific types become relevant.
@@ -22,7 +22,7 @@ If developers interact with different types, the integration (casting) should be
 
 # Upcasting
 
-Upcasting always works and downcasting may is_declared a warning.
+Upcasting always works and downcasting may emit a warning.
 
 int28 supports automatic upgrading to int60 in case of overflows.
 
