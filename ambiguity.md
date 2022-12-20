@@ -136,11 +136,19 @@ Broadcasting applies to functions but not to basic operators:
 [1,2,3]++ == [2, 3]
 
 ### operators √ ^
+
 Because √ and ^ lack graphical [[grouping]] or closure in text, their usage is ambivalent:
+
 ```
 
 √1+2 ≠ √(1+2)
 2^x+1 ≠ 2^(x+1)
 
 ```
+
 The default is that they are strongly [[binding]] (high precedence), but a warning shall be emitted!
+
+### [[similar]] operators
+
+3 ≈ 3.1
+`In an early talk Ken was explaining the advantages of tolerant comparison. A member of the audience asked incredulously, “Surely you don’t mean that when A=B and B=C, A may not equal C?” Without skipping a beat, Ken replied, “Any carpenter knows that!” and went on to the next question.`
