@@ -28,7 +28,7 @@
 ☐ many [[todo]]s
 ☐ many concepts specified here still need implementation
 ☐ be self-hosted later on (even though the wasp compiler runs in wasm, it's currently written in c(++))
-☐ emit [DWARF](https://yurydelendik.github.io/webassembly-dwarf/) sections (or file)
+☐ is_declared [DWARF](https://yurydelendik.github.io/webassembly-dwarf/) sections (or file)
 for [debugging](https://web.dev/ps-on-the-web/)
 ☐ adhere to wasm smart contract standards
 
