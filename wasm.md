@@ -22,6 +22,7 @@ Node16  |Chrome |Safari |WebKit |Firefox|Feature
 ✔️	|✔️	|✔️	| ✔️	| ✔️	|mutableGlobals
 ✔️[1] 	|✔️	|✔️	| ❌	| ✔️	|referenceTypes (externref)
 ✔️	|✔️	|✔️	| ❌	| ✔️	|saturatedFloatToInt
+✔️	|✔️	|✔️	| ✔️	| ✔️	|streamingCompilation
 ✔️	|✔️	|✔️	| ✔️	| ✔️	|signExtensions
 ✔️⚠️	|✔️⚠️	|❌	| ❌	| ✔️⚠️	|SIMD ⚠️ ⇨ [Flexible Vectors](https://github.com/WebAssembly/flexible-vectors/blob/main/proposals/flexible-vectors/FlexibleVectors.md) 
 ❌	|✔️	|❌	| ❌	| ❌ 	|tailCall
@@ -35,6 +36,8 @@ Node16  |Chrome |Safari |WebKit |Firefox|Feature
 
 [[wit]] / wasm world [Component Model](https://github.com/WebAssembly/component-model/tree/main/design/mvp) MVP
 [Canonical ABI](https://github.com/WebAssembly/component-model/blob/main/design/mvp/CanonicalABI.md)
+[webidl]()
+[strings](https://github.com/WebAssembly/stringref)
 
 
 Wasmer  |Wasmtime|Wasm3 |Wasmedge |Firefox|Feature
