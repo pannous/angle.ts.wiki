@@ -178,8 +178,8 @@ void stretch_y(point& p){p->y*=2;}
 
 ```wasp
 stretch_y {1,2}  # unsave 
-stretch_y {1,2}  # save if reflected upon c with canonical abi
-stretch_y point{1,2}  # extra save, don't pass class, but just POINTER to data according to abi
+stretch_y {1,2}  # file if reflected upon c with canonical abi
+stretch_y point{1,2}  # extra file, don't pass class, but just POINTER to data according to abi
 ```
 
 # gnu style
