@@ -52,6 +52,17 @@ It doesn't help that there is some ambiguity confusion about natural language an
 
 See [[monad]] for abstract handling of optional types and extensions.
 
-Todo: Conceptually clarify potential identity, similarities and differences between `dot et pipe . & |` vs and/or/then/after/before function composition.
+Todo: Conceptually clarify potential identity, similarities and differences between `dot et pipe . & |` vs
+and/or/then/after/before function composition.
 
-With [[significant-whitespace]] one could also use the pipe operator to denote [[lambda]] functions but that is doubtful.
+With [[significant-whitespace]] one could also use the pipe operator to denote [[lambda]] functions but that is
+doubtful.
+
+# mirror operator
+
+The pipe operator can be understood to mirror the order of arguments to a function.
+`x | f := f x == f(x)`
+
+# todo right side application
+
+would (x)f ever be valid syntax? would it be equivalent to f(x)? would it be desirable? 
