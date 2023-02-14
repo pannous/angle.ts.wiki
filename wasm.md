@@ -11,34 +11,45 @@ https://webassembly.org/roadmap/ !
 
 https://github.com/WebAssembly/proposals
 
-Node16  |Chrome |Safari |WebKit |Firefox|Feature
+Node20  |Chrome |Safari |WebKit |Firefox|Feature
 --------|-------|-------|-------|-------|---------
 ✔️	|✔️	|✔️	| ✔️	| ✔️	|[multiValue](multi-value)
 ✔️	|✔️	|✔️	| ✔️	| ✔️	|bigInt
 ✔️	|✔️	|✔️	| ❌	| ✔️	|bulkMemory
-❌	|✔️	|✔️	| ❌	| ✔️ 	|exceptions
-❌	|❌	|❌	| ❌	| ❌ 	|extendedConst
-?	|❌	|❌	| ❌	| ❌ 	|memory64
+✔️		|✔️	|✔️	| ❌	| ✔️ 	|exceptions
+✔️		|❌	|❌	| ❌	| ❌ 	|extendedConst
+✔️		|❌	|❌	| ❌	| ❌ 	|memory64
 ✔️	|✔️	|✔️	| ✔️	| ✔️	|mutableGlobals
 ✔️[1] 	|✔️	|✔️	| ❌	| ✔️	|referenceTypes (externref)
 ✔️	|✔️	|✔️	| ❌	| ✔️	|saturatedFloatToInt
 ✔️	|✔️	|✔️	| ✔️	| ✔️	|streamingCompilation
 ✔️	|✔️	|✔️	| ✔️	| ✔️	|signExtensions
-✔️⚠️	|✔️⚠️	|❌	| ❌	| ✔️⚠️	|SIMD ⚠️ ⇨ [Flexible Vectors](https://github.com/WebAssembly/flexible-vectors/blob/main/proposals/flexible-vectors/FlexibleVectors.md) 
-❌	|✔️	|❌	| ❌	| ❌ 	|tailCall
+✔️	|✔️	|❌	| ❌	| ✔️	|SIMD ⚠️ ⇨ [Flexible Vectors](https://github.com/WebAssembly/flexible-vectors/blob/main/proposals/flexible-vectors/FlexibleVectors.md) relaxed-simd
+✔️|✔️	|❌	| ❌	| ❌ 	|tailCall
 ✔️	|✔️/❌  |❌	| ❌	| ❌ 	|threads
-?	|?	|?	|  ?	|  ?	| typeReflection
+✔️|✔️ |? 	| ? 	|✔️ 		| GC: reference-types type struct (Chrome 108, FF 111)
+?	|?	|?	|  ?	|  ?	| GC: interface types <= webidl ≠ reference-types   
+?	|?	 |?	|  ?	|  ?	| [type imports](https://github.com/WebAssembly/proposal-type-imports) [Overview](https://github.com/WebAssembly/proposal-type-imports/blob/main/proposals/type-imports/Overview.md)
 ?	|?	|?	|  ?	|  ?	| [funcReferences](https://github.com/WebAssembly/function-references)
-?	|?	|?	|  ?	|  ?	| interface types <= webidl
-?	|?	|?	|  ?	|  ?	| [type imports](https://github.com/WebAssembly/proposal-type-imports)
-?	|?	|?	|  ?	|  ?	| [import/script type=module](https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration)
-?	|?	|?	|  ?	|  ?	| [multi-memory](https://github.com/WebAssembly/multi-memory) error: only one memory block allowed
+?	|?	|?	|  ?	|  ?	| [import/script type=module](https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration) 
+?	|?	|?	|  ?	|  ?	| https://github.com/tc39/proposal-import-reflection import module Foo from "foo.wasm";
+✔️	|?	|?	|  ?	|  ?	| typeReflection ?
+❌	|❌	|❌	|  ❌	|  ❌	| [multi-memory](https://github.com/WebAssembly/multi-memory) 
+
+# binaryen
+
+[binaryen](http://github.com/WebAssembly/binaryen.git) `wasm-as --all` is always first to implement proposals:
+✔️ multi-memory
+✔️ GC
+✔️ GC non-null locals
+✔️ strings
+✔️ extended const
 
 [[wit]] / wasm world [Component Model](https://github.com/WebAssembly/component-model/tree/main/design/mvp) MVP
 [Canonical ABI](https://github.com/WebAssembly/component-model/blob/main/design/mvp/CanonicalABI.md)
 [webidl]()
 [strings](https://github.com/WebAssembly/stringref)
-
+[SharedArrayBuffer] has lately been DISABLED in all browsers!
 
 Wasmer  |Wasmtime|Wasm3 |Wasmedge |Firefox|Feature
 --------|--------|------|-------|-------|---------
@@ -57,15 +68,17 @@ Wasmer  |Wasmtime|Wasm3 |Wasmedge |Firefox|Feature
 ✔️	|✔️/❌   |❌	| ✔️	| ❌ 	|threads
 ?	|?	 |?	|  ?	|  ?	| typeReflection
 ?	|?	 |?	|  ?	|  ?	| [funcReferences](https://github.com/WebAssembly/function-references)
-✔️[1]	|✔️[2]	 |?	|  ?	|  ?	| interface types / component model <= webidl
-?	|?	 |?	|  ?	|  ?	| [type imports](https://github.com/WebAssembly/proposal-type-imports)
+✔️[1]	|✔️[2]	 |?	|  ✔️	|  ?	| interface types / reference-types component model <= webidl
+?	|?	 |?	|  ?	|  ?	| [type imports](https://github.com/WebAssembly/proposal-type-imports) [Overview](https://github.com/WebAssembly/proposal-type-imports/blob/main/proposals/type-imports/Overview.md)
 ?	|?	 |?	|  ?	|  ?	| [import/script type=module](https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration)
-?	|?	 |?	|  ?	|  ?	| [multi-memory](https://github.com/WebAssembly/multi-memory) error: only one memory block allowed
+?	|?	 |?	|  ✔️	|  ?	| [multi-memory](https://github.com/WebAssembly/multi-memory) error: only one memory block allowed
+
+https://github.com/WasmEdge/WasmEdge/issues/1122
 
 Most importantly [[multi-value]] is supported on all platforms
 
-[1] : https://github.com/wasmerio/interface-types
-[2] : 
+[1] : https://github.com/wasmerio/interface-types see [[struct]]
+[2] :
 
 threads & tailCall are supported by [wasmedge](https://wasmedge.org), together with interruptible aot instruction-count
 gas and time metering.
@@ -416,3 +429,11 @@ frame … end
 https://github.com/WebAssembly/tool-conventions
 
 see [[debug]]
+
+# SharedArrayBuffer
+
+SharedArrayBuffer has been turned off by default after Spectre:
+https://developer.chrome.com/blog/enabling-shared-array-buffer/
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer
+only available to pages that are cross-origin isolated.
+WebAssembly.Memory can still be used to get an instance of SharedArrayBuffer!

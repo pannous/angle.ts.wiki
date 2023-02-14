@@ -216,3 +216,42 @@ extendible structs are just called `extendible` or `expandable`
 extendible struct are also called `open struct`
 
 Currently the keyword `record` is aliased to struct but may receive specific semantics in the future.
+
+# wit interfaces types as implemented in v8 (node v20) :
+```
+
+(module
+(type ${f64_f64} (struct (field f64) (field f64)))
+(type $f64_f64_=>_ref|{f64_f64}| (func (param f64 f64) (result (ref ${f64_f64}))))
+(type $ref|{f64_f64}|_=>_f64 (func (param (ref ${f64_f64})) (result f64)))
+(export "create_point" (func $0))
+(export "length" (func $1))
+(func $0 (param $0 f64) (param $1 f64) (result (ref ${f64_f64}))
+(struct.new ${f64_f64}
+(local.get $0)
+(local.get $1)
+)
+)
+(func $1 (param $0 (ref ${f64_f64})) (result f64)
+(f64.add
+(f64.mul
+(struct.get ${f64_f64} 0
+(local.get $0)
+)
+(struct.get ${f64_f64} 0
+(local.get $0)
+)
+)
+(f64.mul
+(struct.get ${f64_f64} 1
+(local.get $0)
+)
+(struct.get ${f64_f64} 1
+(local.get $0)
+)
+)
+)
+)
+)
+
+```
