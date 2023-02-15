@@ -11,6 +11,7 @@ https://webassembly.org/roadmap/ !
 
 https://github.com/WebAssembly/proposals
 
+# HOSTS BROWSERS
 Node20  |Chrome |Safari |WebKit |Firefox|Feature
 --------|-------|-------|-------|-------|---------
 ✔️	|✔️	|✔️	| ✔️	| ✔️	|[multiValue](multi-value)
@@ -51,21 +52,31 @@ Node20  |Chrome |Safari |WebKit |Firefox|Feature
 [strings](https://github.com/WebAssembly/stringref)
 [SharedArrayBuffer] has lately been DISABLED in all browsers!
 
+# TOOLS
+
+Binaryen | Binaryen | Wabt | Feature  
+wasm-as | wasm-objdump| wat2wasm |
+---------|-------------|----------|----------
+✔️ | ✔️ | [multiValue](multi-value)
+✔️ | ❌ | stringref https://github.com/WebAssembly/wabt/issues/2144
+
+# RUNTIMES
+
 Wasmer  |Wasmtime|Wasm3 |Wasmedge |Firefox|Feature
 --------|--------|------|-------|-------|---------
-✔️	|✔️	 |✔️	| ✔️	| ✔️	|[multiValue](multi-value)
-✔️	|✔️	 |✔️	| ✔️	| ✔️	|bigInt
-✔️	|✔️	 |✔️	| ✔️	| ✔️	|bulkMemory
-❌	|✔️	 |✔️	| ✔️	| ✔️ 	|exceptions
-❌	|❌	 |❌	| ✔️	| ❌ 	|extendedConst
-?	|❌	 |❌	| ✔️	| ❌ 	|memory64
-✔️	|✔️	 |✔️	| ✔️	| ✔️	|mutableGlobals
-✔️[1] 	|✔️	 |✔️	| ✔️	| ✔️	|referenceTypes (externref)
-✔️	|✔️	 |✔️	| ✔️	| ✔️	|saturatedFloatToInt
-✔️	|✔️	 |✔️	| ✔️	| ✔️	|signExtensions
-✔️⚠️	|✔️⚠️	 |❌	| ✔️⚠️	| ✔️⚠️	|SIMD ⚠️ ⇨ [Flexible Vectors](https://github.com/WebAssembly/flexible-vectors/blob/main/proposals/flexible-vectors/FlexibleVectors.md) 
-❌	|✔️	 |❌	| ✔️	| ❌ 	|tailCall
-✔️	|✔️/❌   |❌	| ✔️	| ❌ 	|threads
+✔️	|✔️	 |✔️	| ✔️	|	|[multiValue](multi-value)
+✔️	|✔️	 |✔️	| ✔️	| 	|bigInt
+✔️	|✔️	 |✔️	| ✔️	| 	|bulkMemory
+❌	|✔️	 |✔️	| ✔️	|  	|exceptions
+❌	|❌	 |❌	| ✔️	| 	|extendedConst
+?	|❌	 |❌	| ✔️	| 	|memory64
+✔️	|✔️	 |✔️	| ✔️	| 	|mutableGlobals
+✔️[1] 	|✔️	 |✔️	| 	| ✔️	|referenceTypes (externref)
+✔️	|✔️	 |✔️	| ✔️	| 	|saturatedFloatToInt
+✔️	|✔️	 |✔️	| ✔️	| 	|signExtensions
+✔️⚠️	|✔️⚠️	 |❌	| ⚠️	| ✔️⚠️	|SIMD ⚠️ ⇨ [Flexible Vectors](https://github.com/WebAssembly/flexible-vectors/blob/main/proposals/flexible-vectors/FlexibleVectors.md) 
+❌	|✔️	 |❌	| ✔️	| 	|tailCall
+✔️	|✔️/❌   |❌	| 	| ❌ 	|threads
 ?	|?	 |?	|  ?	|  ?	| typeReflection
 ?	|?	 |?	|  ?	|  ?	| [funcReferences](https://github.com/WebAssembly/function-references)
 ✔️[1]	|✔️[2]	 |?	|  ✔️	|  ?	| interface types / reference-types component model <= webidl
@@ -437,3 +448,13 @@ https://developer.chrome.com/blog/enabling-shared-array-buffer/
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer
 only available to pages that are cross-origin isolated.
 WebAssembly.Memory can still be used to get an instance of SharedArrayBuffer!
+
+# wast vs wat
+
+Binaryen uses wast, wabt uses wat
+
+Binaryen wast is ahead with implementing features like reference types
+wabt wat is has better more forgiving syntax (no brackets needed)
+
+wabt wat2wasm --version 1.0.32
+binaryen wasm-as --version 111 
