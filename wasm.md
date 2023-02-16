@@ -449,6 +449,10 @@ https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects
 only available to pages that are cross-origin isolated.
 WebAssembly.Memory can still be used to get an instance of SharedArrayBuffer!
 
+# package registries
+
+wasmer is now able to run WAPM packages directly via `wasmer run`
+
 # wast vs wat
 
 Binaryen uses wast, wabt uses wat
