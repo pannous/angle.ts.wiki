@@ -356,9 +356,9 @@ wasm-ld --shared-memory if compiled with 'atomics' or 'bulk-memory'
 # bulk-memory
 
 ```
-table.init: copy a region from an element segment
+table.value: copy a region from an element segment
 
-memory.init: copy a region from a data segment
+memory.value: copy a region from a data segment
 top-2: destination address
 top-1: offset into the source segment
 top-0: size of memory region in bytes
@@ -403,7 +403,7 @@ Alternatively connect directly to v8's MemMove function
   (if (global.get 0)
 
     ;; copy data segment 1 into memory 0 (the 0 is implicit)
-    (memory.init 1
+    (memory.value 1
       (i32.const 16)    ;; target offset
       (i32.const 0)     ;; source offset
       (i32.const 7))    ;; length
