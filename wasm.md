@@ -455,10 +455,10 @@ wasmer is now able to run WAPM packages directly via `wasmer run`
 
 # wast vs wat
 
-Binaryen uses wast, wabt uses wat
+The .wast extension is now used for the scripting language used by the WebAssembly test suite.
 
-Binaryen wast is ahead with implementing features like reference types
-wabt wat is has better more forgiving syntax (no brackets needed)
+Binaryen wasm-as is ahead with implementing features like reference types
+wabt wat2wasm has better more forgiving syntax (no brackets needed)
 
-wabt wat2wasm --version 1.0.32
+wabt wat2wasm --version 1.0.32 (mozilla …)
 binaryen wasm-as --version 111 
