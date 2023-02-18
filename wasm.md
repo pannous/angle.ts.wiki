@@ -108,6 +108,15 @@ https://github.com/WebAssembly/component-model/blob/main/design/mvp/CanonicalABI
 https://github.com/WebAssembly/component-model/blob/main/design/mvp/canonical-abi/definitions.py
 
 [https://github.com/WebAssembly/annotations](https://github.com/WebAssembly/annotations/blob/main/proposals/annotations/Overview.md)
+WasmEdge OK
+supported by wat2wasm but not wasm-as
+
+```
+(module (@name "Gümüsü")
+  (func $lambda (@name "λ") (@js ignore) )
+)
+```
+
 https://github.com/WebAssembly/relaxed-simd/issues/ CANCER proposal, please stop it and add
 abstract vector ops `i32.vector_add(a,b,out,length)`
 
@@ -457,8 +466,8 @@ wasmer is now able to run WAPM packages directly via `wasmer run`
 
 The .wast extension is now used for the scripting language used by the WebAssembly test suite.
 
-Binaryen wasm-as is ahead with implementing features like reference types
-wabt wat2wasm has better more forgiving syntax (no brackets needed)
+Binaryen wasm-as is ahead with implementing features like reference types, struct, array, stringref, i8, i16
+wabt wat2wasm has better more forgiving syntax (no brackets needed) but understands no wasm 2.0
 
 wabt wat2wasm --version 1.0.32 (mozilla …)
 binaryen wasm-as --version 111 

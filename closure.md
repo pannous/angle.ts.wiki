@@ -83,9 +83,15 @@ let sum = [1, 4, 2, 3].iter().cloned()
     .filter(|x| x % 2 == 0)
     .fold(0, |sum, i| sum + i);
 ```
+
 has it's own charm because it is easier to type than => and |x| is reminiscent of (x) as parameter.
 
 Difference between assigned lambdas and functions?
- `f=(x)=>x*x` lambdas are only visible in the current context
- `f(x)=x*x` functions are visible in the current class, file or everywhere 
+`f=(x)=>x*x` lambdas are only visible in the current context
+`f(x)=x*x` functions are visible in the current class, file or everywhere
 But for inner functions ( function declarations within other functions) these concepts could be unified (?)
+
+# closures in wasm with GC:
+
+https://github.com/WebAssembly/gc/blob/main/proposals/gc/Overview.md
+```(type $code-f64-f64 (func (param $env (ref $clos-f64-f64)) (param $y f64) (result f64)))``` …
