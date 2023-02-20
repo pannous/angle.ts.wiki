@@ -67,9 +67,10 @@ etc
 ```
 The first byte expresses the internal type
 
-One not so striking reason to use a 64 instead of a 32 bit scheme is that UTF60 codepoints are repräsentable.
+One not so striking reason to use a 64 instead of a 32 bit scheme is that UTF60 codepoint1 are repräsentable.
 
-To prevent overflow errors in [[int28]]/[[int60]] and float28/float60 additions, the heading hex 0x01 and 0x03 should be reserved/unused.
+To prevent overflow errors in [[int28]]/[[int60]] and float28/float60 additions, the heading hex 0x01 and 0x03 should be
+reserved/unused.
 As for multiplication, the expected type of int28*int28 should be int60 and int60*int60->[[bignum]].
 For signed/negative int, maybe the hex 0xF / 0xFF should be reserved.
 
@@ -163,7 +164,7 @@ immediately in linear memory. Problem: when passing this string, it would have t
 0x1000DADA to that string. 0x1E is a good choice for the header as it rarely occurs in usual UTF8: '\x1e': ASCII/Unicode
 U+001E (category Cc: Other, control)
 
-# Whole nodes?
+# Whole node_pointer?
 
 one could go full crazy an split all fn(Node) calls into fn(node_name,node_type,node_value) after moving children to
-value. Why though? nodes reside in memory anyways, so getting node.name ... on demand is FINE.
+value. Why though? node_pointer reside in memory anyways, so getting node.name ... on demand is FINE.

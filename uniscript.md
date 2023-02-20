@@ -61,10 +61,13 @@ representation.
 
 # Fonts
 
-Unicode and fonts have conceptual overlap in font faces such as bold and italic but there are also fonts rendereing a normal A as fracture 𝔄.
+Unicode and fonts have conceptual overlap in font faces such as bold and italic but there are also fonts rendereing a
+normal A as fracture 𝔄.
 
-In an ideal world there would be a cleaner separation between unicode entities and visual variants. This is unfortunately out of scope. With a tiny chance
-uniscript would stop or even undo the proliferation of codepoints such as ♡ => 🤎 by adding colors as unicode control characters instead of arbitrarily combining
+In an ideal world there would be a cleaner separation between unicode entities and visual variants. This is
+unfortunately out of scope. With a tiny chance
+uniscript would stop or even undo the proliferation of codepoint1 such as ♡ => 🤎 by adding colors as unicode control
+characters instead of arbitrarily combining
 a select number of entities with a select number of colors.
 
 https://en.wikipedia.org/wiki/Unicode_control_characters

@@ -59,7 +59,7 @@ This internal distinction however is almost completely invisible to the develope
 
 Compare with NamedTuple(x: Int32, y: String) in ruby and [[record]] in C#
 
-# nodes as implicit structs
+# node_pointer as implicit structs
 
 Todo: can angle distinguish between un-[[charged]] data and implicit struct template prototypes?
 
@@ -209,7 +209,7 @@ Upon using extendible structs in abis the behaviour for the extra elements needs
 ⚠️ Angle classes are similar to extendible structs!
 However since [[Angle]] [[class]]es are of type [[node]], the extra members will be handled transparently.
 
-That is: while usage of structs in abi calls require strict memory layout, internal (or external) passing of nodes is always just a reference / pointer to a wasp node tree.
+That is: while usage of structs in abi calls require strict memory layout, internal (or external) passing of node_pointer is always just a reference / pointer to a wasp node tree.
 
 # aliases
 extendible structs are just called `extendible` or `expandable`

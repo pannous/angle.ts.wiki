@@ -57,9 +57,11 @@ Example:
     email optional
   }
 ```
-Here the field name must always have a provided value, but the type of name is not specified, inferred to be Name by [[type matching]], which is compatible to [[String]], as all nodes in angle.
+Here the field name must always have a provided value, but the type of name is not specified, inferred to be Name
+by [[type matching]], which is compatible to [[String]], as all node_pointer in angle.
 
-Here phone number on the other hand has a provided type of Number (through syntax and inference rules) but the field is not marked as required, making it semi optimal by default.
+Here phone number on the other hand has a provided type of Number (through syntax and inference rules) but the field is
+not marked as required, making it semi optimal by default.
 
 Here email has inferred type Email but optional values:  
 It can be [[absent]] or [[missing]] or [[empty]], which is internally expressed by different kinds of typed [[null]]:  

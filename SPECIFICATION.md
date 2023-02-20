@@ -23,9 +23,9 @@ While it looks very different to lisp, it is in fact a very similar
 With very few axioms and primitives:
 
 ##  Operators:
-* `:` pair : turn two nodes into a pair, `a:3` (hashed+symbolic). almost identical to:
-* `=` value : turn two nodes into a variable pair, `a=3`
-* `,` list : turn two nodes into a list. Append if one is a list. 'cons' in lisp
+* `:` pair : turn two node_pointer into a pair, `a:3` (hashed+symbolic). almost identical to:
+* `=` value : turn two node_pointer into a variable pair, `a=3`
+* `,` list : turn two node_pointer into a list. Append if one is a list. 'cons' in lisp
 * `;` list : end expression/statements, list inside a block. if 1 : 0 ;
 * `.` `#` `of` `in` `'s` selection: garden of house == house.garden == house's garden xs.1 xs#1
 * `|` pipe/then : output of last command as input for next command. `ls ~ | sort`
@@ -51,7 +51,7 @@ If attatched to objects, [],(),{} have different semantics:
 ### brackets
 * […] attributes meta modifiers decorators annotations adjectives adverbs
 * (…) groups parameters signatures attributes lists head
-* {…} body blocks maps lambdas closures children nodes
+* {…} body blocks maps lambdas closures children node_pointer
 * «…» other brackets behave like ()/{} until specified
 * x[…] index patterns selectors matches 
 

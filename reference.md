@@ -12,7 +12,8 @@ Wasp as data language can represent cyclic graphs through references independent
 like [[Angle]]).
 
 [[TODO]]
-Previous nodes can be referenced either via semantically meaningful `id` [[field]] or by name using a special reference
+Previous node_pointer can be referenced either via semantically meaningful `id` [[field]] or by name using a special
+reference
 prefix `$`.
 
 This concept is WIP and subject to changing.

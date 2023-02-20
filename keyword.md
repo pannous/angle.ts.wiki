@@ -14,7 +14,8 @@ efficiency reasons and to allow syntactic sugar such as `if 1:exit`.
 [[optional]] values get denoted via [[maybe]] or '?' sigil [[keyword]].  
 [[required]] values get denoted via '!' sigil [[keyword]], or by default.
 
-[[enum]] and [[variant]] are aliases which are only needed for interop, otherwise all nodes are prone to [[matching]]
+[[enum]] and [[variant]] are aliases which are only needed for interop, otherwise all node_pointer are prone
+to [[matching]]
 
 Special care should be given to the _and_ operator, which could in theory reflect much of the natural behavior:  
 Set union: women and children  

@@ -15,7 +15,7 @@ enum Type {
 	expression, // one plus one
 	declaration, // x:=1
 	strings,
-	codepoints,
+	codepoint1,
 	arrays, // Node[] vs any[]? vs
 	buffers, // int[]
 	reals,

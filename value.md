@@ -36,7 +36,7 @@ enum Type {// todo: merge Node.kind with Node.class(?)
     declaration, // x:=1
     assignment, // x = 1 // really?? needs own TYPE?
     strings,
-    codepoints,
+    codepoint1,
     arrays, // Node[] vs any[]? vs
     buffers, // int[]
     reals,

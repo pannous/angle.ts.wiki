@@ -4,7 +4,8 @@
 The fundamental data type of lisp is a list,   
 The fundamental data type of wasp is a [[node]]:
 
-A node can express different forms of [[data]], it contains a list of other nodes, which might be [[key]]-[[value]]-[[pair]]s, naturally forming [[map]]s which can be evaluated as [[block]]s.
+A node can express different forms of [[data]], it contains a list of other node_pointer, which might be [[key]]
+-[[value]]-[[pair]]s, naturally forming [[map]]s which can be evaluated as [[block]]s.
 
 lists can have different grouping symbols:  
 separators ',' ';' '\n' '\t' ' ' '|' and  
@@ -87,11 +88,14 @@ v=1,2,3
 m=(1 2 3, 4 5 6)
 t=(1 2, 3 4; 5 6, 7 8)
 ```
-Because space, comma, semicolon and Newline have decreasing [[binding]], they can be used to form arrays, matrices, tensors of three, four or higher dimension.
+
+Because space, comma, semicolon and Newline have decreasing [[binding]], they can be used to form arrays, matrices,
+tensors of three, four or higher dimension.
 
 The fundamental data type of lisp is a list,  
 The fundamental data type of wasp is a [[node]]  
-which contains a list of other nodes, a [[value]] and or a 'next' node which might form  [[key]]-[[value]]-[[pair]]s, naturally forming [[map]]s which can be evaluated as [[block]]s:
+which contains a list of other node_pointer, a [[value]] and or a 'next' node which might form  [[key]]-[[value]]
+-[[pair]]s, naturally forming [[map]]s which can be evaluated as [[block]]s:
 ```
 {a b:c d{e f g}}
 ```
