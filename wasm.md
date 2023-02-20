@@ -12,30 +12,30 @@ https://webassembly.org/roadmap/ !
 https://github.com/WebAssembly/proposals
 
 # HOSTS BROWSERS
-Node20  |Chrome |Safari |WebKit |Firefox|Feature
---------|-------|-------|-------|-------|---------
-✔️	|✔️	|✔️	| ✔️	| ✔️	|[multiValue](multi-value)
-✔️	|✔️	|✔️	| ✔️	| ✔️	|bigInt
-✔️	|✔️	|✔️	| ❌	| ✔️	|bulkMemory
-✔️		|✔️	|✔️	| ❌	| ✔️ 	|exceptions
-✔️		|❌	|❌	| ❌	| ❌ 	|extendedConst
-✔️		|❌	|❌	| ❌	| ❌ 	|memory64
-✔️	|✔️	|✔️	| ✔️	| ✔️	|mutableGlobals
-✔️[1] 	|✔️	|✔️	| ❌	| ✔️	|referenceTypes (externref)
-✔️	|✔️	|✔️	| ❌	| ✔️	|saturatedFloatToInt
-✔️	|✔️	|✔️	| ✔️	| ✔️	|streamingCompilation
-✔️	|✔️	|✔️	| ✔️	| ✔️	|signExtensions
-✔️	|✔️	|❌	| ❌	| ✔️	|SIMD ⚠️ ⇨ [Flexible Vectors](https://github.com/WebAssembly/flexible-vectors/blob/main/proposals/flexible-vectors/FlexibleVectors.md) relaxed-simd
-✔️|✔️	|❌	| ❌	| ❌ 	|tailCall
-✔️	|✔️/❌  |❌	| ❌	| ❌ 	|threads
-✔️|✔️ |? 	| ? 	|✔️ 		| GC: reference-types type struct (Chrome 108, FF 111)
-?	|?	|?	|  ?	|  ?	| GC: interface types <= webidl ≠ reference-types   
-?	|?	 |?	|  ?	|  ?	| [type imports](https://github.com/WebAssembly/proposal-type-imports) [Overview](https://github.com/WebAssembly/proposal-type-imports/blob/main/proposals/type-imports/Overview.md)
-?	|?	|?	|  ?	|  ?	| [funcReferences](https://github.com/WebAssembly/function-references)
-?	|?	|?	|  ?	|  ?	| [import/script type=module](https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration) 
-?	|?	|?	|  ?	|  ?	| https://github.com/tc39/proposal-import-reflection import module Foo from "foo.wasm";
-✔️	|?	|?	|  ?	|  ?	| typeReflection ?
-❌	|❌	|❌	|  ❌	|  ❌	| [multi-memory](https://github.com/WebAssembly/multi-memory) 
+ Node20  | Chrome | Safari | WebKit | Firefox | Feature                                                                                                                                                                            
+---------|--------|--------|--------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ ✔️	     | ✔️	    | ✔️	    | ✔️	    | ✔️	     | [multiValue](multi-value)                                                                                                                                                          
+ ✔️	     | ✔️	    | ✔️	    | ✔️	    | ✔️	     | bigInt                                                                                                                                                                             
+ ✔️	     | ✔️	    | ✔️	    | ❌	     | ✔️	     | bulkMemory                                                                                                                                                                         
+ ✔️		    | ✔️	    | ✔️	    | ❌	     | ✔️ 	    | exceptions                                                                                                                                                                         
+ ✔️		    | ❌	     | ❌	     | ❌	     | ❌ 	     | extendedConst                                                                                                                                                                      
+ ✔️		    | ❌	     | ❌	     | ❌	     | ❌ 	     | memory64                                                                                                                                                                           
+ ✔️	     | ✔️	    | ✔️	    | ✔️	    | ✔️	     | mutableGlobals                                                                                                                                                                     
+ ✔️[1] 	 | ✔️	    | ✔️	    | ❌	     | ✔️	     | referenceTypes (externref)                                                                                                                                                         
+ ✔️	     | ✔️	    | ✔️	    | ❌	     | ✔️	     | saturatedFloatToInt                                                                                                                                                                
+ ✔️	     | ✔️	    | ✔️	    | ✔️	    | ✔️	     | streamingCompilation                                                                                                                                                               
+ ✔️	     | ✔️	    | ✔️	    | ✔️	    | ✔️	     | signExtensions                                                                                                                                                                     
+ ✔️	     | ✔️	    | ❌	     | ❌	     | ✔️	     | SIMD ⚠️ ⇨ [Flexible Vectors](https://github.com/WebAssembly/flexible-vectors/blob/main/proposals/flexible-vectors/FlexibleVectors.md) relaxed-simd                                 
+ ✔️      | ✔️	    | ❌	     | ❌	     | ❌ 	     | tailCall                                                                                                                                                                           
+ ✔️	     | ✔️/❌   | ❌	     | ❌	     | ❌ 	     | threads                                                                                                                                                                            
+ ✔️      | ✔️     | ? 	    | ? 	    | ✔️ 		   | GC: reference-types type struct (Chrome 108, FF 111)                                                                                                                               
+ ?	      | ?	     | ?	     | ?	     | ?	      | GC: interface types <= webidl ≠ reference-types                                                                                                                                    
+ ?	      | ?	     | ?	     | ?	     | ?	      | [type imports](https://github.com/WebAssembly/proposal-type-imports) [Overview](https://github.com/WebAssembly/proposal-type-imports/blob/main/proposals/type-imports/Overview.md) 
+ ?	      | ?	     | ?	     | ?	     | ?	      | [function-references](https://github.com/WebAssembly/function-references)                                                                                                          
+ ?	      | ?	     | ?	     | ?	     | ?	      | [import/script type=module](https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration)                                                                    
+ ?	      | ?	     | ?	     | ?	     | ?	      | https://github.com/tc39/proposal-import-reflection import module Foo from "foo.wasm";                                                                                              
+ ✔️	     | ?	     | ?	     | ?	     | ?	      | typeReflection ?                                                                                                                                                                   
+ ❌	      | ❌	     | ❌	     | ❌	     | ❌	      | [multi-memory](https://github.com/WebAssembly/multi-memory)                                                                                                                        
 
 # binaryen
 
