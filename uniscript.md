@@ -11,7 +11,7 @@ Block types influencing the character stream would be
 • calligraphic hands (fracture A => 𝔄 , double-struck A => 𝔸 … )
 • ligature           (ligature ae => æ )
 • colors             (red circle ○ => 🔴, brown heart ♡ => 🤎)
-• mirroring          (reverse e => ɘ )
+• mirroring          (reverseInPlace e => ɘ )
 • text direction     (phonician a b c => 𐤂 𐤁 𐤀 )
 • icons              (iconic warning ⚠ => ⚠️ emoji-style U+FE0F )
 • plain              (undo all styles to ⚠️ => ⚠ 𝐴 => A text-style 0xFE0E )

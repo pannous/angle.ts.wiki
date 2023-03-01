@@ -13,7 +13,7 @@ Moreover, pattern matching usually involves pulling information out of the objec
 
     switch (mylist) {
       | ["", middle, ""] => middle ++ "!"
-      | ["foo", x] => String.reverse(x)
+      | ["foo", x] => String.reverseInPlace(x)
       | _ => "never mind"
     }
     
