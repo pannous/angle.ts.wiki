@@ -45,7 +45,7 @@ enum Type {// todo: merge Node.kind with Node.class(?)
     bools,
     errors, // internal wasp error, NOT to be used in Angle!
     call,
-    classe, // as Java class,  primitive int vs Node(kind==int) == boxed Int
+    classe, // as Java class,  primitive int vs Node(kind==int) == boxed IntegerType
     unknown //
 }
 ```
@@ -56,7 +56,7 @@ Example pseudocode:
 node{
     value.longy=1
     kind=longs,
-    type=Bool
+    type=BoolType
 }
 node{
     value.longy=1

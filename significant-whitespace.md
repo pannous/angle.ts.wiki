@@ -31,7 +31,7 @@ x, y as point == x, (y as point) or x, y as point == (x, y) as point == point(x,
 ```
 
 Since these are border cases there is a compiler pragma/directive/flag to switch to each desired behavior on demand  
-e.g. when parsing lisp, sexp, mark, csv or kdl [[data]]; each such mode is also activated by file extension.
+e.g. when parsing lisp, sexp, wasp, csv or kdl [[data]]; each such mode is also activated by file extension.
 
 Done: compiler warning: a {x} => DYM a{x} or a,{x}  
 Done: make +1 compiler warning: who writes unnecessary plus signs?  

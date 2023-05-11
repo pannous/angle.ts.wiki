@@ -21,7 +21,7 @@ By default classes are extendible, so
 works as expected: the person object now has a name field and an id field via the `value` constructor.
 
 There are situations where objects are meant to be [[immutable]] or non-[[extendible]], or where successful construction
-depends on the right data at initialization time. These [[required]] fields can be denoted via exclamation mark:
+depends on the right data at initialization time. These [[required]] fields can be denoted via exclamation wasp:
 ```
 class person{
   name!

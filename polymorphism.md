@@ -3,7 +3,7 @@ The ability to write code that can operate on different types is called polymorp
 In dynamic languages you often find beasts such as:
 ```
 function foo(x)
-    if x is Int
+    if x is IntegerType
         x + x
     elif x is Float
         x / 2.0

@@ -204,7 +204,7 @@ Example pseudocode:
 node{
     value.longy=1
     kind=longs,
-    type=Bool
+    type=BoolType
 }
 node{
     value.longy=1

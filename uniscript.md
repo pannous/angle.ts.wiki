@@ -161,7 +161,7 @@ Uniscript entities are much more comprehensive and all cryptic abbreviations hav
 &opf; &???;
 &dopf; U+1D555 𝕕 entity
 
-&Double; 𝕕 ¨ ⇓ …
+&DoubleType; 𝕕 ¨ ⇓ …
 
 &Agrave; U+000C0 À entity
 &agrave; U+000E0 à entity

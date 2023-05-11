@@ -1,10 +1,11 @@
-The list of inspirations to the [[wasp]] [[data]] format and [[angle]] programming language can never be comprehensive, however special shoutouts to:
+The list of inspirations to the [[wasp]] [[data]] format and [[angle]] programming language can never be comprehensive,
+however special shoutouts to:
 
-[[swift]] 
+[[swift]]
 [[julia]]
 [[kotlin]]
-[[mark]]
+[[wasp]]
 [[python]]
-[[ruby]] (unless you look under the hood)  
+[[ruby]] (unless you look under the hood)
 
 Also see [[beauty]] and for the opposite: [[rant]]s

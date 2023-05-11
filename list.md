@@ -172,7 +172,7 @@ Untyped arrays and typed vectors are represented via Node kind:
 ```
 enum Type {
     // each class can be made into a typed list / vector int => int[] :
-    classe, // as Java class,  primitive int vs Node(kind==int) == boxed Int.
+    classe, // as Java class,  primitive int vs Node(kind==int) == boxed IntegerType.
     vectors, // any[] vs Node[]  list of type class!  e.g.  numbers xs => xs.type=number(type=vectors)
     arrays, // Node[] vs any[]  untyped array of Nodes. Unlike vector the node is NOT a class!
 }

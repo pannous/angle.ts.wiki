@@ -49,11 +49,12 @@ So if previously [[type]] person is defined like
 then Joe will automatically derive that id if constructed as person{name:"Joe"}.
 The pure data built with person:{name="Joe"} only has a [[soft-type]] of person, an elusive unenforced type hint.
 
-
-Apart from the above canonical format, Angle can also consume [[lisp]]/[mark](https://github.com/pannous/mark)/polish-notation style data:  
+Apart from the above canonical format, Angle can also consume [[lisp]]/[wasp](https://github.com/pannous/wasp)
+/polish-notation style data:  
 ```(person (name Joe))```
 
-Since these formats have different semantics, the lisp style needs a special keyword to activate the slightly modified parser.
+Since these formats have different semantics, the lisp style needs a special keyword to activate the slightly modified
+parser.
 
 ### Kat description language
 Another slightly different format called [kdl](https://github.com/kdl-org/kdl) treats each line as a node instead of list:
@@ -98,13 +99,13 @@ flag. It is really just a question of whether 'space binds stronger than =' as i
 See [[significant whitespace]] and [[ambiguity]]  
 Since these are [[border case]]s, there is a compiler pragma/directive/flag to switch to each desired behavior on
 demand  
-e.g. when parsing lisp, sexp, mark, csv or kdl [[data]]; each such mode is also activated via file extension.
+e.g. when parsing lisp, sexp, wasp, csv or kdl [[data]]; each such mode is also activated via file extension.
 
 These seemingly different [[data]] formats are really structurally quite similar an create minimal bearing on the
 parser.
 
 ### Similar Data Formats
 
-[[mark]]
+[[wasp]]
 [kdl](https://github.com/kdl-org/kdl) ~ https://sdlang.org/
 [ekon](https://github.com/ekon-org/ekon)

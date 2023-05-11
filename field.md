@@ -43,12 +43,12 @@ Capitalized types are mere convention when splitting a property name and its typ
 They become semantically meaningful if both Secret and Name in `secret Name` are types.
 
 Todo:
-Double types:
+DoubleType types:
 what if both Secret and Name are types in `secret name`?
 Multiple inheritance? postpone this problem.
 
 Todo:
-Double coloned type:
+DoubleType coloned type:
 ```
 person{
     secret::name // as in which other languages?

@@ -14,7 +14,7 @@ cat{
 }
 ```
 
-The data format is a superset to (a subset) of emascript,json,css,mark,…
+The data format is a superset to (a subset) of emascript,json,css,wasp,…
 
 While it looks very different to lisp, it is in fact a very similar
 

@@ -27,7 +27,7 @@ That is our choice: all things shall return things,
 return statements are optional and mostly a means of control flow 
 
 ### execution by default
-Iff a statement occurs in an [[execution context]], it will be executed without braces or exclamation mark.
+Iff a statement occurs in an [[execution context]], it will be executed without braces or exclamation wasp.
 to end this program: exit
 end this program!
 

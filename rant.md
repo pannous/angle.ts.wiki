@@ -6,11 +6,11 @@ Since emotional rants can be unprofessional, each such rant is diverted to criti
 [[json]]
 [[xml]]
 [[rust]]
-[[c++]]/c 
+[[c++]]/c
 gradle (out of scope, but destroyed the beauty of Intellij)
 ...
 
 The same principle applies to [[praise]] of [[beauty]] in
 [[swift]]
-[[mark]]
+[[wasp]]
 ...
