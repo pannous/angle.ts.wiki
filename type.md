@@ -17,6 +17,26 @@ The `as` keyword eventually adds a cast to the guaranteed type.
 The `as` keyword also denotes [[return]] types of functions, which is no coincidence:
 philosophically [[charged]] variables are just [[closure]]s without parameters.
 
+# typed arrays
+
+[[list]]s in angle can be typed with these [[syntax]]es:
+
+```
+letters : chars
+letters = chars
+letters = char[]
+letters = [char]
+```
+
+## fixed length typed lists
+
+```
+upcases = 26 * char
+friends = 3 * person
+letters = char[3]
+```
+
+# typed arguments
 [[argument]]s have an additional syntax in which the type and the variable name conincides 
 
 ```
@@ -86,7 +106,7 @@ By the way an [[alias]] for class is type, and for namespace is [[context]]
 Angle and wasp have internal types which should mostly be isolated from users,  
 as well as exposed types which should be the ones used by developers:
 
-###  user types
+### user types
 
 * [[number]]
 * [[string]]

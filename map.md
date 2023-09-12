@@ -49,3 +49,18 @@ There is possibly [[ambiguity]] with adopting math notation though `f={a:1 b:2} 
 # tree
 
 A tree in wasp is just a nested [[map]]. The [[node]]s may be [[key]]s or [[data]].
+
+# lisps
+
+It's obvious that one of the biggest shortcommings of classical lisps is that there is no standard first class citizen
+integration of maps.
+
+However Clojure maps, Fennel tables and Janet structs/tables at least partially address this issue:
+
+https://clojure.org/guides/learn/hashed_colls#_maps
+
+https://fennel-lang.org/tutorial#tables
+
+https://janet-lang.org/docs/data_structures/structs.html
+
+
