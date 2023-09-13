@@ -2,6 +2,14 @@
 
 # extern "c" all imports
 
+# split and name micro data segments for debugging
+
+(data $wasp_data (i32.const 65536) "\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\18\00\01\00\06\00\00\00canvas\00"))
+=>
+(data $wasp_data (i32.const 65536) "\00\00\00\00\00\00\00\00\00\00\00\00\00\")
+(data $wasp_data__canvas_string (i32.const 65536+12) "\00\00\00\18\00\01\00\06\00\00\00canvas\00"))
+
+
 # USE OWN POW:
 
 ƒ19 _
