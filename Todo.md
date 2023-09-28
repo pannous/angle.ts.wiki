@@ -1,5 +1,20 @@
 # open [[questions]]
 
+# norway-problem
+
+https://www.bram.us/2022/01/11/yaml-the-norway-problem/
+countries = [ de, gb, no ] => no==false
+
+solution 1: distinguish between symbol and expression context / mode.
+in expression context countries = [ de, gb, no ] would throw because de is not a known symbol
+
+solution 2: add special syntax for lists of strings / symbols within expression contexts:
+similar to ruby %w[de gb no] maybe [[de gb no]] == [[de, gb, no]] ?
+
+solution 3: add special context in which
+countries = [ de, gb, $no ] would access variable $no
+countries = [ de, gb, ${no} ] would access value no => false … if desired ;)
+
 # extern "c" all imports
 
 # split and name micro data segments for debugging
