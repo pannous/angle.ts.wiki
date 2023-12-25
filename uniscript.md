@@ -25,7 +25,11 @@ upper A => ᴬ
 
 The textual representation of entities and blocks in Uniscript.
 
-The essential marker for the beginning of uniscript elements is "<:".
+Simple entities can be represented as `\:` followed by the entity name:
+
+`\:infinity == ∞`
+
+The essential marker for the beginning of complex uniscript elements is "<:".
 
 Enties are wrapped either in a single bracket of the form
 <:entity>
@@ -33,6 +37,7 @@ or in a block of the form
 <:block> entities <:/block>
 For short sequences of entities there is an inline delineation
 <:type entities>
+
 
 # Examples
 
@@ -90,10 +95,13 @@ WHY THOUGH?
 
 List of block types:
 
-#
-
 ⟪ligature⟫
 ⟪fracture⟫
+
+# Entities
+
+All entity mapping shall be defined in one human readable mapping file, which hopefully will one day evolve into a
+standard. Custom entity names may be defined in an extension file.
 
 # Block types versus entities
 
@@ -137,7 +145,7 @@ One might use
 
 All texts containing "<:" as a character sequence not inteded as control signal need to encode it (similar to &amp; within html entities).
 
-One proper encoding of "<:" would be <:less>:
+One proper encoding of "<:" would be <:less>: or <:<> or <<:colon> or <<::>
 
 Usually free standing "<" characters need NOT be encoded as <:less> because only the combination of "<:" forms a uniscript control signal. Likewise the
 character ">" NEVER needs to be encoded as <:greater> because ">" does not influence the unicode control flow except as closing entity/block marker AFTER
@@ -249,4 +257,10 @@ Uniscript entities are much more comprehensive and all cryptic abbreviations hav
 
 &kappa; U+003BA κ entity
 &lambda; U+003BB λ entity
+
+# abbreviations
+
+open [[questions]] :
+
+• Should partial entity names be completed by the IDE or also be allowed in uniscript \:nat \:hyph \:alp ?
 
