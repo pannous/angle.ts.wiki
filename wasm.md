@@ -28,7 +28,7 @@ https://github.com/WebAssembly/proposals
  ✔️	     | ✔️	    | ❌	     | ❌	     | ✔️	     | SIMD ⚠️ ⇨ [Flexible Vectors](https://github.com/WebAssembly/flexible-vectors/blob/main/proposals/flexible-vectors/FlexibleVectors.md) relaxed-simd                                 
  ✔️      | ✔️	    | ❌	     | ❌	     | ❌ 	     | tailCall                                                                                                                                                                           
  ✔️	     | ✔️/❌   | ❌	     | ❌	     | ❌ 	     | threads                                                                                                                                                                            
- ✔️      | ✔️     | ? 	    | ? 	    | ✔️ 		   | GC: reference-types type struct (Chrome 108, FF 111)                                                                                                                               
+ ✔️      | ✔️     | ❌ 	    | ❌ 	    | ✔️ 		   | GC: reference-types type struct (Chrome 108, FF 111)                                                                                                                               
  ?	      | ?	     | ?	     | ?	     | ?	      | GC: interface types <= webidl ≠ reference-types                                                                                                                                    
  ?	      | ?	     | ?	     | ?	     | ?	      | [type imports](https://github.com/WebAssembly/proposal-type-imports) [Overview](https://github.com/WebAssembly/proposal-type-imports/blob/main/proposals/type-imports/Overview.md) 
  ?	      | ?	     | ?	     | ?	     | ?	      | [function-references](https://github.com/WebAssembly/function-references)                                                                                                          
@@ -36,6 +36,8 @@ https://github.com/WebAssembly/proposals
  ?	      | ?	     | ?	     | ?	     | ?	      | https://github.com/tc39/proposal-import-reflection import module Foo from "foo.wasm";                                                                                              
  ✔️	     | ?	     | ?	     | ?	     | ?	      | typeReflection ?                                                                                                                                                                   
  ❌	      | ❌	     | ❌	     | ❌	     | ❌	      | [multi-memory](https://github.com/WebAssembly/multi-memory)                                                                                                                        
+ ❌	      | ❌	     | ❌	     | ❌	     | ❌	      | jspi (Java Script Promise Integration: async!)                                                                                                                                     
+ ?	      | ?	     | ?	     | ?	     | ?	      | [stringref](https://github.com/WebAssembly/stringref/blob/main/proposals/stringref/Overview.md) GC?                                                                                
 
 # binaryen
 
