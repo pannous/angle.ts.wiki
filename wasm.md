@@ -473,3 +473,8 @@ wabt wat2wasm has better more forgiving syntax (no brackets needed) but understa
 
 wabt wat2wasm --version 1.0.32 (mozilla …)
 binaryen wasm-as --version 111 
+
+# builtins
+
+Proposal to offer JS builtins as wasm functions:
+https://github.com/WebAssembly/js-string-builtins/blob/main/proposals/js-string-builtins/Overview.md
