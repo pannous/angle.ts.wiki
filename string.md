@@ -67,3 +67,6 @@ $"{name} is {now as year - born} years old"
 Whether a string is a template is checked at construction together with the length at no additional costs.
 Since unicode offers multiple quotation brackets some of them can be used for special templating behavior.
 
+To avoid accidental interpolation use single quotes '$100' or special quotes “no $interpolation"
+⚠️ $0 is a special keyword to access the first argument in functions (same for $1 … )
+⚠️ TODO also use in interpolation? Conflict with zero dollars!

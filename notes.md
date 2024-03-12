@@ -26,3 +26,14 @@ i32.xor)
 
 /opt/wasm/wasmtime/crates/c-api/wasm-c-api/README.md
 no passing of structs by-value or post-C99 features in C API.    
+
+## kotlin-abi
+
+case "object":
+case "function":
+return getObjectHashCode(obj);
+case "number":
+return numberHashCode(obj);
+case "boolean": return obj ? 1231 : 1237;
+// interestingly, this is the same as java.lang.Boolean.hashCode()
+// https://stackoverflow.com/questions/3912303/boolean-hashcode
