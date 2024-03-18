@@ -39,10 +39,13 @@ x='abcde';x#4 == 'd'
 ```
 
 ## broadcasting
+Functions operating on single elements are automatically applicable to lists
 ```
 square x:=x²
 square 1 2 3 == 1 4 9
 ```
+Behavior can be refined via [[overloading]]
+
 ## folding (left associative)
 ```
 sum := fold +
