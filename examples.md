@@ -39,13 +39,15 @@ x='abcde';x#4 == 'd'
 ```
 
 ## broadcasting
+```
 square x:=x²
 square 1 2 3 == 1 4 9
-
+```
 ## folding (left associative)
+```
 sum := fold +
 sum 1 2 3 == 6
-
+```
 ## similarity operator
 `⅓ ≈ .33333`
 
