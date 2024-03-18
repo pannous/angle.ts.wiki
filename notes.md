@@ -37,3 +37,13 @@ return numberHashCode(obj);
 case "boolean": return obj ? 1231 : 1237;
 // interestingly, this is the same as java.lang.Boolean.hashCode()
 // https://stackoverflow.com/questions/3912303/boolean-hashcode
+
+# Long braces
+
+```
+  <div class="form-group"> Text
+        
+  div{ class:"form-group" "Text"
+
+  div class:"form-group" { "Text"   	
+```
