@@ -64,8 +64,8 @@ wasm-as | wasm-objdump| wat2wasm |
 
 # RUNTIMES
 
-Wasmer  |Wasmtime|Wasm3 |Wasmedge |Firefox|Feature
---------|--------|------|-------|-------|---------
+Wasmer  |Wasmtime|Wasm3 |Wasmedge |Feature
+--------|--------|------|---------|-------  
 ✔️	|✔️	 |✔️	| ✔️	|	|[multiValue](multi-value)
 ✔️	|✔️	 |✔️	| ✔️	| 	|bigInt
 ✔️	|✔️	 |✔️	| ✔️	| 	|bulkMemory
@@ -86,7 +86,12 @@ Wasmer  |Wasmtime|Wasm3 |Wasmedge |Firefox|Feature
 ?	|?	 |?	|  ?	|  ?	| [import/script type=module](https://github.com/WebAssembly/esm-integration/tree/main/proposals/esm-integration)
 ?	|?	 |?	|  ✔️	|  ?	| [multi-memory](https://github.com/WebAssembly/multi-memory) error: only one memory block allowed
 
-https://github.com/WasmEdge/WasmEdge/issues/1122
+# Garbage Collection GC Proposal
+GC is working in V8 (d8,deno,node) but not in other runtimes:
+https://github.com/WasmEdge/WasmEdge/issues/1122 (soon!)
+https://github.com/bytecodealliance/wasmtime/issues/5032 (baby steps)
+https://github.com/wasmerio/wasmer/issues/357 (NOT worked on)
+https://github.com/wasm3/wasm3/issues/432 (Bombed by Russians)
 
 Most importantly [[multi-value]] is supported on all platforms
 
@@ -465,6 +470,8 @@ WebAssembly.Memory can still be used to get an instance of SharedArrayBuffer!
 wasmer is now able to run WAPM packages directly via `wasmer run`
 
 # wast vs wat
+
+https://webassembly.github.io/wabt/demo/wat2wasm/
 
 The .wast extension is now used for the scripting language used by the WebAssembly test suite.
 
