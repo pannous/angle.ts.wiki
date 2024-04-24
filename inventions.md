@@ -208,3 +208,25 @@ In angle the `is` operator acts as [[assignment]]/[[declaration]] unless it appe
 a=123
 if a=123 print "ok"
 print a=123  // true
+
+### transparent mutations
+
+mutating modifying member functions are to be suffixed with an exclamation point (by the linter?)
+
+```
+class string{
+  data chars
+  void upper!{
+    chars[0]=chars[0].upper()
+  }
+``` 
+
+variables can be force mutated by adding an exclamation point
+
+```
+x="test"
+x.upper! 
+# same as x = x.upper()
+```
+
+The result of pure functions must be used or explicitly assigned to '_' as in rust.
