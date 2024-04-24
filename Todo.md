@@ -1,4 +1,23 @@
+# Todo
+
+[Todo issue](https://github.com/pannous/wasp/issues/3)
+
 # open [[questions]]
+
+# open [[bugs]] and [issues](https://github.com/pannous/wasp/issues/)
+
+# cleanup test only imports
+
+these are part of wasp-hosted.wasm :
+(import "env" "assert_expect" (func $assert_expect (type 3)))
+(import "env" "async_yield" (func $async_yield (type 5)))
+should only be used in TEST config!
+
+(import "env" "download" (func $download (type 2)))
+per APP!
+
+(import "env" "js_demangle" (func $js_demangle (type 2)))
+todo("__cxa_demangle in wasm");
 
 # norway-problem
 
