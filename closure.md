@@ -7,6 +7,8 @@
 lambdas are closures are blocks with parameters/arguments:
 ```
 (x,y)=>{x+y}
+
+|x,y| {x+y}
 ```
 
 closures are anonymous functions and [[function]]s are just names closures.
