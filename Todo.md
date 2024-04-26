@@ -174,3 +174,12 @@ eval mechanism.
 getstatic java/lang/System/out Ljava/io/PrintStream;
 invokevirtual java/io/PrintStream/println(F)V
 ```
+
+### copy bug
+
+changing
+bool isGlobal(Node &node, Function& function)
+to
+bool isGlobal(Node &node, Function function)
+makes tests fail!? But why? Function is not touched, no special copy constructor is defined.
+the default shallow copy might duplicate the function object's values causing side effects. but which?
