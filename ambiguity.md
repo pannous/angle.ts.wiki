@@ -151,4 +151,12 @@ The default is that they are strongly [[binding]] (high precedence), but a warni
 ### [[similar]] operators
 
 3 ≈ 3.1
-`In an early talk Ken was explaining the advantages of tolerant comparison. A member of the audience asked incredulously, “Surely you don’t mean that when A=B and B=C, A may not equal C?” Without skipping a beat, Ken replied, “Any carpenter knows that!” and went on to the next question.`
+`In an early talk Ken was explaining the advantages of tolerant comparison.
+A member of the audience asked incredulously, “Surely you don’t mean that when A=B and B=C, A may not equal C?”
+Without skipping a beat, Ken replied, “Any carpenter knows that!” and went on to the next question.`
+
+### implicit multiplication
+
+2x == 2*x OK only without space:
+[2 x] = [2,x]
+BUT 2 km??
