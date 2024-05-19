@@ -1,10 +1,10 @@
-# Hyperreal numbers  
+# Hyperreal numbers ε*ω = 1
   
 Custom [[math]] see [[step-numbers]] for application  
   
 practical aspects see ~/wasp/lib/hyperreals.wasp   
   
-# https://en.wikipedia.org/wiki/Hyperreal_number  
+# https://en.wikipedia.org/wiki/Hyperreal_number
   
 In mathematics, the system of hyperreal numbers is a way of treating infinite and infinitesimal (infinitely small but non-zero) quantities. The hyperreals, or nonstandard reals, *R, are an extension of the real numbers R with algebraic spanning elements ω ≈ ∞ and ε ≈ 1/∞.  
   
@@ -31,19 +31,22 @@ Any infinitesimal a*ε has the property of being bigger than 0 and smaller than 
 We are mostly interested in applicative usage of Hyperreal numbers, defined axiomatically similar to the simple field extension of ℂ=ℝ(ⅈ)=ℝ+ⅈℝ or Dedekind–Peano axioms for Natural numbers.  
   
 ℝ⋆ = ℝ(ε, ω)  # ordered field extension  
+ℝ⋆ ≈ "algebraic-span / algebraic-closure(ℝ,ε)" # ω not needed because ω=1/ε 
+ℝ⋆ ≅ vectorial-span(1,ε,ω,ε²,ω²,…)   # 1/ε not needed because ω=1/ε 
+
 𝕀   infinitesimal small nonstandard numbers 《ε》 span including ε*ε … order -∞ or 1/∞   
 𝕀⁻¹ infinitesimal small nonstandard numbers ℝ·ε  = {a*ε a∊ℝ} outer span order -1    
 𝕀⁻² infinitesimal small nonstandard numbers ℝ·ε² = {a*ε²a∊ℝ} outer span order -2  
 𝕃 limited standard ℝ and nonstandard ℝ+𝕀 numbers <ℝ,ε>  
-	𝕐  unlimited infinite nonstandard numbers 《ω》 order ∞   
+𝕐  unlimited infinite nonstandard numbers 《ω》 order ∞   
 𝕐¹ unlimited infinite nonstandard numbers ℝ·ω  = {a*ω  a∊ℝ} order 1  
 𝕐² unlimited infinite nonstandard numbers ℝ·ω² = {a*ω² a∊ℝ} order 2  
   
-ℝ⋆ = ℝ×𝕀×𝕐  
+ℝ⋆ ≅ ℝ×𝕀×𝕐  
   
 Pure reals in ℝ⋆ are sometimes called 'appreciable' but should just be called 'real'.  
   
-# Todo standardize notation  
+# Todo standardize notation
 for easier typing these classes can be written as <I> <<I>> <Y> <<Y>> …  
 	Elements of 𝕀=<ε> are often denoted as δ  
 	Elements of 𝕐=<ω> re often denoted as H, K  
@@ -55,10 +58,10 @@ Unlike the constructive definition of ⋆ℝ (as sequence classes) we would like
 ℝ order 0  
   
 𝕁 = <ω>ℝ = {a*ω a∊ℝ} order 1  
-	𝕀 = <ε>ℝ order -1 !  
+𝕀 = <ε>ℝ order -1 !  
 	so far so normal, but we want  
 𝕁 = <ω>  
-	ω²  
+? = <ω²>
   
 Generalisations or alternative constructions of Hyperreal numbers can be found in  
 https://en.wikipedia.org/wiki/Hyperreal_number  
@@ -68,15 +71,16 @@ https://en.wikipedia.org/wiki/Surreal_number
 In fact if we were forced to 'anchor' our axioms with concrete constructions, we would pick the elegant approach of surreal numbers and skip other crutch conceptions.  
   
   
-# approximates  
+# approximates
+We have a canonical similarity operator ≈ as:
 x≈ε <=> x=a·ε for some a in ℝ⁺    
-	x≈0 <=> x=0 or x≈±ε    
-	x≈y <=> x-y≈0    
+x≈0 <=> x=0 or x≈±ε    
+x≈y <=> x-y≈0    
   
-	⚠️ one MAY define '~' so that x~ε => x~0 !  
+⚠️ one MAY define '~' so that x~ε => x~0 !  
 ⚠️ some authors define ~ very differently as x~y <> x-y limited "of the same order"  
   
-# dot ≈ halo ≈ monad  
+# dot ≈ halo ≈ monad
 The dot / halo around a point x is the set of all nonstandard numbers near x  
 halo(x) =〚x≈y for y in ℝ⋆〛  
 Equivalently it's the span of all infinitesimals around x  
@@ -85,7 +89,7 @@ halo(x) = x+𝕀 = {x + e for e in 𝕀}
   
   
   
-# real part  
+# real part
 Similar to complex numbers we are often just interested in the real part of hyperreal numbers.  
 Slightly different is the https://en.wikipedia.org/wiki/Standard_part_function :  
   
@@ -114,11 +118,12 @@ In some implementations one may set ε(x)=0 if ω(x)≠0 that is infinite parts 
 But in some scenarios it may be beneficial to keep track of ε parts even if the expression "blows up".  
   
 x∊ℝ⋆ is called real if Real(x)=x <=> Omega(x)=0 and Epsilon(x)=0  
-	x∊ℝ⋆ is called finite if Omega(x)=0  
+x∊ℝ⋆ is called finite if Omega(x)=0  
 x∊ℝ⋆ is called infinitesimal if Omega(x)=0 and Real(x)=0 ('truely' if Epsilon(x)≠0)  
 x∊ℝ⋆ is called hyperinteger if Real(x)∊ℤ ('truely' if Real(x)≠x otherwise just integer within ℝ⋆)  
   
-It is order-preserving though not isotonic; i.e.   
+# properties of real / st function
+The real/standard function is order-preserving though not isotonic; i.e.   
 x ⫹ y  
 x ≦ y   
 x ≤ y => st(x) ≤ st(y) but  
@@ -141,33 +146,36 @@ any real number which is not limited is called unlimited.
 Any real number x which satisfies |x| < 1/k for all standard k ≠ 0 is called infinitesimal (denoted x ≂ 0)  
 In particular, for every nonstandard n, the reciprocal n1 is a strictly positive infinitesimal. Given x; y 2 R, we write:  
 • x ≂ y <=> x - y is infinitesimal or 0  
-	• x ≈ y <=> x - y is infinitesimal (but not 0?)  
-	• x ~ y proportionality x ∝ y !  
+• x ≈ y <=> x - y is infinitesimal (but not 0?)  
+• x ~ y proportionality x ∝ y !  
 •	x ≄ y   
 •	x ≂̸ y   
 •	x ≇ y  
 •	x « y "usually much bigger, here: more than infinitesimally bigger"  
 • x << y <=> x < y and x ≄ y  
-	• x ⪝ y <=> x < y or x ~ y  
+• x ⪝ y <=> x < y or x ~ y  
 	⩯ ⩮ ⩦ ⥱ ⥵ ⩰ ⩱ ⩲ ⩳  
   
   
-	# gauging  
+# gauging
 ε * ω = 1  
 |ℕ|=ω=ℕ̅  
-|ℤ|=2ω ⚠️  
+|ℤ|=2ω ⚠️  needs different metric than cardinality where  ‖ℕ‖ = ‖ℤ‖ = ‖ℚ‖
   
-## gauging with other axioms  
+## gauging with other axioms
   
-# integral ε = 1  
+# integral ε = 1 or 2:
 ∫ε = 1 # that is:  
-∫(-∞,∞)(ε) = 1 # infinite line AND/OR  
-∫(-ω,ω)(ε) = 1 # -''-  
-∫(-ε,ε)(ω) = 1 # spike  
+∫(0,ω)(ε)  = 1   # ω*ε = 1
+∫(-ω,ω)(ε) = 2/1 # infinite line AND/OR  
+∫(-∞,∞)(ε) = ƒ   # -''-  can't be because 2ω=ω+ω and linear ∫
+∫(-ε,ε)(ω) = 2/1 # spike  
+∫(0,ε)(ω) =    1 # => dirac delta δ
 ∫1 = ω over ℝ for interval (-∞,∞)   
 ∫1 = √ω for interval [0,1] ?  
   
-Similar to π vs τ we have ∫1 = ω over (-∞,∞) vs (0,∞) => ω/2  
+Similar to π vs τ we have ∫1 = 2ω over (-∞,∞) vs (0,∞) => ω 
+Similar to π vs τ we have ∫ε = 2  over (-∞,∞) vs (0,∞) => 1 
   
 ∫[a,b]f(x):=st(∑(f,a,b,Δx))  
 Integral as standard part of an infinite Riemann sum S(f,a,b,Δx)  
@@ -179,8 +187,11 @@ Integral as standard part of an infinite Riemann sum S(f,a,b,Δx)
 dot:=circle with radius ε or circle with radius √(ε/2π) so that  
 Area(dot)=ε  
 Volume(3dot)=ε  
-  
-# theoretical questions:  
+Width(line)=ε  
+Height(sheet)=ε
+Height(plane)=ε
+
+# theoretical questions:
 Is it possible to gauge / define the following:  
 ε*∞ = ∞ ?  
 ∞/ω = ∞ ?  
@@ -192,7 +203,7 @@ Cardinals ‖ℕ‖ = ‖ℚ‖ means they are in the same class, but for hyperr
 |ℝ|=Ω=ω₂=ω̄=ω̅ = ωᵚ ?  
   
 ⚠️ could a simplified theory reconsile some of the following: ?  
-∑ℕ(ε̄) = 1 vs ∫ℝ(ε) = 1 clearly needs two different ε vs ε̄?  
+∑ℕ(ε̄) = 1 vs ∫ℝ(ε) = 2/1 clearly needs two different ε vs ε̄?  
 ∫ℝ(ε)=∑ℕ(ε̄)=1 via ∫[a,b]f(x):=st(Riemann ∑(f,a,b,Δx)) ?  
 ∑ℚ(√ε)=1  
 ∑ℕ(ε)=1 <>  
@@ -208,7 +219,7 @@ Cardinals ‖ℕ‖ = ‖ℚ‖ means they are in the same class, but for hyperr
 Definition without variable 𝑖  
 ∑ℕ₊=ω  
 ∑ℚ ∝ ωˣ  
-∑ℝ=!?  
+∑ℝ=ƒ  can't take countable sum of uncountable set
 ∏(0,1)≂εˣ   
 ∏ ℝ>1 ∝ ωˣ   
   
@@ -220,7 +231,7 @@ Definition without variable 𝑖
   
 #𝕀 infinitesimal numbers  
 𝕀 = span field <ε, ω>  
-	ℝ∗  
+ℝ∗  
 ℝ⋆ = ℝ(ε, ω)  # ordered field extension  
 ℝ⋆ = ℝ(ε)     # because ω := 1/ε   
 ℝ⋆ = ℝ×𝕀     
@@ -228,7 +239,7 @@ Definition without variable 𝑖
   
 Unit Omega   # treat it externally! give automatic arithmetics see Unitful in Julia  
 Unit Epsilon # treat it externally too?  
-# 1 km + 1 s DimensionError ill defined but 1 + ε exactly what we want  
+# 1 km + 1 s DimensionError ill defined but 1 + ε exactly what we want
   
 class HyperReal is Number {  
 	# class ℝ⋆   
@@ -269,7 +280,7 @@ Number epsilon alias ep, eps
   
   
   
-# external definition as in Julia  
+# external definition as in Julia
 times(ω,ε) = 1  
 times(ε,ω) = 1  
 simplify(hyper y) =   
@@ -291,15 +302,15 @@ times(hyper x,ε) = Hyper(0, x.real, 0)
 times(hyper x,ε) = Hyper(0, x.real, 0)  
   
 epsilon := Hyper(0,1,0)  
-omega := Hyper(0,0,1)  
+omega   := Hyper(0,0,1)  
   
 ⚠️ free standing ε vs x.ε  
   
   
   
-# Applications  
+# Applications
   
-## Derivatives  
+## Derivatives
 "define the derivative algebraically"  
 operator ∂   
 ∂f(x)=(f(x+ε)-f(x))/ε  
@@ -309,7 +320,7 @@ operator ∂
   
 real derivative (f) = st(∂f)   
   
-## Probabilities  
+## Probabilities
 1. "zero probability"  
 "Traditional probability theory introduced zero-sets to handle cases such as:"  
 "Probability of hitting an exact number in the Uniform Distribution over an interval e.g. [0,1]"  
@@ -324,8 +335,29 @@ F=∫p   ( meaning F(x)=P([-∞,x])=∫(-∞,x)p(y)dy just as in case of steady 
   
   
 π(x)=a <> p(x)=a·ω => F(x)= a + P([-∞,x[)  
+
+# algebraic δ
+The δ dirac delta "function/distribution" 
+Since δ behaves similarly as a "spike":
+∫(-ε,ε)(δ) = 1 
+∫(-ε,ε)(ω) = 2
+We can take δ:=ω₀/2 as an algebraic definition of the dirac delta.
+
+where ω₀(x):= ω iff x≈0  # in the halo of 0!
+
+This new definition can be proven to be equivalent to another algebraic definition of the
+Dirac Delta as Derivative of Heaviside Step Function
+H(x) := x >= 0      # True ≈ 1
+δ(x) := dH(x)/dx
+
+# As an extension we may call
+∫(-ε,0)(ω) = 1  "left-dirac"
+∫( 0,ε)(ω) = 1  "right-dirac"
+
+# [[step-numbers]]
+δ dirac delta "function/distribution"
   
-### Defining Uniform Distribution over [-∞,∞] aka ℝ now possible?  
+### Defining Uniform Distribution over [-∞,∞] aka ℝ now possible?
 "TODO: Probability of hitting an exact number in the interval [-∞,∞] aka ℝ with Uniform Distribution"  
 P(x in [0,1])=ε or  
 P(x=y)=ε or   
@@ -333,7 +365,7 @@ P(x=y)=εᵚ
   
   
   
-# Limes  
+# Limes
 "replace limes with algebraic expressions!"  
 e = lim(n=>∞) (1+1/n)^n  
 e = (1+1/ω)^ω = (1+ε)^ω  
@@ -366,26 +398,43 @@ so
   
 ∑𝑖∈ℕ 9/10^𝑖 does not have a supremum and thus does not make sense in nonstandard analysis.  
   
-# academic questions  
+# academic questions
  we are only interested in axiomatic algebraic applications  
+
+what if we consider for the algebraic dirac delta
+ω₀(x):= ω iff x==0  # only directly at 0, instead of the halo x≈0 ?
+
+# standard infinity
+What would the role of the symbol ∞ be in our theory?
+
+∫(-ω,ω)(ε) = 2/1 # 'infinite' line AND/OR  
+∫(-∞,∞)(ε) = ƒ   # -''-  can't be because 2ω=ω+ω and linear ∫
+
+What would a name for ω be? Since it's not infinity, one has to stick with omega
+
+Note how infinite is an attribute of ω but infinity is an absolute term not applying to ω. Unless we can talk about ω as (partial)"omega-infinity".
+# Topology
+• all halos are open
+… todo
+
   
  Crazy closure:   
 Is it under some cirumstances possible to 'connect' ±∞ in such a way ω + ∞ = -∞ ?  
   
-# L'Hôpital rule  
+# L'Hôpital rule
 f(x+ε) ≈ g(x+ε) ≈ 0 or ±∞ and g'(x)≠0 =>  
 f/g=f'/g' at x  
   
-## example  
+## example
 (e^x-1)/(x^2+x)=e^x/(2x+1)=1 at 0  
   
 ⍰ … is there any example that profits from our algebraic definition of the derivative?  
   
-## Measures  
+## Measures
 "more generally than the above Probability values, we can allow Measure Theory to make use of HyperReal numbers"  
 ⚠️ todo  
   
-# Nonstandard Analysis for the Working Mathematician  
+# Nonstandard Analysis for the Working Mathematician
 by Peter A. Loeb & Manfred P. H. Wolff  
   
 ᵒf(x) := st(f(x)) based function  
@@ -393,25 +442,24 @@ by Peter A. Loeb & Manfred P. H. Wolff
   
 Loeb Measure & Lebesque Measure  
   
-# Stochastic Calculus with Infinitesimals  
+# Stochastic Calculus with Infinitesimals
 by F. S. Herzberg  
 Radically Elementary Probability Theory   
 Merges standard and nonstandard natural numbers n∊ℕ !!  
 Uses P(A)≈0 instead of P(A)=ε   
 Too general, waste of precision  
   
-# An Introduction to Nonstandard Analysis  
+# An Introduction to Nonstandard Analysis
 Lectures on the Hyperreals by Robert Goldblatt  
   
-# Construction of ⋆ℝ  
+# Construction of ⋆ℝ
 Equivalent to the algebraic axiomatic definition of ⋆R above is the  
 Construction of ⋆ℝ as equivalent classes of sequences over ℝ (almost everywhere 'ultrafilter')  
 ℝ ⫉ ⋆ℝ via [r]:=(r,r,r,… ) trivial sequences  
   
-While this view and a generalisation to 'universes' provides powerful tools for advanced mathematicians,  
-it is complete overkill for our cause.  
+While this view and a generalisation to 'universes' provides powerful tools for advanced mathematicians, it is complete overkill for our cause.
   
-# HUH ??  
+# HUH ??
 Remark 1.1 (Underspill and Overspill Principles). In minIST, one can prove (cf. Nelson [60, Theorem 5.4, p. 18]) that there are no sets which would consist of either  
 • all the standard natural numbers, or  
 • all the nonstandard natural numbers, or  
@@ -423,9 +471,9 @@ This allows, for example, for the following proof principles. Let A.x/ be an int
 • Overspill in R. If A.x/ holds for all infinitesimal x 2 R, then also for some non-infinitesimal x  R.  
   
 A functional F on ƒ is called  
-• continuous if and only if forall;2ƒwhichsatisfy.t/'.t/forallt 2T,  
-F./ ' F./  
-• limited if and only if F./ is limited for all  2 ƒ.  
+• continuous if and only if forall ƒ whichsatisfy .t/' .t/forallt 2T,  
+F. / ' F. /  
+• limited if and only if F. / is limited for all   2 ƒ.  
 Two stochastic processes ;  W T ! R are called nearly equivalent if and only if E ŒF./ ' E ŒF./ for all limited continuous functionals F on ƒ [ ƒ.  
   
 Let ε >> 0 in F. S. Herzberg page 13 seems like a nonsensical assumption!?  
@@ -449,9 +497,9 @@ Let ε,δ be infinitesimal b, c appreciable and H, K unlimited. Then
 b + ε is appreciable  
 b + c is limited (possibly infinitesimal) H +ε  and H +bare unlimited  
 • Opposites:  
-- ε  is infinitesimal -b is appreciable -H is unlimited  
+-ε  is infinitesimal -b is appreciable -H is unlimited  
 • Products:  
-ε  . 8 and ε  • b are infinitesimal b . c is appreciable b.HandH.K areunlimited  
+ε*δ and ε*b are infinitesimal b*c is appreciable b*H and H*K are unlimited  
   
   
-∫ε dx = 1/epsilon * epsilon - 0* epsilon =1 # unabhängig von Eichung  
+∫(0,ω)ε dx = 1/epsilon * epsilon - 0* epsilon = 1 # unabhängig von Eichung  
