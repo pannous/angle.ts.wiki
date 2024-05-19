@@ -407,18 +407,26 @@ what if we consider for the algebraic dirac delta
 # standard infinity
 What would the role of the symbol ∞ be in our theory?
 
-∫(-ω,ω)(ε) = 2/1 # 'infinite' line AND/OR  
+∫(-ω,ω)(ε) = 2   # 'infinite' line AND/OR  
 ∫(-∞,∞)(ε) = ƒ   # -''-  can't be because 2ω=ω+ω and linear ∫
 
 What would a name for ω be? Since it's not infinity, one has to stick with omega
 
 Note how infinite is an attribute of ω but infinity is an absolute term not applying to ω. Unless we can talk about ω as (partial)"omega-infinity".
+
+# First order analysis
+To simplify some calculations, we may want to restrict ourselves to
+simple elements of the closure ℝ ω ε, putting all ω² ε² … into an extra bucket called
+inner and outer 'zone' (rest border).
+
+“partial quasifield” ≠ Teilkörper ≠ Schiefkörper (nicht kommutativ) ≠ Halbkörper
+
 # Topology
 • all halos are open
 … todo
 
   
- Crazy closure:   
+## Crazy closure:
 Is it under some cirumstances possible to 'connect' ±∞ in such a way ω + ∞ = -∞ ?  
   
 # L'Hôpital rule
