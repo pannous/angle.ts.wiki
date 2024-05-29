@@ -1,10 +1,6 @@
 # Hyperreal numbers ε*ω = 1
-  
-Custom [[math]] see [[step-numbers]] for application  
-  
-practical aspects see ~/wasp/lib/hyperreals.wasp   
-  
-# https://en.wikipedia.org/wiki/Hyperreal_number
+
+[Hyperreal numbers Wiki](https://en.wikipedia.org/wiki/Hyperreal_number)
   
 In mathematics, the system of hyperreal numbers is a way of treating infinite and infinitesimal (infinitely small but non-zero) quantities. The hyperreals, or nonstandard reals, *R, are an extension of the real numbers R with algebraic spanning elements ω ≈ ∞ and ε ≈ 1/∞.  
   
@@ -17,13 +13,14 @@ r < ω   ∀r∊ℝ
 These two symbols can be linked via canonical gauging:  
   
 ω := 1/ε     
-1/∞ = 0  # nicht Teil vom Körper, Veranschaulichung  
+
+1/∞ = 0 # ∞ is not part our field, just for illustration
 1/0 = ∞  # not ω!    
-ω/∞ nicht Teil vom Körper  
-  
-⚠️ r*ω ≠ ω for 1≠r in ℝ ;unlike classical infinity notation ∞=r·∞ ∀r>0 in ℝ  
-In fact ∞ is not a number but the equivalence class ∞=〚⍺ω〛   
-  
+ω/∞ = ?
+
+⚠️ r*ω ≠ ω for 1≠r in ℝ ;unlike classical infinity notation where ∞=r·∞ ∀r>0 in ℝ  
+In fact ∞ is not a number but may be the equivalence class ∞=〚ωᵚ〛
+
 Any infinitesimal a*ε has the property of being bigger than 0 and smaller than all positive standard numbers:  
 0 < a*ε < r ∀r∊ℝ⁺ a∊ℝ⁺   
   
@@ -50,19 +47,20 @@ Pure reals in ℝ⋆ are sometimes called 'appreciable' but should just be calle
 for easier typing these classes can be written as <I> <<I>> <Y> <<Y>> …  
 	Elements of 𝕀=<ε> are often denoted as δ  
 	Elements of 𝕐=<ω> re often denoted as H, K  
-  
-	# Orders  
-## ωⁿ > r*ω for r in ℝ, n>1  
-  
+
+# Orders
+
+## ωⁿ
+
+ωⁿ > r*ω for r in ℝ, n>1  
+εⁿ < r*ε for r in ℝ⁺ n>1
+
 Unlike the constructive definition of ⋆ℝ (as sequence classes) we would like to differentiate between different orders:  
 ℝ order 0  
-  
-𝕁 = <ω>ℝ = {a*ω a∊ℝ} order 1  
-𝕀 = <ε>ℝ order -1 !  
-	so far so normal, but we want  
-𝕁 = <ω>  
-? = <ω²>
-  
+
+𝕁 = <ω>ℝ = {a*ω a∊ℝ} order 1 infinites
+𝕀 = <ε>ℝ = {a*ε a∊ℝ} order -1 infinitesimals
+
 Generalisations or alternative constructions of Hyperreal numbers can be found in  
 https://en.wikipedia.org/wiki/Hyperreal_number  
 https://en.wikipedia.org/wiki/Superreal_number  
@@ -183,13 +181,16 @@ Integral as standard part of an infinite Riemann sum S(f,a,b,Δx)
   
 ⚠️ infinite sums of in the hyperreals don't really play the way one might expect:  
 ⚠️ The hyperreal universe has its own kinds of sequences and series, which are no longer indexed by ℕ but rather by ∗ℕ, the nonstandard natural numbers.   
-  
+
+point vs
 dot:=circle with radius ε or circle with radius √(ε/2π) so that  
 Area(dot)=ε  
 Volume(3dot)=ε  
-Width(line)=ε  
-Height(sheet)=ε
-Height(plane)=ε
+Width/Height(line)=ε  
+Width/Height(sheet)=ε
+Width/Height(plane)=ε
+
+Length(line)=2ω or ∞ ?
 
 # theoretical questions:
 Is it possible to gauge / define the following:  
@@ -356,7 +357,9 @@ H(x) := x >= 0      # True ≈ 1
 
 # [[step-numbers]]
 δ dirac delta "function/distribution"
-  
+
+practical aspects see ~/wasp/lib/hyperreals.wasp
+
 ### Defining Uniform Distribution over [-∞,∞] aka ℝ now possible?
 "TODO: Probability of hitting an exact number in the interval [-∞,∞] aka ℝ with Uniform Distribution"  
 P(x in [0,1])=ε or  
@@ -416,8 +419,8 @@ Note how infinite is an attribute of ω but infinity is an absolute term not app
 
 # First order analysis
 To simplify some calculations, we may want to restrict ourselves to
-simple elements of the closure ℝ ω ε, putting all ω² ε² … into an extra bucket called
-inner and outer 'zone' (rest border).
+simple elements of the closure ℝ ω ε, putting all ε² ω² … into an extra bucket called
+inner and outer 'zone' (rest border of higher orders).
 
 “partial quasifield” ≠ Teilkörper ≠ Schiefkörper (nicht kommutativ) ≠ Halbkörper
 
@@ -482,8 +485,9 @@ A functional F on ƒ is called
 • continuous if and only if forall ƒ whichsatisfy .t/' .t/forallt 2T,  
 F. / ' F. /  
 • limited if and only if F. / is limited for all   2 ƒ.  
-Two stochastic processes ;  W T ! R are called nearly equivalent if and only if E ŒF./ ' E ŒF./ for all limited continuous functionals F on ƒ [ ƒ.  
-  
+Two stochastic processes ;  W T ! R are called nearly equivalent if and only if E ŒF./ ' E ŒF./ for all limited
+continuous functionals F on ƒ [ ƒ.
+
 Let ε >> 0 in F. S. Herzberg page 13 seems like a nonsensical assumption!?  
   
   
@@ -511,3 +515,73 @@ b + c is limited (possibly infinitesimal) H +ε  and H +bare unlimited
   
   
 ∫(0,ω)ε dx = 1/epsilon * epsilon - 0* epsilon = 1 # unabhängig von Eichung  
+
+# Riemann conjecture
+
+[Riemann hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis)
+Riemann hypothesis is the conjecture that the Riemann zeta function has its zeros only at the negative even integers and
+complex numbers with real part 1/2. Many consider it to be the most important unsolved problem in pure mathematics.
+
+ζ(s):=∑1/nˢ s∊ℂ, real(s)>1  [zeta function](https://en.wikipedia.org/wiki/Riemann_zeta_function) analytical continuation
+ζ(s):=∑1/nˢ = ∏1/(1-pˢ) p prime
+ζ(s):= 1/Γ(s) ∫(0,∞) tˢ⁻¹/(eᵗ-1) dt = ζ̂(s-1)
+ζ̂(x):= ∫tˣ/(eᵗ-1) / ∫tˣ⋅eᵗ t over ℝ⁺ # shifted by 1
+ζ̂(x) = ζ(x+1)
+
+Γ(z):=∫(0,∞) tᶻ⁻¹⋅eᵗ dt # Γ(n)= (n-1)! = Γ̂(n-1)
+Γ̂(x):=∫(0,∞) tˣ⋅eᵗ dt # Γ̂(n)=n!     # shifted by 1
+Γ̂(x) = Γ(x+1) = x*Γ(x)
+
+# trivial zeros
+
+ζ(s) = 0 when s is one of −2, −4, −6, .... These are called its trivial zeros
+ζ̂(x) = 0 when x is one of -3, -5, -7 …
+
+# non-trivial zeros (conjecture)
+
+ζ(s) = 0 => s = 1/2 + ⅈ·t
+ζ̂(x) = 0 => x =-1/2 + ⅈ·t
+
+# some values￼
+
+ζ(8) = ζ̂(7)  = ∑1/n⁸ = π⁸/9450
+ζ(7) = ζ̂(6)  = ∑1/n⁷ ≈ 1.008349277381923
+ζ(6) = ζ̂(5)  = ∑1/n⁶ = π⁶/945
+ζ(5) = ζ̂(4)  ≈ 1.03692775514337
+ζ(4) = ζ̂(3)  = π⁴/90 = τ⁴/1440
+ζ(3) = ζ̂(2)  = 1.2020… ≈ 1.202056903159594
+ζ(2) = ζ̂(1)  = ½τ²/12 = π²/6 = τ²(2⋅3!) = τ²/24 = ∑1/n²
+ζ(1) = ζ̂(0)  = ∞
+ζ(0) = ζ̂(-1) = -1/2
+ζ(-1)= ζ̂(-2) = -1/12
+ζ(-2)= ζ̂(-3) = 0
+ζ(-3)= ζ̂(-4) = 1/120 = -B₄/4
+ζ(-4)= ζ̂(-5) = 0
+ζ(-5)= ζ̂(-6) = 1/(42⋅6)  = -B₆/6
+
+# poles
+
+ζ(1) = ∞
+ζ̂(0) = ∞
+
+ζ(1-x) = τ⁻ˣ 2cos(τx/4) Γ(x) ζ(x)
+
+# Volume of ball
+
+V(Bₙ)=√πⁿ/ζ̂(n/2)  n∊ℕ
+
+# Supercomplex ≠ Hypercomplex
+
+Supercomplex inspired by Superreal numbers over complex field ℂ
+≠ Hypercomplex quaternions octonions
+Same field extension as above, just over field ℂ(ε)
+Despite of it's name, Supercomplex numbers make many calculations super easy.
+
+Against the Riemann hypothesis:
+• some Epstein zeta functions do not satisfy the Riemann hypothesis even though they have an infinite number of zeros on
+the critical line.
+• analytic number theory has had many conjectures supported by substantial numerical evidence that turned out to be
+false. ( Skewes number first exception ≈ 10^316 !)
+• behavior is often influenced by very slowly increasing functions such as log log T, that tend to infinity, but do so
+so slowly that this cannot be detected by computation. Such functions occur in the theory of the zeta function
+controlling the behavior of its zeros;
