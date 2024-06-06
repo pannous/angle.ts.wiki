@@ -91,8 +91,9 @@ halo(x) = x+𝕀 = {x + e for e in 𝕀}
 Similar to complex numbers we are often just interested in the real part of hyperreal numbers.  
 Slightly different is the https://en.wikipedia.org/wiki/Standard_part_function :  
   
-Real part 			as Re(x) or Real(x) or x.real or x̌   
 Standard part 	as St(x) or x̌ (CARON	̌) for finite x  
+Real part 			as Re(x) or Real(x) or x.real or x̌   
+Complex part 		as C(x)  or Complex(x) or ℂ(x) or x.complex or x̌ for later ℂ extension
 Hyperreal part 	as Hy(x) or Hyper(x) or x.hyper or x̂ ( ε and ω components of field extension )  
 Infinite part 	as Inf(x) or Omega(x) or x.omega ω(x)   
 Infinitesimal   as Eps(x) or x.epsilon or ε(x) not to confused with ε·x  
@@ -198,19 +199,22 @@ Is it possible to gauge / define the following:
 ∞/ω = ∞ ?  
 ⚠️ how are countable and continuous cardinals relateable to hyperreal ordinals?  
 Cardinals ‖ℕ‖ = ‖ℚ‖ means they are in the same class, but for hyperreals can we distinguish:  
-|ℕ|=ω=ℕ̅  
-|ℤ|=2ω  
-|ℚ|=2ω² ?  
+|ℤ|=ω  
+|ℕ|=ω/2 =: ℕ̅  
+|ℚ|=ω² ?  
 |ℝ|=Ω=ω₂=ω̄=ω̅ = ωᵚ ?  
   
 ⚠️ could a simplified theory reconsile some of the following: ?  
 ∑ℕ(ε̄) = 1 vs ∫ℝ(ε) = 2/1 clearly needs two different ε vs ε̄?  
 ∫ℝ(ε)=∑ℕ(ε̄)=1 via ∫[a,b]f(x):=st(Riemann ∑(f,a,b,Δx)) ?  
-∑ℚ(√ε)=1  
-∑ℕ(ε)=1 <>  
-∑ 𝑖∈ℕ(1) = ω  
+∑ℤ(ε) = 1-ε <>
+∑ℕ(ε) = 1/2 (-½ε) <>  
+∑1/n = ω = ζ̂(0) = ζ(1) 
+∑1 = ∑𝑖∈ℕ(1) = ω - ½  = ζ̂(-1) = "∑1" = "∑ℕ"   # see Riemann zeta
+∑n = ∑𝑖∈ℕ(𝑖) ∝ ωˣ - 1/12     exponent ˣ?
+∑n = ∑𝑖∈ℕ(𝑖) = ζ̂(-2)   ( ζ(-1) = -1/12 = "∑n" )
+∑ ℚ(√ε)=1  
 ∑ 𝑖∈ℚ(1) = ω²  
-∑ 𝑖∈ℕ(𝑖) ∝ ωˣ  but not with proportionality factor α in ℝ, so other field class ω² ?  
 ∑ 𝑖∈ℚ(𝑖) ∝ ωʸ  
 ∏ 𝑖∈ℕ>1 i = ωˣ  
 ∏ 𝑖∊ℚ>1 i ∝ ωʸ  
@@ -218,17 +222,11 @@ Cardinals ‖ℕ‖ = ‖ℚ‖ means they are in the same class, but for hyperr
 ∏ 𝑖∈ℝ>1 i ∝ ωˣ ?  
   
 Definition without variable 𝑖  
-∑ℕ₊=ω  
+∑ℕ₊=ω/2  
 ∑ℚ ∝ ωˣ  
-∑ℝ=ƒ  can't take countable sum of uncountable set
-∏(0,1)≂εˣ   
-∏ ℝ>1 ∝ ωˣ   
-  
-#derivatives  
-∂(x==0)(0) = ω # derivative of spike function  # ∂(x==0)(y) = 0 for y≠0  
-∂(x>0)(ε)  = ω # derivative of step function   # ∂(x>0 )(y) = 0 for y≠ε  
-  
-∂(x==0 and ω)(0) = ω² # second order spike  
+∑ℝ=ƒ  ↯ can't take countable sum of uncountable set
+∏ ℝ>1 ∝ ωˣ   ↯ can't take countable product of uncountable set
+∏(0,1) ≂ εˣ   
   
 #𝕀 infinitesimal numbers  
 𝕀 = span field <ε, ω>  
@@ -290,12 +288,11 @@ simplify(hyper y) =
 		Hyper(0,y.epsilon,0) oif #otherwise  
   
   
-		standard(hyper y) =   
-		if y.omega > 0 : +∞   
-		if y.omega < 0 : -∞   
-		else : y.real   
-  
-		# todo: add ε ω as two special values / flags in wasp number representation f64 see Inf, NaN …  
+standard(hyper y) =   
+	if y.omega > 0 : +∞   
+	elif y.omega < 0 : -∞   
+	else : y.real  # ignore epsilon 
+	# todo: add ε ω as two special values / flags in wasp number representation f64 see Inf, NaN …
   
 times(number x,hyper y) = Hyper(x*y.real,x*y.epsilon, x*y.omega)  
 times(hyper x,hyper y) = Hyper(x.real*y.real,x.real*y.epsilon+y.real*x.epsilon, hyper.omega)  
@@ -320,6 +317,15 @@ operator ∂
 // ∂f(x)=((x+ε)^2)-x^2)/ε = (2xε + ε^2)/ε = 2x + ε   
   
 real derivative (f) = st(∂f)   
+
+
+### derivatives of spike/step function
+∂(x==0)(0) = ω # derivative of spike function  # ∂(x==0)(y) = 0 for y≠0  
+∂(x>0)(ε)  = ω # derivative of step function   # ∂(x>0 )(y) = 0 for y≠ε  
+  
+∂(x==0) = ω at 0
+∂(x==0 and ω)(0) = ω² # second order spike  
+  
   
 ## Probabilities
 1. "zero probability"  
@@ -328,6 +334,7 @@ real derivative (f) = st(∂f)
 P(x=y)=ε for y in [0,1] # classically "'0' but not impossible"  
   
 ⚠️ different zero-sets can result in different (multiplier / exponent ) variants of ε  
+⚠️ εᵚ for each σ-algebra Ω such that ∫
   
 2. No pointweight  
 As an ad-hoc mechanism to deal with steps in probability distributions, classical theory introduced point weights.  
@@ -522,16 +529,37 @@ b + c is limited (possibly infinitesimal) H +ε  and H +bare unlimited
 Riemann hypothesis is the conjecture that the Riemann zeta function has its zeros only at the negative even integers and
 complex numbers with real part 1/2. Many consider it to be the most important unsolved problem in pure mathematics.
 
-ζ(s):=∑1/nˢ s∊ℂ, real(s)>1  [zeta function](https://en.wikipedia.org/wiki/Riemann_zeta_function) analytical continuation
-ζ(s):=∑1/nˢ = ∏1/(1-pˢ) p prime
-ζ(s):= 1/Γ(s) ∫(0,∞) tˢ⁻¹/(eᵗ-1) dt = ζ̂(s-1)
-ζ̂(x):= ∫tˣ/(eᵗ-1) / ∫tˣ⋅eᵗ t over ℝ⁺ # shifted by 1
-ζ̂(x) = ζ(x+1)
+Riemann [zeta function](https://en.wikipedia.org/wiki/Riemann_zeta_function) analytical continuation
+
+ζ(s):=∑1/nˢ s∊ℂ, real(s)>1 
+ζ(s):=∑1/nˢ = ∏1/(1-p⁻ˢ) p prime
+ζ(s):= 1/Γ(s) ∫(0,∞) tˢ⁻¹/(eᵗ-1) dt = ℂ(ζ̂(s-1))
+ζ̂(x):= ∫tˣ/(eᵗ-1) / ∫tˣ⋅eᵗ    t over ℝ⁺ # shifted by 1
+ζ̂(x) = ∫tˣ/x!(eᵗ-1) 
+ζ̂(x) = ζ(x+1) = ∑n/nˣ⁺² = ∏p/(p-p⁻ˣ)   ratio of primes and their inverse difference
+
+Instead of ζ̂ being just shifted, we need ζ̂ to be ω preserving, so that
+∑1 = ∑𝑖∈ℕ(1) ∝ ω - ½    = ζ̂(-1)
+∑n = ∑𝑖∈ℕ(𝑖) ∝ ωˣ - 1/12 = ζ̂(-2)
+
+Then
+ζ(s) = ℂ(ζ̂(s-1)) complex part of shifted ω-zeta
+⚠️ Not the standard part, because st(ω) = ∞   
+
+
+shifted inverse zeta function
+ζꜞ(y):= ∏(p-1/pʸ)/p
+ζꜞ(y):= ∫tʸ⋅eᵗ / ∫tʸ/(eᵗ-1) dℝ⁺
+
+sign flipped shifted inverse zeta function
+ζ̄(y):= ∏(p-pʸ)/p
+
+ζ(s)=e(∑P(ks)/k)   P prime zeta P(s):=∑1/pˢ
 
 Γ(z):=∫(0,∞) tᶻ⁻¹⋅eᵗ dt # Γ(n)= (n-1)! = Γ̂(n-1)
 Γ̂(x):=∫(0,∞) tˣ⋅eᵗ dt # Γ̂(n)=n!     # shifted by 1
 Γ̂(x) = Γ(x+1) = x*Γ(x)
-
+x! := Γ̂(x) generalized faculty over x∊ℂ
 # trivial zeros
 
 ζ(s) = 0 when s is one of −2, −4, −6, .... These are called its trivial zeros
@@ -544,20 +572,25 @@ complex numbers with real part 1/2. Many consider it to be the most important un
 
 # some values￼
 
-ζ(8) = ζ̂(7)  = ∑1/n⁸ = π⁸/9450
-ζ(7) = ζ̂(6)  = ∑1/n⁷ ≈ 1.008349277381923
-ζ(6) = ζ̂(5)  = ∑1/n⁶ = π⁶/945
-ζ(5) = ζ̂(4)  ≈ 1.03692775514337
-ζ(4) = ζ̂(3)  = π⁴/90 = τ⁴/1440
-ζ(3) = ζ̂(2)  = 1.2020… ≈ 1.202056903159594
-ζ(2) = ζ̂(1)  = ½τ²/12 = π²/6 = τ²(2⋅3!) = τ²/24 = ∑1/n²
-ζ(1) = ζ̂(0)  = ∞
-ζ(0) = ζ̂(-1) = -1/2
-ζ(-1)= ζ̂(-2) = -1/12
-ζ(-2)= ζ̂(-3) = 0
-ζ(-3)= ζ̂(-4) = 1/120 = -B₄/4
-ζ(-4)= ζ̂(-5) = 0
-ζ(-5)= ζ̂(-6) = 1/(42⋅6)  = -B₆/6
+ζ̂(7) = ζ(8) = ∑1/n⁸ = π⁸/9450
+ζ̂(6) = ζ(7) = ∑1/n⁷ ≈ 1.008349277381923 = π⁷/x x=2995.28476444…
+ζ̂(5) = ζ(6) = ∑1/n⁶ = π⁶/945
+ζ̂(4) = ζ(5) = ∑1/n⁵ ≈ 1.03692775514337 = π⁵/x  x=295.121509929…
+ζ̂(3) = ζ(4) = ∑1/n⁴ ≈ π⁴/90 = τ⁴/1440
+ζ̂(2) = ζ(3) = ∑1/n³ ≈ 1.202056903159594 = π³/x  x=25.79435016661…
+ζ̂(1) = ζ(2) = ∑1/n² = π²/6  = τ²/24
+ζ̂(0) = ζ(1) = ∑1/n  = ω
+ζ̂(-1)= ζ(0) = -1/2  = "∑1" (real part of some a₀⋅ω - 1/2 ?)
+ζ̂(-2)= ζ(-1)= -1/12 = "∑n" (real part of some a₁⋅ω - 1/12 ?)
+ζ̂(-3)= ζ(-2)= 0            (real part of some a₂⋅ω - 0 + b⋅ε ? )
+ζ̂(-4)= ζ(-3)= 1/120 = -B₄/4
+ζ̂(-5)= ζ(-4)= 0
+ζ̂(-6)= ζ(-5)= 1/(42⋅6)  = -B₆/6
+
+ζ̂(½) ≈ 2.612375348685488343348567567924
+
+
+ζ̄(n)=ω  n∊2ℕ+1
 
 # poles
 
