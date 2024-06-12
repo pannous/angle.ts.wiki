@@ -9,6 +9,7 @@ Types in angle can be added to [[variable]]s  with these [[syntax]]es:
 ```
 i is 7 as integer
 i as integer is 7 
+i of integer = 7
 integer i=7
 i:integer=7
 ```
