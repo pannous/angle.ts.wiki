@@ -160,3 +160,24 @@ Without skipping a beat, Ken replied, “Any carpenter knows that!” and went o
 2x == 2*x OK only without space:
 [2 x] = [2,x]
 BUT 2 km??
+
+### modifying functions
+
+Can wasp solve the problem of recognizing mutating functions vs pure functions?
+The problem: it is a priority not known whether a method modifies the object or returns and new object.
+
+```
+"abc".upper()
+[1,2,3].append(4)
+```
+
+There are some soft guidelines:
+• if a method returns something it's unlikely to also modify the object
+and conversely
+• if a method does not return anything it's highly likely that the object was modified.
+
+However there are exceptions to the rule (like pop() in python) and it remains a constant source of confusion and
+errors.
+
+	// todo 'do' notation to modify versus return different list!
+	assert_emit("pixel=[1 2 3];do add 4 to pixel; pixel", Node(1, 2, 3, 4, 0));
