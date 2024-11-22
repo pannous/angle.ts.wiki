@@ -7,7 +7,9 @@ https://wasm-feature-detect.surma.technology/
 
 Supported wasm features as of 2021:
 
-https://webassembly.org/roadmap/ !
+<!-- https://webassembly.org/roadmap/ ! now same as: -->
+
+https://webassembly.org/features/ implementation tracking and roadmap!
 
 https://github.com/WebAssembly/proposals
 
@@ -37,7 +39,8 @@ https://github.com/WebAssembly/proposals
  ✔️	     | ?	     | ?	     | ?	     | ?	      | typeReflection ?                                                                                                                                                                   
  ❌	      | ❌	     | ❌	     | ❌	     | ❌	      | [multi-memory](https://github.com/WebAssembly/multi-memory)                                                                                                                        
  ❌	      | ❌	     | ❌	     | ❌	     | ❌	      | jspi (Java Script Promise Integration: async!)                                                                                                                                     
- ?	      | ?	     | ?	     | ?	     | ?	      | [stringref](https://github.com/WebAssembly/stringref/blob/main/proposals/stringref/Overview.md) GC?                                                                                
+ ❌	      | (✔️)	  | ❌	     | ❌	     | ❌	      | [stringref](https://github.com/WebAssembly/stringref/blob/main/proposals/stringref/Overview.md) KILLED :( GC?                                                                      
+ ?	      | ✔️	    | ?	     | ?	     | 🚩	     | builtins: [js-strings](https://github.com/WebAssembly/js-string-builtins/blob/main/proposals/js-string-builtins/Overview.md)                                                       
 
 # binaryen
 
@@ -485,3 +488,13 @@ binaryen wasm-as --version 111
 
 Proposal to offer JS builtins as wasm functions:
 https://github.com/WebAssembly/js-string-builtins/blob/main/proposals/js-string-builtins/Overview.md
+
+Now standardized, first for strings:
+WebAssembly.compile(bytes, { builtins: ['js-string'] });
+
+For engines that don't support builtins, any compile options passed to the JS-API will be ignored (due to WebIDL rules
+for extra parameters). For engines that do support builtins, any imports that refer to a builtin are not looked up on
+the instantiation import object.
+
+Together this means that it's safe for users to request builtins while still providing a polyfill for backup behavior
+and the optimal path will be chosen.

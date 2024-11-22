@@ -1,3 +1,8 @@
+### Mantra
+
+How is the battery included approach compatible with the good old Python mantra:
+**There should be one -- and preferably only one -- obvious way to do it.**
+
 ### [[significant whitespace]]
 Not directly an ambiguity but something to be aware of:  
 ⚠️ Angle has a few situations where a white space changes the semantics

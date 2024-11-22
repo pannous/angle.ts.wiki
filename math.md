@@ -11,3 +11,23 @@ via [Projective Geometric Algebra](http://projectivegeometricalgebra.org/). Once
 
 **unlike languages such as ruby and Kotlin where mathematical axioms are [broken](http://google.com/?s=broken logic in
 programming languages)
+
+## Hyperreals
+
+[[Hyperreals]]
+
+1/89 = ∑ fib(i) / 10^i
+
+# Operators
+
+∆=∇•∇ ∇·∇ Laplacian ∑∂ₓ²
+∇ Nabla Gradient ∇× curl ∇· divergence
+
+# Maxwell
+
+∇•E=ρ/ε₀ Gauss "point charge density"
+∇•B=0 no monopol
+∇×E=∂ₜB Faraday Induction
+∇×B=∂ₜE + I·μ₀ Ampère Induction
+
+∂ₜE needs to be scaled by ε₀μ₀ and even in quantum theory is usually not unified with current I
