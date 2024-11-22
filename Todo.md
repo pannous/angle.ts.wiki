@@ -6,6 +6,12 @@
 
 # open [[bugs]] and [issues](https://github.com/pannous/wasp/issues/)
 
+# open tasks
+
+• print result (even without wasp abi):
+assert_emit("√3^2", 3);// should print 3 via wasmtime test.wasm:
+// assert_emit("42", 42);// does print 42 via wasmtime test.wasm OK
+
 # cleanup test only imports
 
 these are part of wasp-hosted.wasm :
