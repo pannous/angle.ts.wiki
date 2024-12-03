@@ -121,10 +121,10 @@ x² = x squared
 ```
 squared is recognized as grammatical form of the 'square' function.
 
-This simple pattern holds for all functions:
+This simple pattern to allow adding `-d` or `-ed` holds for all functions:
 ```
 
-<name> x == x <name>d
+verb x == x verbed
 ```
 
 See k programming language
