@@ -189,3 +189,9 @@ to
 bool isGlobal(Node &node, Function function)
 makes tests fail!? But why? Function is not touched, no special copy constructor is defined.
 the default shallow copy might duplicate the function object's values causing side effects. but which?
+
+https://chatgpt.com/share/6756f3c2-e1dc-8005-abf6-42ecf6b011eb
+
+# result
+
+for i in 1 < 13 {print i*2} => 12 should be 24
