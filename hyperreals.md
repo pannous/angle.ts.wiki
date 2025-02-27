@@ -3,7 +3,18 @@
 [Hyperreal numbers Wiki](https://en.wikipedia.org/wiki/Hyperreal_number)
   
 In mathematics, the system of hyperreal numbers is a way of treating infinite and infinitesimal (infinitely small but non-zero) quantities. The hyperreals, or nonstandard reals, *R, are an extension of the real numbers R with algebraic spanning elements ω ≈ ∞ and ε ≈ 1/∞.  
-  
+
+In 1960 Abraham Robinson (1918–1974) solved the three hundred year old problem of giving a rigorous development of the
+calculus based on infinitesimals.
+
+The simple set of axioms for the hyperreal number system given here (and in Elementary Calculus) make it possible to
+present infinitesimal calculus at the college freshman level, avoiding concepts from mathematical logic. (It is shown in
+Chapter 15 of [hkeisler] that these axioms are equivalent to Robinson’s approach.)
+
+The following axioms are slightly different to Keislers, in that R∗ being an ordered field extension of R follows from
+the basic axioms: R∗ with the relation <∗ and the functions +,−,·,⁻¹ is an extension of R which satisfies the Trichotomy
+Law. (Proposition 1.18 in Keisler)
+
 The canonical infinitesimal ε has the property of being bigger than 0 and smaller than all positive standard numbers:  
 0 < ε < r ∀r∊ℝ⁺  
   
@@ -28,13 +39,21 @@ Any infinitesimal a*ε has the property of being bigger than 0 and smaller than 
 We are mostly interested in applicative usage of Hyperreal numbers, defined axiomatically similar to the simple field extension of ℂ=ℝ(ⅈ)=ℝ+ⅈℝ or Dedekind–Peano axioms for Natural numbers.  
   
 ℝ⋆ = ℝ(ε, ω)  # ordered field extension  
-ℝ⋆ ≈ "algebraic-span / algebraic-closure(ℝ,ε)" # ω not needed because ω=1/ε 
-ℝ⋆ ≅ vectorial-span(1,ε,ω,ε²,ω²,…)   # 1/ε not needed because ω=1/ε 
+ℝ⋆ ≈ "algebraic-span / algebraic-closure(ℝ,ε)" # see term axioms # ω not needed because ω=1/ε
+ℝ⋆ ≅ vectorial-span(1,ε,ω,ε²,ω²,…)   # 1/ε not needed because ω=1/ε
+
+Definition 1.1. An element x∈R∗ is
+infinitesimal if |x|<r for all positive real r;
+finite if |x|<r for some real r;
+infinite if |x|>r for all real r.
+
+Notice that a positive infinitesimal is hyperreal but not real, and that the
+only real infinitesimal is 0.
 
 𝕀   infinitesimal small nonstandard numbers 《ε》 span including ε*ε … order -∞ or 1/∞   
 𝕀⁻¹ infinitesimal small nonstandard numbers ℝ·ε  = {a*ε a∊ℝ} outer span order -1    
 𝕀⁻² infinitesimal small nonstandard numbers ℝ·ε² = {a*ε²a∊ℝ} outer span order -2  
-𝕃 limited standard ℝ and nonstandard ℝ+𝕀 numbers <ℝ,ε>  
+𝔽 finite standard ℝ and nonstandard ℝ+𝕀 numbers <ℝ,ε>  {x: |x|<r for some r in ℝ}  
 𝕐  unlimited infinite nonstandard numbers 《ω》 order ∞   
 𝕐¹ unlimited infinite nonstandard numbers ℝ·ω  = {a*ω  a∊ℝ} order 1  
 𝕐² unlimited infinite nonstandard numbers ℝ·ω² = {a*ω² a∊ℝ} order 2  
@@ -84,9 +103,9 @@ halo(x) =〚x≈y for y in ℝ⋆〛
 Equivalently it's the span of all infinitesimals around x  
 halo(x) = x+𝕀 = {x+a*ε for a in ℝ}  
 halo(x) = x+𝕀 = {x + e for e in 𝕀}  
-  
-  
-  
+
+ε-disc(x) < halo(x)
+
 # real part
 Similar to complex numbers we are often just interested in the real part of hyperreal numbers.  
 Slightly different is the https://en.wikipedia.org/wiki/Standard_part_function :  
@@ -174,7 +193,10 @@ In particular, for every nonstandard n, the reciprocal n1 is a strictly positive
 ∫1 = √ω for interval [0,1] ?  
   
 Similar to π vs τ we have ∫1 = 2ω over (-∞,∞) vs (0,∞) => ω 
-Similar to π vs τ we have ∫ε = 2  over (-∞,∞) vs (0,∞) => 1 
+Similar to π vs τ we have ∫ε = 2  over (-∞,∞) vs (0,∞) => 1
+We use ⨍ or ƒ as integral over positives ∫(0,∞) as opposed to finite part integral
+ƒ1 = ω  
+∫1 = 2ω
 
 ⚠️ εᵚ for each σ-algebra Ω such that ∫εᵚ=1 over uncountable Ω and ∑εᵚ=1 for countables
 ⚠️ If the context is clear we emit εᵚ and just write ε
@@ -357,7 +379,7 @@ Since δ behaves similarly as a "spike":
 ∫(-ε,ε)(ω) = 2
 We can take δ:=ω₀/2 as an algebraic definition of the dirac delta.
 
-where ω₀(x):= ω iff x≈0  # in the halo of 0!
+where ω₀(x):= ω iff x≈0 # support in the halo of 0!
 
 This new definition can be proven to be equivalent to another algebraic definition of the
 Dirac Delta as Derivative of Heaviside Step Function
@@ -375,7 +397,7 @@ practical aspects see ~/wasp/lib/hyperreals.wasp
 
 ### Defining Uniform Distribution over [-∞,∞] aka ℝ now possible?
 "TODO: Probability of hitting an exact number in the interval [-∞,∞] aka ℝ with Uniform Distribution"  
-P(x in [0,1])=ε or  
+P(x in [0,1])=ε ? ε/2 ? or  
 P(x=y)=ε or   
 P(x=y)=εᵚ   
   
@@ -529,6 +551,10 @@ b + c is limited (possibly infinitesimal) H +ε  and H +bare unlimited
   
 ∫(0,ω)ε dx = 1/epsilon * epsilon - 0* epsilon = 1 # unabhängig von Eichung  
 
+# Gamma and Zeta
+
+n! = ∫tⁿ/eᵗ = Γ(n+1) = ∮1/τi·tⁿeᵗ
+
 # Riemann conjecture
 
 [Riemann hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis)
@@ -593,8 +619,7 @@ x! := Γ̂(x) generalized faculty over x∊ℂ
 ζ̂(-5)= ζ(-4)= 0
 ζ̂(-6)= ζ(-5)= 1/(42⋅6)  = -B₆/6
 
-ζ̂(½) ≈ 2.612375348685488343348567567924
-
+ζ̂(½) ≈ 2.612375348685488343348567567924 (??)
 
 ζ̄(n)=ω  n∊2ℕ+1
 
@@ -603,11 +628,19 @@ x! := Γ̂(x) generalized faculty over x∊ℂ
 ζ(1) = ∞
 ζ̂(0) = ∞
 
-ζ(1-x) = τ⁻ˣ 2cos(τx/4) Γ(x) ζ(x)
+ζ(1-x) = τ⁻ˣ·2·cos(τ·x/4)·Γ(x)·ζ(x)
 
 # Volume of ball
 
 V(Bₙ)=√πⁿ/ζ̂(n/2)  n∊ℕ
+
+# Derivative
+
+ζ′(s) = -∑ln(n)/nˢ  ( simple term wise ∂ₛ of ζ(s):=∑1/nˢ )
+
+ζ′(0) = −∑ln(n) = ln(1/√2π)  =>   ∞!=√2π
+
+ζ′(1) = -γ where γ is the Euler-Mascheroni constant
 
 # Supercomplex ≠ Hypercomplex
 
@@ -624,3 +657,196 @@ false. ( Skewes number first exception ≈ 10^316 !)
 • behavior is often influenced by very slowly increasing functions such as log log T, that tend to infinity, but do so
 so slowly that this cannot be detected by computation. Such functions occur in the theory of the zeta function
 controlling the behavior of its zeros;
+
+# Gauge Theory
+
+Unfortunately, the gauge theory in physics has nothing to do with our epsilon gauge:
+
+Gauge theories associate each point x on the spacetime manifold M with a (usually complex)
+vector space Vx. A basis for each Vx is called a gauge.
+
+"Gauge Theories and Fiber Bundles: Definitions, Pictures, and Results" by Adam Marsh
+
+# Recent developments
+
+• discovery of Kanovei and Shelah [KS 2004] that
+the hyperreal number system, like the real number system, can be built as an explicitly definable mathematical
+structure. Earlier constructions of the hyperreal number system depended on an arbitrarily chosen parameter such as an
+ultrafilter.
+
+The basic concepts of the calculus were originally developed in the seven-
+teenth and eighteenth centuries using the intuitive notion of an infinitesimal,
+culminating in the work of Gottfried Leibniz (1646-1716) and Isaac Newton
+(1643-1727).
+
+[hkeisler] https://people.math.wisc.edu/~hkeisler/foundations.pdf#:~:text=R%20%E2%88%97%20is%20an%20ordered,However%2C%20the%20algebraic%20facts
+
+"In the nineteenth century, infinitesimals were rejected in favor of the ε,δ approach, because
+mathematicians had not yet discovered a correct treatment of infinitesimals.
+Since then generations of students have been taught that infinitesimals do not
+exist and should be avoided."
+
+In the optional Section 1G at the end of this chapter we build a hyperreal number system as an ultrapower of the real
+number system. This proves that there exists a structure which sat-
+isfies the axioms.
+
+# galaxy
+
+galaxy(x) = {y∈R∗ : x−y is finite}
+galaxy(x) == {x+y, where y is finite}
+galaxy(0) = 𝔽 = "The Finites"
+Theorem 1.3. galaxy(0) = 𝔽 is subring of R∗  (|x+y|<r+s, |x−y|<r+s, |xy|<rs)
+Corollary 1.4. Any two galaxies are either equal or disjoint.
+
+monad(0)=halo(0) = {y∈R∗ : x−y is infinitesimal}
+monad(0) == {x+y, where y is infinitesimal}
+Theorem 1.5
+a) halo(0) = 𝕀 is subring of R∗
+b) 𝕀 is an ideal in 𝔽 = ℝ+𝕀 :  ε*r in monad(0) for r in ℝ
+(a) Sums, diﬀerences, and products of infinitesimals are infinitesimal.
+(b) The product of an infinitesimal and a finite element is infinitesimal.
+
+Proof
+Let b be finite, say |b|<t, 1≤t∈R. Then for any positive real r we have
+|ε|<r/t,|εb|<(r/t)t= r. Therefore εb is infinitesimal
+
+Corollary 1.6. Any two monads are equal or disjoint.
+The relation x≈y is an equivalence relation on R∗
+
+Theorem 1.9. (Standard Part Principle) Every finite x∈R∗ is infinitely
+close to a unique real number r ∈R. That is, every finite monad contains a
+unique real number.
+
+Corollary 1.11. Let x and y be finite.
+(i) x≈y if and only if st(x) = st(y).
+(ii) x≈st(x).
+(iii) If r∈R then st(r) = r.
+(iv) If x≤y then st(x) ≤st(y).
+Theorem 1.12. The standard part function is a homomorphism of the ring
+galaxy(0) onto the field of real numbers. That is, for finite x and y,
+(i) st(x+ y) = st(x) + st(y),
+(ii) st(x−y) = st(x)−st(y),
+(iii) st(xy) = st(x)st(y).
+Corollary 1.13. Let x and y be finite.
+(i) If st(y) ̸= 0 then st(x/y) = st(x)/st(y).
+(ii) If x≥0 and y= n √x then st(y) =n st(x).
+
+1C. Axioms for the Hyperreal Numbers (§Epilogue)
+The properties of a hyperreal number system are given by five axioms. The
+first three of these axioms were stated in Section 1A. Before giving a precise
+statement of the remaining two axioms, we describe the intuitive idea. The
+real and hyperreal numbers are related by a ∗mapping such that:
+(1) With each relation X on R there is a corresponding relation X∗on R∗ , called the natural extension of X.
+(2) The relations on R have the same “elementary properties” as their nat-
+ural extensions on R∗
+
+The diﬃculty in making (2) precise is that we must explain exactly what an
+“elementary property” is. The properties “X ⊆Y”, “X is a function”, and
+“X is a symmetric binary relation” are elementary. On the other hand, the
+Archimedean Property and the Completeness Property must not be elemen-
+tary, because no proper extension of R is an Archimedean or complete ordered
+field. In most expositions of the subject an “elementary property” is taken to
+be any sentence in first order logic. However, it is not appropriate to begin
+a calculus course by explaining first order logic to the students because they
+have not yet been exposed to the right sort of examples. It is better to learn
+calculus first, and at some later time use the ε,δ conditions from calculus as
+meaningful examples of sentences in first order logic. Fortunately, the notion
+of a sentence of first order logic is not necessary at all in stating the axioms. It
+turns out that a simpler concept which is within the experience of beginning
+students is suﬃcient. This is the concept of a (finite) system of equations and
+inequalities. We shall see in Chapter 15 at the end of this monograph that we
+get equivalent sets of axioms using either the simple concept of a system of
+equations and inequalities or the more sophisticated concept of a sentence of
+first order logic.
+
+# TERM AXIOMS
+
+A term is an expression which can be built up using the following rules:
+• Every variable is a term.
+• Every real constant is a term.
+• If τ1,... ,τn are terms and f is a real function of n variables, then
+f(τ1,... ,τn) is a term.
+A term which contains no variables is called a constant term.
+
+The following axioms describe a hyperreal number system as a triple (∗,R,R∗),
+where R is called the field of real numbers, R∗the field of hyperreal num-
+bers, and ∗the natural extension mapping.
+
+Axiom A
+R is a complete ordered field.
+Axiom B
+R∗ is an ordered field extension of R.
+Axiom C
+R∗ has a positive infinitesimal.
+Axiom D (Function Axiom)
+For each real function f of n variables there is a corresponding hyperreal
+function f∗ of n variables, called the natural extension of f. The field
+operations of R∗ are the natural extensions of the field operations of R.
+
+By a hyperreal solution of a system of formulas S with the variables
+x1,... ,xn we mean an n-tuple (c1,... ,cn) of hyperreal numbers such that
+all the formulas in S are true when each function is replaced by its natural
+extension and each xi is replaced by ci.
+
+Axiom E (Transfer Axiom)
+Given two systems of formulas S,T with the same variables, if every real
+solution of S is a solution of T, then every hyperreal solution of S is a solution
+of T.
+
+Corollary 1.15. Any two systems of formulas with the same variables
+which have the same real solutions have the same hyperreal solutions. (This
+was called the Solution Axiom in the 1976 edition).
+
+Corollary 1.16. (i) If a system S of formulas is true for all real numbers,
+it is also true for all hyperreal numbers.
+(ii) If a system of formulas has no real solutions, it has no hyperreal solu-
+tions.
+
+# Function Extension
+
+Corollary 1.17. Let f be a real function of n variables and let c1,... ,cn
+be real constants. If f(c1,... ,cn) is defined then f∗(c1,... ,cn) = f(c1,... ,cn)
+
+Proposition 1.18. Assume Axioms A, C, D, E, and also that R∗ with the
+relation <∗ and the functions +,− ,· ,−1 is an extension of R which satisfies
+the Trichotomy Law. Then R∗ is an ordered field, so Axiom B holds.
+
+# Limes via ≈
+
+Definition 3.1. Let L, c be real numbers. L is the limit of f(x) as x approaches c, in symbols
+L = lim x→c f(x), if whenever x≈c but x̸≠c, we have f(x)≈L.
+If there is no such L we say that the limit does not exist.
+
+Definition 3.12. Let Y be a subset of the domain of f. f is continuous
+on Y if whenever c∈Y, x≈c, and x∈Y∗, we have f(x) ≈f(c).
+
+ε,δ Conditions for Limits
+
+………………………………………………………………………………………………………………………………………………………………………………………………………
+… GOES ON TO PROOF ALL standard Facts of Elementary Analysis via Hyperreals
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+The infinite Riemann sum is the natural extension
+S∗(dx) = ∑ f(x) dx as extension to partition of [a,b]
+S(△x) = ∑f(x)△x = f(x0=a)△x+ f(a+△x)△x+···+ f(a+△x·(n−1))△x+ f(xn)(b−xn) wlog evenly
+∫f(x) dx = st ( ∑ f(x) dx )  for dx in Hyperreals
+Looks like cheating because S(△x) has hidden variable n depending on △x BUT
+Since the finite Riemann sum is defined for all real △x > 0,
+the infinite Riemann sum is defined for all hyperreal dx > 0.
+
+∫f := ∑f(.)ε wlog (Theorem 4.7)  set of all antiderivatives of f "indefinite integral"
+⚠️ ε is not purely a 'multiplier' as it appears in f(nε) thus ∫fε=∫x,2ε !!! ⚠️
+
+Theorem 4.6. Properties of integral ∫[a,b]c=c(b-a) …
+
+Formerly definition, now
+Corollary 4.8. ∫[a,b] f(x) dx == lim △x→0+ ∫ a b f(x)△x
+
+Fundamental Theorem of Calculus (§4.2)
+The definite integral is the only area function for f
+
+Second Fundamental Theorem of Calculus (§4.2)
+f(c) = F′(c)
+
+The length of a smooth parametric curve is the integral
+s=∫√(x'(t)²+y'(t)²) dt

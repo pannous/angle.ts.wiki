@@ -195,3 +195,28 @@ https://chatgpt.com/share/6756f3c2-e1dc-8005-abf6-42ecf6b011eb
 # result
 
 for i in 1 < 13 {print i*2} => 12 should be 24
+
+# unnamed data sections without string len / termination 0 like scm
+
+(memory $0 0)
+(data $0 "exact integer in s64 range")
+(data $1 "#<eof>")
+(data $2 "hoot/exceptions.scm")
+(data $3 "make-unrecognized-keyword-error")
+(data $4 "string->utf8")
+
+# stack via table
+
+(export "$trampoline-tag" (tag $tag$0))
+(export "$raw-stack" (memory $0))
+(export "$scm-stack" (table $1))
+(export "$ret-stack" (table $2))
+(export "$dyn-stack" (table $3))
+
+# coverage cleanup:
+
+groupDeclarations
+test a.b.c() / a.b=c setExternRefPropertyValuex
+if (import or isFunction(expressiona))
+for (Function *variant: function->variants)
+groupForClassic
