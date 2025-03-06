@@ -11,13 +11,18 @@ The simple set of axioms for the hyperreal number system given here (and in Elem
 present infinitesimal calculus at the college freshman level, avoiding concepts from mathematical logic. (It is shown in
 Chapter 15 of [hkeisler] that these axioms are equivalent to Robinson’s approach.)
 
-The following axioms are slightly different to Keislers, in that R∗ being an ordered field extension of R follows from
+(The following axioms are slightly different to Keislers, in that R∗ being an ordered field extension of R follows from
 the basic axioms: R∗ with the relation <∗ and the functions +,−,·,⁻¹ is an extension of R which satisfies the Trichotomy
-Law. (Proposition 1.18 in Keisler)
+Law. (Proposition 1.18 in HKeisler))
+
+Also for us ε is not an arbitrary infinitesimally small number but a fixed chosen one, similar to i:
 
 The canonical infinitesimal ε has the property of being bigger than 0 and smaller than all positive standard numbers:  
 0 < ε < r ∀r∊ℝ⁺  
-  
+
+Any infinitesimal a*ε has the property of being bigger than 0 and smaller than all positive standard numbers:  
+0 < a*ε < r ∀a,r∊ℝ⁺
+
 The canonical infinite ω has the property of being bigger than all standard numbers:  
 r < ω   ∀r∊ℝ  
   
@@ -27,18 +32,15 @@ These two symbols can be linked via canonical gauging:
 
 1/∞ = 0 # ∞ is not part our field, just for illustration
 1/0 = ∞  # not ω!    
-ω/∞ = ?
+ω/∞ =〚1〛?
 
 ⚠️ r*ω ≠ ω for 1≠r in ℝ ;unlike classical infinity notation where ∞=r·∞ ∀r>0 in ℝ  
-In fact ∞ is not a number but may be the equivalence class ∞=〚ωᵚ〛
+In fact ∞ is not a number but may be the equivalence class ∞=〚ω〛 or ∞=〚ωᵚ〛wrt '≈' see below
 
-Any infinitesimal a*ε has the property of being bigger than 0 and smaller than all positive standard numbers:  
-0 < a*ε < r ∀r∊ℝ⁺ a∊ℝ⁺   
-  
-  
 We are mostly interested in applicative usage of Hyperreal numbers, defined axiomatically similar to the simple field extension of ℂ=ℝ(ⅈ)=ℝ+ⅈℝ or Dedekind–Peano axioms for Natural numbers.  
   
 ℝ⋆ = ℝ(ε, ω)  # ordered field extension  
+ℝ⋆ = R∗ = *R notation, last one easiest to type
 ℝ⋆ ≈ "algebraic-span / algebraic-closure(ℝ,ε)" # see term axioms # ω not needed because ω=1/ε
 ℝ⋆ ≅ vectorial-span(1,ε,ω,ε²,ω²,…)   # 1/ε not needed because ω=1/ε
 
@@ -679,7 +681,14 @@ teenth and eighteenth centuries using the intuitive notion of an infinitesimal,
 culminating in the work of Gottfried Leibniz (1646-1716) and Isaac Newton
 (1643-1727).
 
-[hkeisler] https://people.math.wisc.edu/~hkeisler/foundations.pdf#:~:text=R%20%E2%88%97%20is%20an%20ordered,However%2C%20the%20algebraic%20facts
+[hkeisler]
+a) Elementary Calculus /
+https://people.math.wisc.edu/~hkeisler/calc.html
+https://people.math.wisc.edu/~hkeisler/keislercalc-03-01-24.pdf
+b) FOUNDATIONS OF INFINITESIMAL CALCULUS H. JEROME KEISLER
+Department of Mathematics University of Wisconsin, Madison, Wisconsin, USA
+keisler@math.wisc.edu
+https://people.math.wisc.edu/~hkeisler/foundations.pdf#:~:text=R%20%E2%88%97%20is%20an%20ordered,However%2C%20the%20algebraic%20facts
 
 "In the nineteenth century, infinitesimals were rejected in favor of the ε,δ approach, because
 mathematicians had not yet discovered a correct treatment of infinitesimals.
@@ -826,7 +835,21 @@ on Y if whenever c∈Y, x≈c, and x∈Y∗, we have f(x) ≈f(c).
 … GOES ON TO PROOF ALL standard Facts of Elementary Analysis via Hyperreals
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-The infinite Riemann sum is the natural extension
+Like y=ln(x) x=e(y) => dx/dy=x dy/dx=1/x
+
+# infinite partial sum
+
+The partial sum sequence ⟨Sₙ⟩ is defined by
+Sₙ = a0 + a1 +···+ aₙ = ∑k=0￫n aₖ
+
+By the Function Axiom, the natural extension of the function Sn has a value SH for each positive infinite hyperinteger
+H, which we call the infinite partial sum
+SH = a0 + a1 +···+ aH = ∑k=0￫H aₖ
+
+That is, for every positive infinite hyperinteger H,
+S ≈ a0 + a1 +···+ aH
+
+# The infinite Riemann sum is the natural extension
 S∗(dx) = ∑ f(x) dx as extension to partition of [a,b]
 S(△x) = ∑f(x)△x = f(x0=a)△x+ f(a+△x)△x+···+ f(a+△x·(n−1))△x+ f(xn)(b−xn) wlog evenly
 ∫f(x) dx = st ( ∑ f(x) dx )  for dx in Hyperreals
@@ -850,3 +873,54 @@ f(c) = F′(c)
 
 The length of a smooth parametric curve is the integral
 s=∫√(x'(t)²+y'(t)²) dt
+
+# Vectors
+
+Natural extension of ℝ⋆ = R∗ = *R to dimension n => *R^n ℝ⋆ⁿ basis remains the same
+unit vector A/|A|
+A hyperreal vector A has real length if |A|is real.
+A unit vector is a hyperreal vector of length 1.
+If A ̸= 0, the unit vector of A is the unit vector U=1 |A|A.
+A has real direction if A ̸= 0 and the unit vector of A is a real vector.
+Two nonzero hyperreal
+vectors A and B are said to be almost parallel if their unit vectors U and
+V are such that either U ≈V or U ≈−V.
+
+halo/monad(A) and galaxy(A) transfer via |A|
+
+Proposition 10.2.
+(i) A is infinitesimal if and only if all its components are infinitesimal.
+(ii) A is finite if and only if all its components are finite.
+(iii) A is infinite if and only if at least one of its components is infinite.
+(iv) A ≈B if and only if a1 ≈b1,... ,an ≈bn
+
+standard part
+st(A) is defined as the real vector(!) st(A) = st(a1)j1 +···+ st(an)jn , j real basis
+Thus st(A) is the unique real vector infinitely close to A.
+
+Two nonzero hyperreal vectors A and B are said to be almost parallel if their
+unit vectors U and V are such that either U≈V or U≈−V.
+
+Ai almost linearly dependent if there is a c such that ∑cAi≈[0]
+
+# PARTIAL DIFFERENTIATION
+
+distance between two hyperreal points
+P(x1,y1) and Q(x2,y2) is |P−Q|= (x2−x1)² + (y2−y1)²
+
+total diﬀerential of z = f(x,y)
+dz given by dz = fx(x,y)△x+ fy(x,y)△y= ∂z/∂x·△x+ ∂z/∂y·△y
+
+Chain Rule and Implicit Functions
+
+Hyperreal Mean Value Theorem
+
+MULTIPLE INTEGRATION
+
+VECTOR CALCULUS
+
+Line Integrals along smooth curve
+
+DIFFERENTIAL EQUATIONS (existence and uniqueness of solutions)
+
+LOGIC AND SUPERSTRUCTURES
