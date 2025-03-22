@@ -498,3 +498,63 @@ the instantiation import object.
 
 Together this means that it's safe for users to request builtins while still providing a polyfill for backup behavior
 and the optimal path will be chosen.
+
+# Ad hoc GC data
+
+(global $global$1 (ref $1) (struct.new $2
+(i32.const 7)
+(i32.const 0)
+(i32.const 1)
+))
+
+(array.new_fixed $0 3
+(i32.const 110)
+(i32.const 117)
+(i32.const 108)
+)
+
+(global $global$40 (ref $62) (struct.new $62
+(i32.const 33)
+(i32.const 0)
+(global.get $global$38)
+(i64.const 200)
+(array.new_fixed $8 200
+(global.get $global$1)
+
+(table $0 874 funcref)
+(elem $0 (i32.const 0) $166 $165 $165 $164 $164)
+(elem $1 (i32.const 6) $166 $166 $166)
+
+(local $12 (tuple (ref $1) (ref $11)))
+(block $block
+(try $label1
+(do
+(local.set $3
+…
+)
+(br $block)
+)
+(catch $tag$0
+(local.set $12
+(pop (tuple (ref $1) (ref $11)))
+)
+(block
+...
+)
+(rethrow $label1)
+)
+)
+(catch_all
+(call $228
+(block (result (ref $11))
+(local.set $scratch_11
+(call $67)
+)
+(call $228
+(call $230)
+)
+(local.get $scratch_11)
+)
+)
+(rethrow $label1)
+)  
