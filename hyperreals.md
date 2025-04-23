@@ -1,6 +1,16 @@
 # Hyperreal numbers ε*ω = 1
 
 [Hyperreal numbers Wiki](https://en.wikipedia.org/wiki/Hyperreal_number)
+
+<!-- 
+⚠️ this file is hard linked across several projects
+occasionally check if they are in sync
+diff ~/Documents/notes/hyperreals.md ~/dev/apps/wasp/wiki/hyperreals.md 
+diff ~/Documents/notes/hyperreals.md ~/dev/script/lean4/hyper/Readme.md 
+⚠️ if not in sync, re-link hard:
+ln ~/Documents/notes/hyperreals.md ~/dev/apps/wasp/wiki/hyperreals.md 
+ln ~/Documents/notes/hyperreals.md ~/dev/script/lean4/hyper/Readme.md 
+ -->
   
 In mathematics, the system of hyperreal numbers is a way of treating infinite and infinitesimal (infinitely small but non-zero) quantities. The hyperreals, or nonstandard reals, *R, are an extension of the real numbers R with algebraic spanning elements ω ≈ ∞ and ε ≈ 1/∞.  
 
@@ -44,22 +54,22 @@ We are mostly interested in applicative usage of Hyperreal numbers, defined axio
 ℝ⋆ ≈ "algebraic-span / algebraic-closure(ℝ,ε)" # see term axioms # ω not needed because ω=1/ε
 ℝ⋆ ≅ vectorial-span(1,ε,ω,ε²,ω²,…)   # 1/ε not needed because ω=1/ε
 
-Definition 1.1. An element x∈R∗ is
-infinitesimal if |x|<r for all positive real r;
-finite if |x|<r for some real r;
-infinite if |x|>r for all real r.
+Definition 1.1. An element x∊R∗ is
+• finite if |x|<r for some real r;
+• infinite if |x|>r for all real r.
+• infinitesimal if |x|<r for all positive real r;
 
 Notice that a positive infinitesimal is hyperreal but not real, and that the
 only real infinitesimal is 0.
 
-𝕀   infinitesimal small nonstandard numbers 《ε》 span including ε*ε … order -∞ or 1/∞   
-𝕀⁻¹ infinitesimal small nonstandard numbers ℝ·ε  = {a*ε a∊ℝ} outer span order -1    
+𝕀 infinitesimal small nonstandard numbers 《ε》 span including ε*ε … order -∞ or 1/∞   
+𝕀⁻¹ infinitesimal small nonstandard numbers ℝ·ε = {a*ε a∊ℝ} outer span order -1    
 𝕀⁻² infinitesimal small nonstandard numbers ℝ·ε² = {a*ε²a∊ℝ} outer span order -2  
 𝔽 finite standard ℝ and nonstandard ℝ+𝕀 numbers <ℝ,ε>  {x: |x|<r for some r in ℝ}  
-𝕐  unlimited infinite nonstandard numbers 《ω》 order ∞   
-𝕐¹ unlimited infinite nonstandard numbers ℝ·ω  = {a*ω  a∊ℝ} order 1  
-𝕐² unlimited infinite nonstandard numbers ℝ·ω² = {a*ω² a∊ℝ} order 2  
-  
+𝕐 unlimited infinite nonstandard numbers 《ω》 order ∞   
+𝕐¹ unlimited infinite nonstandard numbers ℝ·ω = {a*ω a∊ℝ} order 1  
+𝕐² unlimited infinite nonstandard numbers ℝ·ω² = {a*ω² a∊ℝ} order 2
+
 ℝ⋆ ≅ ℝ×𝕀×𝕐  
   
 Pure reals in ℝ⋆ are sometimes called 'appreciable' but should just be called 'real'.  
@@ -464,6 +474,18 @@ inner and outer 'zone' (rest border of higher orders).
 # Topology
 • all halos are open
 … todo
+
+# power
+
+to define hˣ for arbitrary real numbers we can use exp and log
+hˣ = exp(x·log(h))  
+we need h²≈h*h as expected
+
+# exponentiation
+
+exp(h::Hyper) = ∑(0,∞) hⁿ/n!  
+log(h::Hyper) = ∫(1,h) 1/x dx # or if we don't have integral yet:
+log(h::Hyper) = ∑(1,h) (1-x)/x
 
   
 ## Crazy closure:
@@ -924,3 +946,8 @@ Line Integrals along smooth curve
 DIFFERENTIAL EQUATIONS (existence and uniqueness of solutions)
 
 LOGIC AND SUPERSTRUCTURES
+
+# Random notes
+
+√(ε + ω) ≈ ∑ωⁿ/2ⁿn! ~ … + 0.020833̅ω^3 + 0.125ω² + 0.5ω + 1   
+Maclaurin expansion coefficient of e^{x/2} ??
